@@ -67,6 +67,15 @@ import {
   StudentProfile,
 } from '../types/studio';
 import {
+  AcademicQuiz,
+  ArcsItem,
+  ArcsSubmission,
+  LudicSessionRecord,
+  ObservationRecord,
+  QuizSubmission,
+} from '../types/assessments';
+import { TeacherAssessmentsPanel } from './TeacherAssessmentsPanel';
+import {
   buildProgressCsv,
   computeStudentGameAccuracy,
   computeStudentQuizAccuracy,
@@ -108,6 +117,7 @@ export type TeacherTab =
   | 'relics'
   | 'curriculum'
   | 'timeline-map'
+  | 'cuestionarios'
   | 'feedback'
   | 'history'
   | TeacherDailyTab;
@@ -145,6 +155,20 @@ interface TeacherDashboardViewProps {
   conceptImageOverrides?: Record<string, string>;
   glossaryImageOverrides?: Record<string, string>;
   sceneVideoOverrides?: Record<string, SceneVideoOverride>;
+  quizzes?: AcademicQuiz[];
+  arcsItems?: ArcsItem[];
+  quizSubmissions?: QuizSubmission[];
+  arcsSubmissions?: ArcsSubmission[];
+  observations?: ObservationRecord[];
+  ludicSessions?: LudicSessionRecord[];
+  onSaveQuiz?: (quiz: AcademicQuiz) => void;
+  onDeleteQuiz?: (quizId: string) => void;
+  onSaveArcsItems?: (items: ArcsItem[]) => void;
+  onResetAssessments?: () => void;
+  onSaveObservation?: (record: ObservationRecord) => void;
+  onDeleteObservation?: (id: string) => void;
+  onSaveLudicSession?: (record: LudicSessionRecord) => void;
+  onDeleteLudicSession?: (id: string) => void;
 }
 
 function formatShortDate(iso: string): string {
@@ -186,6 +210,20 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
   conceptImageOverrides,
   glossaryImageOverrides,
   sceneVideoOverrides = {},
+  quizzes = [],
+  arcsItems = [],
+  quizSubmissions = [],
+  arcsSubmissions = [],
+  observations = [],
+  ludicSessions = [],
+  onSaveQuiz,
+  onDeleteQuiz,
+  onSaveArcsItems,
+  onResetAssessments,
+  onSaveObservation,
+  onDeleteObservation,
+  onSaveLudicSession,
+  onDeleteLudicSession,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [parallelFilter, setParallelFilter] = useState<string>('all');
@@ -670,6 +708,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
                 { id: 'relics', label: 'Reliquias' },
                 { id: 'curriculum', label: 'Currículo' },
                 { id: 'timeline-map', label: 'Línea de tiempo y mapa' },
+                { id: 'cuestionarios', label: 'Cuestionarios' },
                 { id: 'feedback', label: 'Fichas' },
                 { id: 'history', label: 'Histórico' },
               ] as const
@@ -736,6 +775,24 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
         <DeveloperTimelineMapTab
           stories={stories}
           onOpenStoryPreview={(story) => onOpenStory?.(story)}
+        />
+      ) : activeTab === 'cuestionarios' ? (
+        <TeacherAssessmentsPanel
+          students={students}
+          quizzes={quizzes}
+          arcsItems={arcsItems}
+          quizSubmissions={quizSubmissions}
+          arcsSubmissions={arcsSubmissions}
+          observations={observations}
+          ludicSessions={ludicSessions}
+          onSaveQuiz={onSaveQuiz ?? (() => {})}
+          onDeleteQuiz={onDeleteQuiz ?? (() => {})}
+          onSaveArcsItems={onSaveArcsItems ?? (() => {})}
+          onResetDefaults={onResetAssessments ?? (() => {})}
+          onSaveObservation={onSaveObservation ?? (() => {})}
+          onDeleteObservation={onDeleteObservation ?? (() => {})}
+          onSaveLudicSession={onSaveLudicSession ?? (() => {})}
+          onDeleteLudicSession={onDeleteLudicSession ?? (() => {})}
         />
       ) : DAILY_TAB_IDS.has(activeTab) ? (
         <TeacherDailyTools students={students} tab={activeTab as TeacherDailyTab} />

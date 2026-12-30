@@ -6,6 +6,7 @@ import {
   Compass,
   Expand,
   Gamepad2,
+  HelpCircle,
   Info,
   Layers,
   Volume2,
@@ -24,7 +25,7 @@ import {
   getRelicByStoryId,
   getSubtopicFragmentCount,
 } from '../data/relicsData';
-import { TopicStory } from '../types/curriculum';
+import { TopicStory, UnitId } from '../types/curriculum';
 import { SceneVideoOverride } from '../types/studio';
 import { CharacterAvatar } from './CharacterAvatar';
 import { InteractiveDiagram } from './InteractiveDiagram';
@@ -50,6 +51,7 @@ interface StoryReaderProps {
   onClose: () => void;
   onNextStory?: () => void;
   onStartGame?: (sceneIndex: number) => void;
+  onOpenAssessment?: (unitId: UnitId) => void;
   sceneIndex?: number;
   onSceneIndexChange?: (idx: number) => void;
   relicFragments?: number[];
@@ -67,6 +69,7 @@ export const StoryReader: React.FC<StoryReaderProps> = ({
   onClose,
   onNextStory,
   onStartGame,
+  onOpenAssessment,
   sceneIndex: controlledSceneIndex,
   onSceneIndexChange,
   relicFragments = [],
@@ -1064,6 +1067,20 @@ export const StoryReader: React.FC<StoryReaderProps> = ({
                   >
                     <Gamepad2 className="w-3.5 h-3.5" />
                     <span>Iniciar reto</span>
+                  </button>
+                )}
+
+                {isLastScene && onOpenAssessment && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopSpeech();
+                      onOpenAssessment(story.unitId);
+                    }}
+                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <HelpCircle className="w-3.5 h-3.5" />
+                    <span>Cuestionario U{story.unitId.replace('u', '')}</span>
                   </button>
                 )}
 

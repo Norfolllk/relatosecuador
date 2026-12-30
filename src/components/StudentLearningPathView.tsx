@@ -39,6 +39,7 @@ interface StudentLearningPathViewProps {
   onOpenProgressRelic?: (unitId: UnitId, storyId: string) => void;
   embedded?: boolean;
   catalogSection?: React.ReactNode;
+  onOpenUnitAssessment?: (unitId: UnitId) => void;
 }
 
 type NodeStatus = 'done' | 'progress' | 'pending';
@@ -176,6 +177,7 @@ export const StudentLearningPathView: React.FC<StudentLearningPathViewProps> = (
   onOpenProgressRelic,
   embedded = false,
   catalogSection,
+  onOpenUnitAssessment,
 }) => {
   const [pathView, setPathView] = useState<'map' | 'list'>('map');
   const [selectedUnit, setSelectedUnit] = useState<UnitId | 'all'>('all');
@@ -507,9 +509,108 @@ export const StudentLearningPathView: React.FC<StudentLearningPathViewProps> = (
     ? 'mt-10 pt-8 border-t border-stone-200 space-y-6'
     : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7';
 
+  const adaptedRouteCard = (
+    <div className="rounded-2xl bg-[#FFFDF7] border-2 border-[#261A11] shadow-[3px_3px_0_#261A11] px-3.5 py-3 sm:px-4 sm:py-3.5 space-y-2.5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-amber-800">
+            <span className="inline-flex items-center gap-1">
+              <Compass className="w-3.5 h-3.5" />
+              <span>{student.name} · 5.º EGB</span>
+            </span>
+            <span className="text-stone-400">·</span>
+            <span className="font-mono font-black text-stone-900 tabular-nums">
+              {summary.overallPct}% total
+            </span>
+          </div>
+          <h2 className="font-display text-lg sm:text-xl font-bold text-stone-900 leading-tight">
+            Ruta del Aprendizaje
+          </h2>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[11px]">
+            <Flag className="w-3.5 h-3.5 text-amber-800 shrink-0" />
+            <span className="font-mono font-bold text-stone-900 tabular-nums">
+              {summary.unitsDone}/{summary.unitsTotal}
+            </span>
+            <span className="text-stone-600 hidden sm:inline">unid.</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-[11px]">
+            <Layers className="w-3.5 h-3.5 text-sky-800 shrink-0" />
+            <span className="font-mono font-bold text-stone-900 tabular-nums">
+              {summary.chaptersDone}/{summary.chaptersTotal}
+            </span>
+            <span className="text-stone-600 hidden sm:inline">cap.</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px]">
+            <BookOpen className="w-3.5 h-3.5 text-emerald-800 shrink-0" />
+            <span className="font-mono font-bold text-stone-900 tabular-nums">
+              {summary.topicsDone}/{summary.topicsTotal}
+            </span>
+            <span className="text-stone-600 hidden sm:inline">temas</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-orange-50 border border-orange-200 text-[11px]">
+            <MapPin className="w-3.5 h-3.5 text-orange-800 shrink-0" />
+            <span className="font-mono font-bold text-stone-900 tabular-nums">
+              {summary.subtopicsDone}/{summary.subtopicsTotal}
+            </span>
+            <span className="text-stone-600 hidden sm:inline">subtemas</span>
+          </div>
+        </div>
+      </div>
+
+      {summary.nextTopic && summary.nextSubtopic && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2 border-t border-stone-200/80">
+          <div className="flex-1 min-w-0 space-y-1">
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <span className="inline-flex items-center gap-1 font-semibold text-amber-900 truncate">
+                <Sparkles className="w-3 h-3 text-amber-700 shrink-0" />
+                <span className="truncate">
+                  Sem. {summary.nextTopic.weekNumber} · {summary.nextTopic.story.title} — Subtema{' '}
+                  {summary.nextSubtopic.index + 1}: {summary.nextSubtopic.scene.title}
+                </span>
+              </span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-stone-200 overflow-hidden">
+              <div
+                className="h-full bg-amber-600 rounded-full transition-all duration-500"
+                style={{ width: `${summary.overallPct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenStory(summary.nextTopic!.story, summary.nextSubtopic!.index)
+              }
+              className="min-h-[34px] px-3 rounded-lg bg-stone-900 text-white text-[11px] font-bold hover:bg-amber-700 inline-flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
+            >
+              <Play className="w-3 h-3" />
+              <span>{summary.nextTopic.status === 'pending' ? 'Iniciar' : 'Continuar'}</span>
+            </button>
+            {onPlayTopicGame && summary.nextTopic.topicGame && (
+              <button
+                type="button"
+                onClick={() => onPlayTopicGame(summary.nextTopic!.topicGame!.id)}
+                className="min-h-[34px] px-3 rounded-lg border border-amber-700 bg-white text-amber-900 text-[11px] font-bold hover:bg-amber-50 inline-flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
+              >
+                <Gamepad2 className="w-3 h-3" />
+                <span>{summary.nextTopic.gameDone ? 'Rejugar' : 'Reto'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <OuterTag id={embedded ? 'ruta-aprendizaje' : undefined} className={outerClass}>
-      {/* Header & Student Next Stop Card */}
+      {/* Header & Student Next Stop Card (shown full only in hierarchical list view) */}
+      {pathView === 'list' && (
       <div className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 shadow-2xs space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-2">
@@ -636,6 +737,7 @@ export const StudentLearningPathView: React.FC<StudentLearningPathViewProps> = (
           </div>
         </div>
       </div>
+      )}
 
       {/* Primary View Switcher: Retro Interactive Map vs Hierarchical List */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -685,6 +787,8 @@ export const StudentLearningPathView: React.FC<StudentLearningPathViewProps> = (
           onPlayTopicGame={onPlayTopicGame}
           onOpenProgressRelic={onOpenProgressRelic}
           belowRelicShelf={catalogSection}
+          aboveWorldButtons={adaptedRouteCard}
+          onOpenUnitAssessment={onOpenUnitAssessment}
         />
       )}
 

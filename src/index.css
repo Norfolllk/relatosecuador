@@ -1,17 +1,293 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: #faf9f6;
-  color: #1c1917;
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #1C1917;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
 }
 
-.font-display {
-  font-family: var(--font-display);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes storybookPan {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(-1.1%, -0.7%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes storybookDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(16px, -2px, 0);
+  }
+}
+
+@keyframes storybookSway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes storybookBreathe {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0px, -2.5px, 0) scale(1.015);
+  }
+}
+
+@keyframes storybookReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.storybook-pan {
+  animation: storybookPan 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.storybook-drift {
+  animation: storybookDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.storybook-sway {
+  animation: storybookSway 6.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.storybook-breathe {
+  animation: storybookBreathe 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes charAmaruIdle {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(1.5px, -4px, 0) rotate(1.8deg);
+  }
+}
+
+@keyframes charSisaIdle {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(1.4deg) scale(1);
+  }
+  33% {
+    transform: translate3d(-1.5px, -4.5px, 0) rotate(-1.2deg) scale(1.03);
+  }
+  66% {
+    transform: translate3d(1px, -2px, 0) rotate(1.8deg) scale(1.01);
+  }
+}
+
+@keyframes charIntiIdle {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(0px, -5px, 0) rotate(-2deg) scale(1.035);
+  }
+  50% {
+    transform: translate3d(0px, -1px, 0) rotate(1.6deg) scale(1);
+  }
+  75% {
+    transform: translate3d(0px, -4px, 0) rotate(-1deg) scale(1.025);
+  }
+}
+
+@keyframes charKillaIdle {
+  0%, 100% {
+    transform: translate3d(-1px, 0px, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(1.5px, -5px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes charSpeakingBounce {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.2deg) scale(1);
+  }
+  25% {
+    transform: translate3d(0px, -6px, 0) rotate(1.8deg) scale(1.045);
+  }
+  50% {
+    transform: translate3d(0px, -1px, 0) rotate(-1deg) scale(1.01);
+  }
+  75% {
+    transform: translate3d(0px, -5px, 0) rotate(2deg) scale(1.04);
+  }
+}
+
+@keyframes charPortraitBreath {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(0px, -2px, 0);
+  }
+}
+
+.char-anim-amaru {
+  animation: charAmaruIdle 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.char-anim-sisa {
+  animation: charSisaIdle 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.char-anim-inti {
+  animation: charIntiIdle 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.char-anim-killa {
+  animation: charKillaIdle 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.char-anim-speaking {
+  animation: charSpeakingBounce 0.72s ease-in-out infinite;
+  will-change: transform;
+}
+
+.char-portrait-alive {
+  animation: charPortraitBreath 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.storybook-reveal {
+  animation: storybookReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes galleryProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.gallery-progress-bar {
+  transform-origin: left center;
+  animation: galleryProgress 10s linear forwards;
+  will-change: transform;
+}
+
+@keyframes relicPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes relicRaySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes relicPipReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes relicBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.relic-backdrop-in {
+  animation: relicBackdropIn 200ms ease-out forwards;
+}
+
+.relic-pop-in {
+  animation: relicPopIn 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.relic-ray-spin {
+  animation: relicRaySpin 18s linear infinite;
+  will-change: transform;
+}
+
+.relic-pip-reveal {
+  opacity: 0;
+  animation: relicPipReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

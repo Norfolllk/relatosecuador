@@ -1,132 +1,240 @@
-import 'dotenv/config';
 import express from 'express';
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import type { Request, Response } from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const isProduction = process.env.NODE_ENV === 'production';
-const port = Number(process.env.PORT || 3000);
-const host = '0.0.0.0';
 
-interface MediatecaItem {
-  filename: string;
-  url: string;
-  series: string;
-  section: string;
-  index: string;
-  title: string;
+const PORT = Number(process.env.PORT) || 3000;
+const IS_PROD = process.env.NODE_ENV === 'production';
+
+const PUBLIC_ASSETS_DIR = path.resolve(__dirname, 'public', 'assets', 'aistudio');
+const DIST_DIR = path.resolve(__dirname, 'dist');
+const DIST_ASSETS_DIR = path.resolve(DIST_DIR, 'assets', 'aistudio');
+
+const SAVED_HTML_FILENAME = 'historia-ecuador-3d-saved.html';
+const SAVED_META_FILENAME = 'historia-ecuador-3d-saved.meta.json';
+const SAVED_PUBLIC_URL = `/assets/aistudio/${SAVED_HTML_FILENAME}`;
+const MAX_HTML_BYTES = 45 * 1024 * 1024;
+
+interface SavedMapMeta {
+  name: string;
+  sizeBytes: number;
+  updatedAt: number;
 }
 
-const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
-
-function formatSlugTitle(raw: string): string {
-  const withoutExt = raw.replace(/\.(jpg|jpeg|png|webp)$/i, '');
-  const spaced = withoutExt.replace(/[-_]+/g, ' ').trim();
-  if (!spaced) return raw;
-  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+function assertInsideDir(baseDir: string, targetPath: string): string {
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(targetPath);
+  if (!resolvedTarget.startsWith(resolvedBase + path.sep)) {
+    throw new Error('Ruta de archivo no permitida.');
+  }
+  return resolvedTarget;
 }
 
-async function listMediatecaItems(): Promise<MediatecaItem[]> {
-  const dir = path.join(__dirname, 'public', 'assets', 'mediateca');
+function sanitizeDisplayName(rawName: unknown): string {
+  if (typeof rawName !== 'string') return 'historia-ecuador-3d.html';
+  const base = path.basename(rawName.trim()).replace(/[\x00-\x1f\x7f<>:"/\\|?*]/g, '');
+  const trimmed = base.slice(0, 120).trim();
+  if (!trimmed) return 'historia-ecuador-3d.html';
+  const lower = trimmed.toLowerCase();
+  if (!lower.endsWith('.html') && !lower.endsWith('.htm')) {
+    return `${trimmed}.html`;
+  }
+  return trimmed;
+}
+
+function isSameOriginMutation(req: Request): boolean {
+  const requestedWith = req.headers['x-requested-with'];
+  if (requestedWith !== 'fetch') return false;
+
+  const originHeader = req.headers.origin;
+  if (!originHeader || typeof originHeader !== 'string') return true;
+
   try {
-    const entries = await fs.readdir(dir);
-    return entries
-      .filter((name) => IMAGE_EXTENSIONS.has(path.extname(name).toLowerCase()))
-      .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }))
-      .map((filename) => {
-        const match = /^(\d+)_(\d+)_(\d+)_(.+)\.[^.]+$/.exec(filename);
-        if (match) {
-          return {
-            filename,
-            url: `/assets/mediateca/${encodeURIComponent(filename)}`,
-            series: match[1],
-            section: match[2],
-            index: match[3],
-            title: formatSlugTitle(match[4]),
-          };
-        }
-        return {
-          filename,
-          url: `/assets/mediateca/${encodeURIComponent(filename)}`,
-          series: 'otros',
-          section: '0',
-          index: '0',
-          title: formatSlugTitle(filename),
-        };
-      });
+    const originHost = new URL(originHeader).host;
+    const forwardedHost = req.headers['x-forwarded-host'];
+    const hostHeader =
+      (typeof forwardedHost === 'string' && forwardedHost.split(',')[0].trim()) ||
+      req.headers.host ||
+      '';
+    return Boolean(hostHeader) && originHost === hostHeader;
   } catch {
-    return [];
+    return false;
+  }
+}
+
+function readSavedMeta(): SavedMapMeta | null {
+  try {
+    const htmlPath = assertInsideDir(
+      PUBLIC_ASSETS_DIR,
+      path.join(PUBLIC_ASSETS_DIR, SAVED_HTML_FILENAME)
+    );
+    if (!fs.existsSync(htmlPath)) return null;
+    const stat = fs.statSync(htmlPath);
+    const metaPath = assertInsideDir(
+      PUBLIC_ASSETS_DIR,
+      path.join(PUBLIC_ASSETS_DIR, SAVED_META_FILENAME)
+    );
+    if (fs.existsSync(metaPath)) {
+      const parsed = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as Partial<SavedMapMeta>;
+      if (typeof parsed.name === 'string' && typeof parsed.updatedAt === 'number') {
+        return {
+          name: sanitizeDisplayName(parsed.name),
+          sizeBytes: typeof parsed.sizeBytes === 'number' ? parsed.sizeBytes : stat.size,
+          updatedAt: parsed.updatedAt,
+        };
+      }
+    }
+    return {
+      name: SAVED_HTML_FILENAME,
+      sizeBytes: stat.size,
+      updatedAt: Math.round(stat.mtimeMs),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeFileAtomically(baseDir: string, filename: string, content: Buffer | string): string {
+  fs.mkdirSync(baseDir, { recursive: true });
+  const targetPath = assertInsideDir(baseDir, path.join(baseDir, filename));
+  const tmpPath = assertInsideDir(
+    baseDir,
+    path.join(baseDir, `.${filename}.${process.pid}.${Date.now()}.tmp`)
+  );
+  fs.writeFileSync(tmpPath, content);
+  fs.renameSync(tmpPath, targetPath);
+  return targetPath;
+}
+
+function removeFileIfPresent(baseDir: string, filename: string): void {
+  const targetPath = assertInsideDir(baseDir, path.join(baseDir, filename));
+  if (fs.existsSync(targetPath)) {
+    fs.unlinkSync(targetPath);
   }
 }
 
 async function startServer(): Promise<void> {
   const app = express();
-  app.use(express.json({ limit: '5mb' }));
+  app.set('trust proxy', 1);
 
-  // Serve real imported files from public/assets/mediateca
-  app.get('/api/mediateca', async (_req, res) => {
-    const items = await listMediatecaItems();
-    res.json({ count: items.length, items });
+  app.get('/api/map3d-saved', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const meta = readSavedMeta();
+    if (!meta) {
+      res.json({ saved: false, name: null, url: null });
+      return;
+    }
+    res.json({
+      saved: true,
+      name: meta.name,
+      url: `${SAVED_PUBLIC_URL}?v=${meta.updatedAt}`,
+      sizeBytes: meta.sizeBytes,
+      updatedAt: meta.updatedAt,
+    });
   });
 
-  // Serve supplementary curriculum notes imported in public/assets/aistudio/
-  app.get('/api/faltantes', async (_req, res) => {
-    const filePath = path.join(
-      __dirname,
-      'public',
-      'assets',
-      'aistudio',
-      'faltantes-portal_cc57366c.md',
-    );
+  app.post(
+    '/api/map3d-saved',
+    express.raw({ type: ['text/html', 'application/octet-stream'], limit: MAX_HTML_BYTES }),
+    (req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-store');
+      if (!isSameOriginMutation(req)) {
+        res.status(403).json({ ok: false, error: 'Solicitud no autorizada.' });
+        return;
+      }
+
+      if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
+        res.status(400).json({ ok: false, error: 'No se recibió contenido HTML.' });
+        return;
+      }
+
+      if (req.body.length > MAX_HTML_BYTES) {
+        res.status(413).json({ ok: false, error: 'El archivo supera el límite permitido (45 MB).' });
+        return;
+      }
+
+      const headSnippet = req.body.subarray(0, 512).toString('utf8').trimStart().toLowerCase();
+      if (!headSnippet.startsWith('<!doctype html') && !headSnippet.startsWith('<html')) {
+        res.status(400).json({ ok: false, error: 'El archivo no parece ser un documento HTML válido.' });
+        return;
+      }
+
+      let displayName = 'historia-ecuador-3d.html';
+      const rawHeader = req.headers['x-map-filename'];
+      if (typeof rawHeader === 'string') {
+        try {
+          displayName = sanitizeDisplayName(decodeURIComponent(rawHeader));
+        } catch {
+          displayName = sanitizeDisplayName(rawHeader);
+        }
+      }
+
+      const meta: SavedMapMeta = {
+        name: displayName,
+        sizeBytes: req.body.length,
+        updatedAt: Date.now(),
+      };
+
+      try {
+        writeFileAtomically(PUBLIC_ASSETS_DIR, SAVED_HTML_FILENAME, req.body);
+        writeFileAtomically(PUBLIC_ASSETS_DIR, SAVED_META_FILENAME, JSON.stringify(meta));
+        if (fs.existsSync(DIST_DIR)) {
+          writeFileAtomically(DIST_ASSETS_DIR, SAVED_HTML_FILENAME, req.body);
+          writeFileAtomically(DIST_ASSETS_DIR, SAVED_META_FILENAME, JSON.stringify(meta));
+        }
+        res.json({
+          ok: true,
+          name: meta.name,
+          url: `${SAVED_PUBLIC_URL}?v=${meta.updatedAt}`,
+          sizeBytes: meta.sizeBytes,
+          updatedAt: meta.updatedAt,
+        });
+      } catch {
+        res.status(500).json({ ok: false, error: 'No se pudo guardar el HTML en el servidor.' });
+      }
+    }
+  );
+
+  app.delete('/api/map3d-saved', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!isSameOriginMutation(req)) {
+      res.status(403).json({ ok: false, error: 'Solicitud no autorizada.' });
+      return;
+    }
+
     try {
-      const markdown = await fs.readFile(filePath, 'utf-8');
-      res.json({ markdown });
+      removeFileIfPresent(PUBLIC_ASSETS_DIR, SAVED_HTML_FILENAME);
+      removeFileIfPresent(PUBLIC_ASSETS_DIR, SAVED_META_FILENAME);
+      if (fs.existsSync(DIST_ASSETS_DIR)) {
+        removeFileIfPresent(DIST_ASSETS_DIR, SAVED_HTML_FILENAME);
+        removeFileIfPresent(DIST_ASSETS_DIR, SAVED_META_FILENAME);
+      }
+      res.json({ ok: true });
     } catch {
-      res.status(404).json({ error: 'Archivo faltantes-portal no disponible.' });
+      res.status(500).json({ ok: false, error: 'No se pudo eliminar el HTML del servidor.' });
     }
   });
 
-  // Graceful stubs for AI routes called by the pre-built galeria & mapa-3d sub-apps
-  app.post('/api/adapt-script', (_req, res) => {
-    res.status(503).json({
-      error:
-        'La ruta original /api/adapt-script no se incluyó al importar el repositorio desde GitHub.',
+  if (IS_PROD) {
+    app.use(express.static(DIST_DIR));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(DIST_DIR, 'index.html'));
     });
-  });
-
-  app.post('/api/tts', (_req, res) => {
-    res.status(503).json({
-      error:
-        'La ruta original /api/tts no se incluyó al importar el repositorio desde GitHub.',
-    });
-  });
-
-  app.post('/api/scene3d/analyze', (_req, res) => {
-    res.status(503).json({
-      error:
-        'La ruta original /api/scene3d/analyze no se incluyó al importar el repositorio desde GitHub.',
-    });
-  });
-
-  if (!isProduction) {
+  } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
-    const distDir = path.join(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get(/^(?!\/api\/).*/, (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
   }
 
-  app.listen(port, host, () => {
-    console.log(`Server listening on http://${host}:${port}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://localhost:${PORT}`);
   });
 }
 

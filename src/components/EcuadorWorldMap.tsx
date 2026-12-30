@@ -79,6 +79,8 @@ interface EcuadorWorldMapProps {
   onPlayTopicGame?: (topicGameId: string) => void;
   onOpenProgressRelic?: (unitId: UnitId, storyId: string) => void;
   belowRelicShelf?: React.ReactNode;
+  aboveWorldButtons?: React.ReactNode;
+  onOpenUnitAssessment?: (unitId: UnitId) => void;
 }
 
 type LevelState = 'done' | 'current' | 'locked';
@@ -729,6 +731,8 @@ export const EcuadorWorldMap: React.FC<EcuadorWorldMapProps> = ({
   onPlayTopicGame,
   onOpenProgressRelic,
   belowRelicShelf,
+  aboveWorldButtons,
+  onOpenUnitAssessment,
 }) => {
   const [mapOpen, setMapOpen] = useState(false);
   const [levelDetailsOpen, setLevelDetailsOpen] = useState(false);
@@ -2180,6 +2184,7 @@ export const EcuadorWorldMap: React.FC<EcuadorWorldMapProps> = ({
 
           {/* 4 World/Round Cards Strip + Two Independent Toggle Buttons */}
           <div className="order-1 space-y-3">
+            {aboveWorldButtons}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
               {worldSummaries.map((w) => {
                 const theme = WORLD_THEMES[w.uid];
@@ -2262,6 +2267,22 @@ export const EcuadorWorldMap: React.FC<EcuadorWorldMapProps> = ({
                 );
               })}
             </div>
+
+            {onOpenUnitAssessment && currentWorld.isComplete && (
+              <div className="rounded-2xl border-2 border-emerald-600 bg-emerald-50 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs text-emerald-950">
+                  <strong>¡Unidad {currentWorld.uid.replace('u', '')} completada!</strong> Ya puedes responder su evaluación final y la encuesta ARCS.
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenUnitAssessment(currentWorld.uid)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer shrink-0"
+                >
+                  <span>Ir al cuestionario de la unidad</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
 
             {/* Two Separate Toggle Buttons: Map Canvas & Selected Level Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
