@@ -1,0 +1,6 @@
+{
+  "name": "Relatos del Ecuador · Estudios Sociales 5.º EGB",
+  "description": "Historias interactivas ilustradas con personajes guía basadas en el texto de Estudios Sociales 5.º EGB del Ecuador (Unidades 3 a 6).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
