@@ -74,6 +74,7 @@ import { DeveloperAtlasTab } from './DeveloperAtlasTab';
 import { DeveloperGalleryTab } from './DeveloperGalleryTab';
 import { DeveloperMediaTab, DeveloperMediaTools } from './DeveloperMediaTools';
 import { DeveloperMediatecaTab } from './DeveloperMediatecaTab';
+import { DeveloperReferenceDocsTab } from './DeveloperReferenceDocsTab';
 import { DeveloperTimelineMapTab } from './DeveloperTimelineMapTab';
 
 export type DeveloperTab =
@@ -85,6 +86,7 @@ export type DeveloperTab =
   | 'atlas'
   | 'timeline-map'
   | 'mediateca'
+  | 'docs'
   | DeveloperMediaTab;
 
 interface DeveloperStudioViewProps {
@@ -790,6 +792,7 @@ export const DeveloperStudioView: React.FC<DeveloperStudioViewProps> = ({
                 { id: 'changes', label: 'Cambios' },
                 { id: 'check', label: 'Diagnóstico' },
                 { id: 'backup', label: 'Respaldo' },
+                { id: 'docs', label: 'Documentos' },
               ] as const
             ).map((tab) => (
               <button
@@ -3298,6 +3301,8 @@ export const DeveloperStudioView: React.FC<DeveloperStudioViewProps> = ({
       {activeTab === 'images' && <DeveloperGalleryTab />}
 
       {activeTab === 'mediateca' && <DeveloperMediatecaTab />}
+
+      {activeTab === 'docs' && <DeveloperReferenceDocsTab />}
 
       {(activeTab === 'changes' ||
         activeTab === 'check' ||

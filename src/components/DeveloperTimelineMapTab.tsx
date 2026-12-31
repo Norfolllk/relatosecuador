@@ -1182,7 +1182,7 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
           <iframe
             ref={map3DIframeRef}
             key={customMap3DUrl ?? 'base-3d-map'}
-            src={customMap3DUrl ?? `${INTERACTIVE_3D_MAP_URL}?v=10-atlas122`}
+            src={customMap3DUrl ?? `${INTERACTIVE_3D_MAP_URL}?v=12-atlas123`}
             title={customMap3DName ?? 'Historia del Ecuador en 3D — Relieve, Culturas y Arqueoastronomía'}
             onLoad={() => {
               setIsMap3DLoading(false);

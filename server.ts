@@ -1,8 +1,12 @@
 import express from 'express';
 import type { Request, Response } from 'express';
+import dotenv from 'dotenv';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { handleScene3dAnalyze } from './scene3dAnalyze.ts';
+
+dotenv.config({ quiet: true });
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -218,6 +222,12 @@ async function startServer(): Promise<void> {
       res.status(500).json({ ok: false, error: 'No se pudo eliminar el HTML del servidor.' });
     }
   });
+
+  app.post(
+    '/api/scene3d/analyze',
+    express.json({ limit: '25mb' }),
+    handleScene3dAnalyze
+  );
 
   if (IS_PROD) {
     app.use(express.static(DIST_DIR));

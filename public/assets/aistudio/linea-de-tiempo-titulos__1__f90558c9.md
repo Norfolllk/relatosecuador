@@ -1,0 +1,1781 @@
+# Línea de tiempo visual por época
+
+97 registros del Atlas y 25 lugares principales.
+
+## 1. Geología y Arcaico (~100 M – 2 M años)
+
+### Lugares principales
+- Puyango
+  - **Ubicación:**
+    - Lugar: Bosque Petrificado de Puyango, cantones Puyango y Las Lajas
+    - Provincia o departamento: Loja y El Oro
+    - Capital: Loja / Machala
+    - Coordenadas: -3.88,-80.08 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-3.88,-80.08)
+  - **Escena 1** (mapa, vista superior): Cuenca fluvial con ríos sinuosos, bosque denso de coníferas y helechos, y un volcán lejano; zonas donde la ceniza cubre los troncos.
+  - **Escena 2** (vista isométrica): Bloque de terreno en corte: árboles altos, río y capas de ceniza y sedimento sepultando troncos caídos.
+  - **Escena 3** (nivel del suelo): Desde la orilla, entre helechos, araucarias gigantes bajo un cielo con ceniza; ningún ser humano.
+  - **Área geográfica (aproximada):**
+    - Norte: río Puyango (El Oro)
+    - Sur: cantones Puyango y Las Lajas, hacia Macará
+    - Este: estribaciones andinas de Loja
+    - Oeste: frontera con Perú
+- Los Andes
+  - **Ubicación:**
+    - Lugar: Cordilleras de los Andes; referencia en el volcán Chimborazo
+    - Provincia o departamento: Sierra (varias)
+    - Capital: Quito (capital nacional)
+    - Coordenadas: -1.469,-78.817 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.469,-78.817)
+  - **Escena 1** (mapa, vista superior): Dos cordilleras paralelas norte-sur, callejón interandino al centro, volcanes rotulados y ríos hacia Pacífico y Amazonía.
+  - **Escena 2** (vista isométrica): Bloque en relieve con costa, cordillera Occidental, valle, cordillera Oriental y Amazonía.
+  - **Escena 3** (nivel del suelo): Desde el valle, conos volcánicos activos y nevados a ambos lados, con páramo sin construcciones.
+  - **Área geográfica (aproximada):**
+    - Norte: Nudo de Pasto, Colombia
+    - Sur: Nudo de Loja, hacia Perú
+    - Este: estribaciones amazónicas
+    - Oeste: llanuras de la Costa
+- Galápagos
+  - **Ubicación:**
+    - Lugar: Archipiélago de Galápagos
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.67,-90.55 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.67,-90.55)
+  - **Escena 1** (mapa, vista superior): Archipiélago sobre el punto caliente, con islas jóvenes al oeste y antiguas al este, y flecha del movimiento de la placa.
+  - **Escena 2** (vista isométrica): Corte del océano con penacho de magma, islas emergentes y antiguas erosionadas.
+  - **Escena 3** (nivel del suelo): Costa de lava negra recién enfriada, fumarolas, aves marinas e iguanas.
+  - **Área geográfica (aproximada):**
+    - Norte: isla Darwin
+    - Sur: isla Española
+    - Este: isla San Cristóbal
+    - Oeste: isla Fernandina
+
+### Lugar / Sitio (2)
+- Archipiélago de Galápagos (origen volcánico)
+  - **Ubicación:**
+    - Lugar: Archipiélago de Galápagos
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.67,-90.55 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.67,-90.55)
+  - **Escena 1** (mapa, vista superior): Archipiélago sobre el punto caliente, con islas jóvenes al oeste y antiguas al este, y flecha del movimiento de la placa.
+  - **Escena 2** (vista isométrica): Corte del océano con penacho de magma, islas emergentes y antiguas erosionadas.
+  - **Escena 3** (nivel del suelo): Costa de lava negra recién enfriada, fumarolas, aves marinas e iguanas.
+  - **Área geográfica (aproximada):**
+    - Norte: isla Darwin
+    - Sur: isla Española
+    - Este: isla San Cristóbal
+    - Oeste: isla Fernandina
+- Cordilleras Occidental y Oriental y volcanes andinos
+  - **Ubicación:**
+    - Lugar: Cordilleras de los Andes; referencia en el volcán Chimborazo
+    - Provincia o departamento: Sierra (varias)
+    - Capital: Quito (capital nacional)
+    - Coordenadas: -1.469,-78.817 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.469,-78.817)
+  - **Escena 1** (mapa, vista superior): Dos cordilleras paralelas norte-sur, callejón interandino al centro, volcanes rotulados y ríos hacia Pacífico y Amazonía.
+  - **Escena 2** (vista isométrica): Bloque en relieve con costa, cordillera Occidental, valle, cordillera Oriental y Amazonía.
+  - **Escena 3** (nivel del suelo): Desde el valle, conos volcánicos activos y nevados a ambos lados, con páramo sin construcciones.
+  - **Área geográfica (aproximada):**
+    - Norte: Nudo de Pasto, Colombia
+    - Sur: Nudo de Loja, hacia Perú
+    - Este: estribaciones amazónicas
+    - Oeste: llanuras de la Costa
+
+### Área protegida (1)
+- Bosque Petrificado de Puyango
+  - **Ubicación:**
+    - Lugar: Bosque Petrificado de Puyango, cantones Puyango y Las Lajas
+    - Provincia o departamento: Loja y El Oro
+    - Capital: Loja / Machala
+    - Coordenadas: -3.88,-80.08 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-3.88,-80.08)
+  - **Escena 1** (mapa, vista superior): Cuenca fluvial con ríos sinuosos, bosque denso de coníferas y helechos, y un volcán lejano; zonas donde la ceniza cubre los troncos.
+  - **Escena 2** (vista isométrica): Bloque de terreno en corte: árboles altos, río y capas de ceniza y sedimento sepultando troncos caídos.
+  - **Escena 3** (nivel del suelo): Desde la orilla, entre helechos, araucarias gigantes bajo un cielo con ceniza; ningún ser humano.
+  - **Área geográfica (aproximada):**
+    - Norte: río Puyango (El Oro)
+    - Sur: cantones Puyango y Las Lajas, hacia Macará
+    - Este: estribaciones andinas de Loja
+    - Oeste: frontera con Perú
+
+## 2. Precerámico y orígenes (Antes de 3500 a. C.)
+
+### Lugares principales
+- Las Vegas
+  - **Ubicación:**
+    - Lugar: Sitio Amantes de Sumpa, ciudad de Santa Elena
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.22,-80.87 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.22,-80.87)
+  - **Escena 1** (mapa, vista superior): Península seca con quebrada, manglar cercano, pocas chozas dispersas, pequeños huertos y área de entierros.
+  - **Escena 2** (vista isométrica): Claro con chozas pequeñas de ramas, fogones, huerto de calabazas y sendero al mar.
+  - **Escena 3** (nivel del suelo): Frente a una choza, familia preparando pescado y conchas; redes secándose y vegetación seca.
+  - **Área geográfica (aproximada):**
+    - Norte: costa norte de la península de Santa Elena
+    - Sur: costa hacia Anconcito
+    - Este: tierras secas hacia Zapotal
+    - Oeste: océano Pacífico (Salinas)
+
+### Cultura (1)
+- Cultura Las Vegas y los Amantes de Sumpa
+  - **Ubicación:**
+    - Lugar: Sitio Amantes de Sumpa, ciudad de Santa Elena
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.22,-80.87 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.22,-80.87)
+  - **Escena 1** (mapa, vista superior): Península seca con quebrada, manglar cercano, pocas chozas dispersas, pequeños huertos y área de entierros.
+  - **Escena 2** (vista isométrica): Claro con chozas pequeñas de ramas, fogones, huerto de calabazas y sendero al mar.
+  - **Escena 3** (nivel del suelo): Frente a una choza, familia preparando pescado y conchas; redes secándose y vegetación seca.
+  - **Área geográfica (aproximada):**
+    - Norte: costa norte de la península de Santa Elena
+    - Sur: costa hacia Anconcito
+    - Este: tierras secas hacia Zapotal
+    - Oeste: océano Pacífico (Salinas)
+
+### Hito (3)
+- Bandas nómadas (caza, pesca y recolección)
+  - **Ubicación:**
+    - Lugar: Sitio Amantes de Sumpa, ciudad de Santa Elena
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.22,-80.87 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.22,-80.87)
+  - **Escena 1** (mapa, vista superior): Mapa de la península con campamentos, rutas estacionales, zonas de caza, pesca y recolección.
+  - **Escena 2** (vista isométrica): Campamento desmontable entre bosque y río.
+  - **Escena 3** (nivel del suelo): Pequeña banda familiar caminando con lanzas, cestas y pieles, entre bosque y río, hacia un nuevo campamento.
+  - **Área geográfica (aproximada):**
+    - Norte: costa norte de la península de Santa Elena
+    - Sur: costa hacia Anconcito
+    - Este: tierras secas hacia Zapotal
+    - Oeste: océano Pacífico (Salinas)
+- Observación femenina y domesticación de semillas
+  - **Ubicación:**
+    - Lugar: Sitio Amantes de Sumpa, ciudad de Santa Elena
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.22,-80.87 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.22,-80.87)
+  - **Escena 1** (mapa, vista superior): Mapa del campamento con la orilla húmeda donde caen semillas y brotan plantas.
+  - **Escena 2** (vista isométrica): Corte del suelo con semillas germinando junto a las chozas.
+  - **Escena 3** (nivel del suelo): Mujeres agachadas observando brotes nuevos en tierra húmeda junto al campamento, con semillas en la mano.
+  - **Área geográfica (aproximada):**
+    - Norte: costa norte de la península de Santa Elena
+    - Sur: costa hacia Anconcito
+    - Este: tierras secas hacia Zapotal
+    - Oeste: océano Pacífico (Salinas)
+- Transición del nomadismo al semisedentarismo
+  - **Ubicación:**
+    - Lugar: Sitio Amantes de Sumpa, ciudad de Santa Elena
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.22,-80.87 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.22,-80.87)
+  - **Escena 1** (mapa, vista superior): Mapa que compara rutas nómadas con un campamento que se vuelve permanente.
+  - **Escena 2** (vista isométrica): Dos bloques: refugio temporal y aldea pequeña con huerto.
+  - **Escena 3** (nivel del suelo): Familias que regresan a un campamento con chozas y encuentran plantas listas para cosechar.
+  - **Área geográfica (aproximada):**
+    - Norte: costa norte de la península de Santa Elena
+    - Sur: costa hacia Anconcito
+    - Este: tierras secas hacia Zapotal
+    - Oeste: océano Pacífico (Salinas)
+
+## 3. Período Formativo (3500–300 a. C.)
+
+### Lugares principales
+- Cuenca del Guayas
+  - **Ubicación:**
+    - Lugar: Cuenca baja del río Guayas
+    - Provincia o departamento: Guayas y Los Ríos
+    - Capital: Guayaquil / Babahoyo
+    - Coordenadas: -1.90,-79.75 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.90,-79.75)
+  - **Escena 1** (mapa, vista superior): Red de ríos hacia el golfo, llanuras inundables, manglares, campos y aldeas en partes altas.
+  - **Escena 2** (vista isométrica): Sector inundado con campos elevados, canales, canoas y viviendas sobre montículos.
+  - **Escena 3** (nivel del suelo): Desde una canoa en un canal, maíz a los lados, aves y montañas lejanas.
+  - **Área geográfica (aproximada):**
+    - Norte: cuencas de los ríos Daule y Babahoyo
+    - Sur: golfo de Guayaquil
+    - Este: estribaciones de la cordillera Occidental
+    - Oeste: cordillera Chongón-Colonche
+- Valdivia · Chanduy
+  - **Ubicación:**
+    - Lugar: Valle de Chanduy y sitio tipo Valdivia
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -1.94,-80.73 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.94,-80.73)
+  - **Escena 1** (mapa, vista superior): Valle del río Verde y costa de Santa Elena, con aldeas sobre lomas, huertos en la vega y senderos al mar.
+  - **Escena 2** (vista isométrica): Aldea de casas elípticas de techo vegetal, cultivos de maíz junto al río y alfarería al aire libre.
+  - **Escena 3** (nivel del suelo): Alfarera modelando una figurilla junto a su casa, vasijas, metate y humo de fogón.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Manabí
+    - Sur: El Oro
+    - Este: cuenca baja del Guayas
+    - Oeste: océano Pacífico
+- Machalilla–Chorrera
+  - **Ubicación:**
+    - Lugar: Sitio de Machalilla, cantón Puerto López
+    - Provincia o departamento: Manabí
+    - Capital: Portoviejo
+    - Coordenadas: -1.48,-80.77 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-1.48,-80.77)
+  - **Escena 1** (mapa, vista superior): Aldeas costeras de Santa Elena y sur de Manabí, con huertos, playa y senderos entre ellas.
+  - **Escena 2** (vista isométrica): Grupo de casas sobre pilotes bajos o a ras de suelo, taller de cerámica y balsas en la playa.
+  - **Escena 3** (nivel del suelo): Alfarero pintando una botella de asa de estribo, con vasijas rojas y el mar detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: centro de Manabí
+    - Sur: península de Santa Elena
+    - Este: cordillera Chongón-Colonche
+    - Oeste: océano Pacífico
+- Cotocollao
+  - **Ubicación:**
+    - Lugar: Cotocollao, norte de Quito
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: -0.11,-78.49 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.11,-78.49)
+  - **Escena 1** (mapa, vista superior): Aldea en la meseta norte de Quito, con quebradas, casas agrupadas, área de entierros, cultivos y el Pichincha al oeste.
+  - **Escena 2** (vista isométrica): Casas rectangulares de bahareque y paja, patios, parcelas de maíz y papa, y lagunas cercanas.
+  - **Escena 3** (nivel del suelo): Familia puliendo cuencos finos en un patio, con el Pichincha al fondo.
+  - **Área geográfica (aproximada):**
+    - Norte: Pomasqui y la línea equinoccial
+    - Sur: sur de Quito
+    - Este: estribaciones hacia Tumbaco
+    - Oeste: laderas del Pichincha
+- Cerro Narrío
+  - **Ubicación:**
+    - Lugar: Cerro Narrío, junto a la ciudad de Cañar
+    - Provincia o departamento: Cañar
+    - Capital: Azogues
+    - Coordenadas: -2.56,-78.93 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.56,-78.93)
+  - **Escena 1** (mapa, vista superior): Loma junto a ríos en Cañar, casas en la cima y laderas, caminos hacia Costa y Amazonía.
+  - **Escena 2** (vista isométrica): Cerro habitado con viviendas en terrazas sencillas, corrales y área de intercambio.
+  - **Escena 3** (nivel del suelo): Comerciantes entregando conchas y recibiendo cerámica roja pulida frente a las casas.
+  - **Área geográfica (aproximada):**
+    - Norte: Cañar (El Tambo)
+    - Sur: norte de Loja
+    - Este: cordillera Oriental hacia la Amazonía
+    - Oeste: estribaciones hacia la Costa
+- Pastaza
+  - **Ubicación:**
+    - Lugar: Cuenca alta y media del río Pastaza
+    - Provincia o departamento: Pastaza y Morona Santiago
+    - Capital: Puyo / Macas
+    - Coordenadas: -1.80,-77.80 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.80,-77.80)
+  - **Escena 1** (mapa, vista superior): Río ancho con meandros, pequeñas aldeas en orillas altas y chacras abiertas en la selva.
+  - **Escena 2** (vista isométrica): Claro con casas comunales ovaladas, chacra de yuca y canoas amarradas.
+  - **Escena 3** (nivel del suelo): Mujer grabando incisiones geométricas en una vasija a la sombra, con el río detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: cuenca del río Curaray
+    - Sur: cuenca del río Morona
+    - Este: llanura amazónica hacia Perú
+    - Oeste: estribaciones de los Andes (Puyo)
+- Humboldt y El Niño
+  - **Ubicación:**
+    - Lugar: Océano Pacífico frente al Ecuador
+    - Provincia o departamento: Mar, sin provincia
+    - Capital: No aplica
+    - Coordenadas: -1.00,-82.00 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.00,-82.00)
+  - **Escena 1** (mapa, vista superior): Pacífico oriental con la corriente fría de Humboldt y el calentamiento de El Niño, con flechas y temperaturas.
+  - **Escena 2** (vista isométrica): Corte del océano y la costa: afloramiento frío frente a un año cálido con lluvias.
+  - **Escena 3** (nivel del suelo): Playa dividida: pesca abundante con cielo gris fresco y, al lado, lluvia intensa e inundación.
+  - **Área geográfica (aproximada):**
+    - Norte: aguas frente a Esmeraldas (El Niño llega desde el norte)
+    - Sur: costa del Perú (origen de Humboldt)
+    - Este: litoral ecuatoriano
+    - Oeste: Galápagos y Pacífico abierto
+
+### Cultura (7)
+- Cultura Valdivia
+  - **Ubicación:**
+    - Lugar: Valle de Chanduy y sitio tipo Valdivia
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -1.94,-80.73 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.94,-80.73)
+  - **Escena 1** (mapa, vista superior): Valle del río Verde y costa de Santa Elena, con aldeas sobre lomas, huertos en la vega y senderos al mar.
+  - **Escena 2** (vista isométrica): Aldea de casas elípticas de techo vegetal, cultivos de maíz junto al río y alfarería al aire libre.
+  - **Escena 3** (nivel del suelo): Alfarera modelando una figurilla junto a su casa, vasijas, metate y humo de fogón.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Manabí
+    - Sur: El Oro
+    - Este: cuenca baja del Guayas
+    - Oeste: océano Pacífico
+- Cultura Machalilla
+  - **Ubicación:**
+    - Lugar: Sitio de Machalilla, cantón Puerto López
+    - Provincia o departamento: Manabí
+    - Capital: Portoviejo
+    - Coordenadas: -1.48,-80.77 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-1.48,-80.77)
+  - **Escena 1** (mapa, vista superior): Aldeas costeras de Santa Elena y sur de Manabí, con huertos, playa y senderos entre ellas.
+  - **Escena 2** (vista isométrica): Grupo de casas sobre pilotes bajos o a ras de suelo, taller de cerámica y balsas en la playa.
+  - **Escena 3** (nivel del suelo): Alfarero pintando una botella de asa de estribo, con vasijas rojas y el mar detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: centro de Manabí
+    - Sur: península de Santa Elena
+    - Este: cordillera Chongón-Colonche
+    - Oeste: océano Pacífico
+- Tradición cerámica Pastaza
+  - **Ubicación:**
+    - Lugar: Cuenca alta y media del río Pastaza
+    - Provincia o departamento: Pastaza y Morona Santiago
+    - Capital: Puyo / Macas
+    - Coordenadas: -1.80,-77.80 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.80,-77.80)
+  - **Escena 1** (mapa, vista superior): Río ancho con meandros, pequeñas aldeas en orillas altas y chacras abiertas en la selva.
+  - **Escena 2** (vista isométrica): Claro con casas comunales ovaladas, chacra de yuca y canoas amarradas.
+  - **Escena 3** (nivel del suelo): Mujer grabando incisiones geométricas en una vasija a la sombra, con el río detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: cuenca del río Curaray
+    - Sur: cuenca del río Morona
+    - Este: llanura amazónica hacia Perú
+    - Oeste: estribaciones de los Andes (Puyo)
+- Estilos cerámicos del Litoral: Valdivia, Machalilla y Chorrera
+  - **Ubicación:**
+    - Lugar: Litoral central
+    - Provincia o departamento: Santa Elena, Guayas, Manabí y Los Ríos
+    - Capital: Guayaquil / Portoviejo
+    - Coordenadas: -1.80,-80.30 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.80,-80.30)
+  - **Escena 1** (mapa, vista superior): Mapa de la costa con tres zonas señaladas: Valdivia, Machalilla y Chorrera.
+  - **Escena 2** (vista isométrica): Tres talleres en línea, cada uno con sus piezas y herramientas propias.
+  - **Escena 3** (nivel del suelo): Mesa a la altura de los ojos con figurilla Valdivia, asa de estribo y botella silbato, en ese orden.
+  - **Área geográfica (aproximada):**
+    - Norte: costa de Manabí
+    - Sur: El Oro
+    - Este: Los Ríos y Guayas
+    - Oeste: océano Pacífico
+- Cultura Cerro Narrío
+  - **Ubicación:**
+    - Lugar: Cerro Narrío, junto a la ciudad de Cañar
+    - Provincia o departamento: Cañar
+    - Capital: Azogues
+    - Coordenadas: -2.56,-78.93 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.56,-78.93)
+  - **Escena 1** (mapa, vista superior): Loma junto a ríos en Cañar, casas en la cima y laderas, caminos hacia Costa y Amazonía.
+  - **Escena 2** (vista isométrica): Cerro habitado con viviendas en terrazas sencillas, corrales y área de intercambio.
+  - **Escena 3** (nivel del suelo): Comerciantes entregando conchas y recibiendo cerámica roja pulida frente a las casas.
+  - **Área geográfica (aproximada):**
+    - Norte: Cañar (El Tambo)
+    - Sur: norte de Loja
+    - Este: cordillera Oriental hacia la Amazonía
+    - Oeste: estribaciones hacia la Costa
+- Cultura Cotocollao
+  - **Ubicación:**
+    - Lugar: Cotocollao, norte de Quito
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: -0.11,-78.49 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.11,-78.49)
+  - **Escena 1** (mapa, vista superior): Aldea en la meseta norte de Quito, con quebradas, casas agrupadas, área de entierros, cultivos y el Pichincha al oeste.
+  - **Escena 2** (vista isométrica): Casas rectangulares de bahareque y paja, patios, parcelas de maíz y papa, y lagunas cercanas.
+  - **Escena 3** (nivel del suelo): Familia puliendo cuencos finos en un patio, con el Pichincha al fondo.
+  - **Área geográfica (aproximada):**
+    - Norte: Pomasqui y la línea equinoccial
+    - Sur: sur de Quito
+    - Este: estribaciones hacia Tumbaco
+    - Oeste: laderas del Pichincha
+- Cultura Chorrera
+  - **Ubicación:**
+    - Lugar: Cerro de Chorrera, cuenca del río Babahoyo
+    - Provincia o departamento: Los Ríos
+    - Capital: Babahoyo
+    - Coordenadas: -1.80,-79.55 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-1.80,-79.55)
+  - **Escena 1** (mapa, vista superior): Litoral y cuenca baja con aldeas ribereñas, campos de maíz y rutas fluviales.
+  - **Escena 2** (vista isométrica): Aldea junto a un río con casas de techo inclinado, huertos, hornos y canoas.
+  - **Escena 3** (nivel del suelo): Artesana soplando una botella silbato, rodeada de figuras de animales en barro.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Esmeraldas
+    - Sur: golfo de Guayaquil
+    - Este: cuenca del Guayas, Los Ríos
+    - Oeste: océano Pacífico (Manabí)
+
+### Lugar / Sitio (3)
+- Real Alto (Cultura Valdivia)
+  - **Ubicación:**
+    - Lugar: Sitio Real Alto, valle de Chanduy
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.37,-80.72 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.37,-80.72)
+  - **Escena 1** (mapa, vista superior): Trazado rectangular con unas 90–100 casas alrededor de una plaza central alargada y montículos dentro de ella, sobre una loma.
+  - **Escena 2** (vista isométrica): Plaza con montículos y edificios públicos (casa de reuniones y casa osario), casas de bahareque y techo de paja.
+  - **Escena 3** (nivel del suelo): En la plaza, comunidad reunida en un festín frente al montículo, con casas grandes alrededor.
+  - **Área geográfica (aproximada):**
+    - Norte: lomas y vega alta del río Verde
+    - Sur: curso bajo del valle de Chanduy y el mar
+    - Este: interior del valle, hacia Guayaquil
+    - Oeste: península de Santa Elena
+- Cuencas fértiles y corrientes marinas del Pacífico
+  - **Ubicación:**
+    - Lugar: Cuenca baja del río Guayas
+    - Provincia o departamento: Guayas y Los Ríos
+    - Capital: Guayaquil / Babahoyo
+    - Coordenadas: -1.90,-79.75 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.90,-79.75)
+  - **Escena 1** (mapa, vista superior): Red de ríos hacia el golfo, llanuras inundables, manglares, campos y aldeas en partes altas.
+  - **Escena 2** (vista isométrica): Sector inundado con campos elevados, canales, canoas y viviendas sobre montículos.
+  - **Escena 3** (nivel del suelo): Desde una canoa en un canal, maíz a los lados, aves y montañas lejanas.
+  - **Área geográfica (aproximada):**
+    - Norte: cuencas de los ríos Daule y Babahoyo
+    - Sur: golfo de Guayaquil
+    - Este: estribaciones de la cordillera Occidental
+    - Oeste: cordillera Chongón-Colonche
+- Cueva de los Tayos
+  - **Ubicación:**
+    - Lugar: Cueva de los Tayos, cordillera del Cóndor
+    - Provincia o departamento: Morona Santiago
+    - Capital: Macas
+    - Coordenadas: -3.05,-78.21 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-3.05,-78.21)
+  - **Escena 1** (mapa, vista superior): Planta esquemática de la caverna con pozo de entrada, galerías y salas, en la cordillera del Cóndor.
+  - **Escena 2** (vista isométrica): Corte de la montaña con el pozo vertical, grandes salas y nidos de tayos.
+  - **Escena 3** (nivel del suelo): Desde el fondo del pozo, luz cenital, paredes de roca, aves y personas con antorchas.
+  - **Área geográfica (aproximada):**
+    - Norte: río Santiago
+    - Sur: cordillera del Cóndor, hacia el sur
+    - Este: frontera con Perú
+    - Oeste: valle del río Zamora
+
+### Hito (10)
+- Cultivo del maíz (Zea mays) y cerámica temprana
+  - **Ubicación:**
+    - Lugar: Valle de Chanduy y sitio tipo Valdivia
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -1.94,-80.73 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.94,-80.73)
+  - **Escena 1** (mapa, vista superior): Mapa del valle con maizales en la vega y talleres en la aldea.
+  - **Escena 2** (vista isométrica): Aldea con parcela de maíz y alfarería al aire libre.
+  - **Escena 3** (nivel del suelo): Familia desgranando maíz junto a vasijas de barro sobre un fogón.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Manabí
+    - Sur: El Oro
+    - Este: cuenca baja del Guayas
+    - Oeste: océano Pacífico
+- De cestas y zapallos al barro cocido
+  - **Ubicación:**
+    - Lugar: Valle de Chanduy y sitio tipo Valdivia
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -1.94,-80.73 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.94,-80.73)
+  - **Escena 1** (mapa, vista superior): Mapa de la costa con zonas de zapallo, arcilla y aldeas.
+  - **Escena 2** (vista isométrica): Taller con mates, cestas, arcilla y fogón.
+  - **Escena 3** (nivel del suelo): Comparación lado a lado: cesta y mate de zapallo que gotean frente a una olla de barro al fuego.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Manabí
+    - Sur: El Oro
+    - Este: cuenca baja del Guayas
+    - Oeste: océano Pacífico
+- Aldeas estables y viviendas duraderas
+  - **Ubicación:**
+    - Lugar: Sitio Real Alto, valle de Chanduy
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.37,-80.72 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.37,-80.72)
+  - **Escena 1** (mapa, vista superior): Plano de la aldea con casas permanentes y plaza.
+  - **Escena 2** (vista isométrica): Casa en corte: postes, paredes de bahareque y techo de palma.
+  - **Escena 3** (nivel del suelo): Construcción de una casa de madera, bahareque y techo de palma junto a una parcela sembrada.
+  - **Área geográfica (aproximada):**
+    - Norte: lomas y vega alta del río Verde
+    - Sur: curso bajo del valle de Chanduy y el mar
+    - Este: interior del valle, hacia Guayaquil
+    - Oeste: península de Santa Elena
+- Maíz de ocho hileras, metates y silos
+  - **Ubicación:**
+    - Lugar: Sitio Real Alto, valle de Chanduy
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.37,-80.72 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.37,-80.72)
+  - **Escena 1** (mapa, vista superior): Plano con casas, áreas de molienda y silos.
+  - **Escena 2** (vista isométrica): Vivienda en corte con silo subterráneo y metate.
+  - **Escena 3** (nivel del suelo): Mujer moliendo maíz en un metate, con mazorcas de ocho hileras y un silo subterráneo visto en corte.
+  - **Área geográfica (aproximada):**
+    - Norte: lomas y vega alta del río Verde
+    - Sur: curso bajo del valle de Chanduy y el mar
+    - Este: interior del valle, hacia Guayaquil
+    - Oeste: península de Santa Elena
+- Hornos cerrados y técnica del bruñido
+  - **Ubicación:**
+    - Lugar: Valle de Chanduy y sitio tipo Valdivia
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -1.94,-80.73 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.94,-80.73)
+  - **Escena 1** (mapa, vista superior): Mapa de la aldea con la zona de hornos.
+  - **Escena 2** (vista isométrica): Taller con horno cerrado en corte y vasijas en proceso.
+  - **Escena 3** (nivel del suelo): Horno de barro cerrado y manos que pulen una vasija con una piedra lisa.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Manabí
+    - Sur: El Oro
+    - Este: cuenca baja del Guayas
+    - Oeste: océano Pacífico
+- Guardar agua, cocinar y crear figuras humanas
+  - **Ubicación:**
+    - Lugar: Sitio de Machalilla, cantón Puerto López
+    - Provincia o departamento: Manabí
+    - Capital: Portoviejo
+    - Coordenadas: -1.48,-80.77 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-1.48,-80.77)
+  - **Escena 1** (mapa, vista superior): Plano de una casa con depósitos de agua, fogón y rincón ritual.
+  - **Escena 2** (vista isométrica): Interior sin techo con ollas, fogón y figurillas.
+  - **Escena 3** (nivel del suelo): Interior de una casa con ollas de agua, semillas guardadas, sopa al fuego y una figurilla de barro.
+  - **Área geográfica (aproximada):**
+    - Norte: centro de Manabí
+    - Sur: península de Santa Elena
+    - Este: cordillera Chongón-Colonche
+    - Oeste: océano Pacífico
+- Domesticación animal e intercambio interaldeano
+  - **Ubicación:**
+    - Lugar: Sitio Real Alto, valle de Chanduy
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.37,-80.72 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.37,-80.72)
+  - **Escena 1** (mapa, vista superior): Mapa de aldeas vecinas, corrales y senderos de intercambio.
+  - **Escena 2** (vista isométrica): Corrales y área de trueque entre dos caseríos.
+  - **Escena 3** (nivel del suelo): Pastores con llamas y alpacas, cuyes en un corral y dos familias intercambiando productos.
+  - **Área geográfica (aproximada):**
+    - Norte: lomas y vega alta del río Verde
+    - Sur: curso bajo del valle de Chanduy y el mar
+    - Este: interior del valle, hacia Guayaquil
+    - Oeste: península de Santa Elena
+- Excedentes y trueque de concha Spondylus
+  - **Ubicación:**
+    - Lugar: Sitio Real Alto, valle de Chanduy
+    - Provincia o departamento: Santa Elena
+    - Capital: Santa Elena
+    - Coordenadas: -2.37,-80.72 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.37,-80.72)
+  - **Escena 1** (mapa, vista superior): Mapa de rutas del Spondylus desde la Costa hacia la Sierra.
+  - **Escena 2** (vista isométrica): Mercado costero con balsas, conchas y cargadores.
+  - **Escena 3** (nivel del suelo): Comerciantes cargando conchas Spondylus rojas e intercambiándolas por textiles y obsidiana.
+  - **Área geográfica (aproximada):**
+    - Norte: lomas y vega alta del río Verde
+    - Sur: curso bajo del valle de Chanduy y el mar
+    - Este: interior del valle, hacia Guayaquil
+    - Oeste: península de Santa Elena
+- Fibras vegetales, animales y telas actuales
+  - **Ubicación:**
+    - Lugar: Cerro Narrío, junto a la ciudad de Cañar
+    - Provincia o departamento: Cañar
+    - Capital: Azogues
+    - Coordenadas: -2.56,-78.93 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-2.56,-78.93)
+  - **Escena 1** (mapa, vista superior): Mapa de dónde se obtienen algodón, cabuya, lana y cuero.
+  - **Escena 2** (vista isométrica): Taller con hilado, teñido y telares.
+  - **Escena 3** (nivel del suelo): Mesa con algodón, cabuya, lana y cuero junto a las telas que se hacen con cada uno.
+  - **Área geográfica (aproximada):**
+    - Norte: Cañar (El Tambo)
+    - Sur: norte de Loja
+    - Este: cordillera Oriental hacia la Amazonía
+    - Oeste: estribaciones hacia la Costa
+- Especialización del trabajo y liderazgo chamánico
+  - **Ubicación:**
+    - Lugar: Parque Arqueológico Cochasquí, como sitio representativo
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: 0.05,-78.30 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.05,-78.30)
+  - **Escena 1** (mapa, vista superior): Plano de la aldea con talleres separados y casa del chamán.
+  - **Escena 2** (vista isométrica): Barrio de oficios con un espacio ceremonial.
+  - **Escena 3** (nivel del suelo): Aldea con oficios a la vez: alfarero, tejedora, agricultor, comerciante y chamán, rotulados.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota y frontera con Colombia
+    - Sur: valle de Loja (Cañaris y Paltas)
+    - Este: Amazonía alta
+    - Oeste: estribaciones hacia la Costa
+
+## 4. Integración y Señoríos (300 a. C.–1465 d. C.)
+
+### Lugares principales
+- Amazonía y Upano
+  - **Ubicación:**
+    - Lugar: Sitios Sangay y Kilamope, valle del Upano
+    - Provincia o departamento: Morona Santiago
+    - Capital: Macas
+    - Coordenadas: -2.13,-78.11 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.13,-78.11)
+  - **Escena 1** (mapa, vista superior): Grupos de plataformas rectangulares de tierra alrededor de plazas, calzadas rectas excavadas, campos drenados y el río Upano.
+  - **Escena 2** (vista isométrica): Plataformas con casas de madera y palma, plaza central, caminos hundidos entre bordes de tierra y huertos de maíz y yuca.
+  - **Escena 3** (nivel del suelo): Dentro de una calzada, personas cargando cestos entre taludes, plataformas arriba y el volcán Sangay al fondo.
+  - **Área geográfica (aproximada):**
+    - Norte: faldas del volcán Sangay
+    - Sur: valle medio del Upano, hacia Sucúa y Macas
+    - Este: cordillera del Cutucú
+    - Oeste: cordillera Oriental
+- Señoríos (Tianguez)
+  - **Ubicación:**
+    - Lugar: Centro de Quito; La Victoria en Pujilí
+    - Provincia o departamento: Pichincha y Cotopaxi
+    - Capital: Quito / Latacunga
+    - Coordenadas: -0.22,-78.51 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Meseta de Quito con la plaza de mercado, barrios dispersos, caminos de mindalaes y, en recuadro, La Victoria (Pujilí).
+  - **Escena 2** (vista isométrica): Plaza abierta con puestos sobre esteras, casas con techo de paja y laderas cultivadas.
+  - **Escena 3** (nivel del suelo): Entre los puestos: algodón, sal, coca, cerámica y gente de Sierra y Oriente intercambiando.
+  - **Área geográfica (aproximada):**
+    - Norte: río Guayllabamba
+    - Sur: Latacunga y Pujilí
+    - Este: cordillera Oriental, paso hacia el Oriente
+    - Oeste: laderas del Pichincha
+- Manteño
+  - **Ubicación:**
+    - Lugar: Jocay (actual Manta) y cerro Jaboncillo
+    - Provincia o departamento: Manabí
+    - Capital: Portoviejo
+    - Coordenadas: -0.95,-80.72 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.95,-80.72)
+  - **Escena 1** (mapa, vista superior): Poblado portuario en Manabí con plataformas y cimientos rectangulares de piedra, playa con balsas y cerros interiores.
+  - **Escena 2** (vista isométrica): Edificios sobre bases de piedra, sillas en forma de U en un recinto, talleres y embarcadero.
+  - **Escena 3** (nivel del suelo): Desde la playa, balsa de vela triangular cargando Spondylus, con el poblado detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: Bahía de Caráquez
+    - Sur: golfo de Guayaquil e isla Puná
+    - Este: cuenca del Guayas
+    - Oeste: océano Pacífico
+- Vicús
+  - **Ubicación:**
+    - Lugar: Alto Piura, Perú
+    - Provincia o departamento: Departamento de Piura
+    - Capital: Piura
+    - Coordenadas: -5.10,-80.17 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-5.10,-80.17)
+  - **Escena 1** (mapa, vista superior): Alto Piura con río, algarrobal, aldeas dispersas, canales y cementerios.
+  - **Escena 2** (vista isométrica): Poblado hipotético de casas de caña y barro, taller de metal y tumbas de pozo.
+  - **Escena 3** (nivel del suelo): Orfebre martillando una lámina junto a vasijas silbato, con desierto y algarrobos.
+  - **Área geográfica (aproximada):**
+    - Norte: sierra de Ayabaca y Huancabamba hacia la frontera con Ecuador
+    - Sur: desierto de Sechura
+    - Este: estribaciones andinas de Piura
+    - Oeste: bajo Piura, hacia la costa
+
+### Cultura (4)
+- Cultura Vicús
+  - **Ubicación:**
+    - Lugar: Alto Piura, Perú
+    - Provincia o departamento: Departamento de Piura
+    - Capital: Piura
+    - Coordenadas: -5.10,-80.17 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-5.10,-80.17)
+  - **Escena 1** (mapa, vista superior): Alto Piura con río, algarrobal, aldeas dispersas, canales y cementerios.
+  - **Escena 2** (vista isométrica): Poblado hipotético de casas de caña y barro, taller de metal y tumbas de pozo.
+  - **Escena 3** (nivel del suelo): Orfebre martillando una lámina junto a vasijas silbato, con desierto y algarrobos.
+  - **Área geográfica (aproximada):**
+    - Norte: sierra de Ayabaca y Huancabamba hacia la frontera con Ecuador
+    - Sur: desierto de Sechura
+    - Este: estribaciones andinas de Piura
+    - Oeste: bajo Piura, hacia la costa
+- Culturas Tiahuanaco y Huari (herencia previa)
+  - **Ubicación:**
+    - Lugar: Tiahuanaco (Bolivia) y Huari (Ayacucho, Perú)
+    - Provincia o departamento: La Paz y Ayacucho
+    - Capital: La Paz (sede de gobierno) / Ayacucho
+    - Coordenadas: -16.555,-68.673 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-16.555,-68.673)
+  - **Escena 1** (mapa, vista superior): Dos planos lado a lado: centro de Tiahuanaco (Akapana, Kalasasaya, templo semihundido) y ciudad Huari de recintos amurallados.
+  - **Escena 2** (vista isométrica): Plataformas de piedra y patio hundido frente a manzanas de muros altos.
+  - **Escena 3** (nivel del suelo): Ante la Puerta del Sol en el altiplano, con caravana de llamas.
+  - **Área geográfica (aproximada):**
+    - Norte: Tiahuanaco: lago Titicaca; Huari: hasta la sierra norte del Perú
+    - Sur: norte de Chile y altiplano boliviano
+    - Este: vertiente amazónica
+    - Oeste: costa del Pacífico
+- Señoríos de la Costa: navegantes manteños y monedas-hacha
+  - **Ubicación:**
+    - Lugar: Jocay (actual Manta) y cerro Jaboncillo
+    - Provincia o departamento: Manabí
+    - Capital: Portoviejo
+    - Coordenadas: -0.95,-80.72 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.95,-80.72)
+  - **Escena 1** (mapa, vista superior): Poblado portuario en Manabí con plataformas y cimientos rectangulares de piedra, playa con balsas y cerros interiores.
+  - **Escena 2** (vista isométrica): Edificios sobre bases de piedra, sillas en forma de U en un recinto, talleres y embarcadero.
+  - **Escena 3** (nivel del suelo): Desde la playa, balsa de vela triangular cargando Spondylus, con el poblado detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: Bahía de Caráquez
+    - Sur: golfo de Guayaquil e isla Puná
+    - Este: cuenca del Guayas
+    - Oeste: océano Pacífico
+- Señoríos de la Sierra y del Oriente amazónico
+  - **Ubicación:**
+    - Lugar: Parque Arqueológico Cochasquí, como sitio representativo
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: 0.05,-78.30 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.05,-78.30)
+  - **Escena 1** (mapa, vista superior): Sierra norte con tolas y pirámides truncadas con rampa (tipo Cochasquí), pukaras en lomas y senderos a la Amazonía.
+  - **Escena 2** (vista isométrica): Pirámide de tierra con rampa larga y casa en la cima, rodeada de campos y bohíos.
+  - **Escena 3** (nivel del suelo): Subiendo la rampa, con pobladores, fogones y nevados al fondo.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota y frontera con Colombia
+    - Sur: valle de Loja (Cañaris y Paltas)
+    - Este: Amazonía alta
+    - Oeste: estribaciones hacia la Costa
+
+### Lugar / Sitio (3)
+- Conuco amazónico y milpa de los valles
+  - **Ubicación:**
+    - Lugar: Valles interandinos y Amazonía
+    - Provincia o departamento: Varias
+    - Capital: Quito (capital nacional)
+    - Coordenadas: -1.00,-77.80 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.00,-77.80)
+  - **Escena 1** (mapa, vista superior): Comparación en planta: claro circular mezclado en la selva y parcelas de maíz en un valle.
+  - **Escena 2** (vista isométrica): Dos bloques: cultivo en capas bajo árboles y campo de maíz, fréjol y zapallo.
+  - **Escena 3** (nivel del suelo): Dentro de la chacra, familia cosechando yuca y, al lado, fréjol trepando en maíz.
+  - **Área geográfica (aproximada):**
+    - Norte: Amazonía norte (Napo)
+    - Sur: valles interandinos del sur
+    - Este: llanura amazónica
+    - Oeste: estribaciones occidentales
+- Quito y La Victoria en Pujilí
+  - **Ubicación:**
+    - Lugar: Centro de Quito; La Victoria en Pujilí
+    - Provincia o departamento: Pichincha y Cotopaxi
+    - Capital: Quito / Latacunga
+    - Coordenadas: -0.22,-78.51 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Meseta de Quito con la plaza de mercado, barrios dispersos, caminos de mindalaes y, en recuadro, La Victoria (Pujilí).
+  - **Escena 2** (vista isométrica): Plaza abierta con puestos sobre esteras, casas con techo de paja y laderas cultivadas.
+  - **Escena 3** (nivel del suelo): Entre los puestos: algodón, sal, coca, cerámica y gente de Sierra y Oriente intercambiando.
+  - **Área geográfica (aproximada):**
+    - Norte: río Guayllabamba
+    - Sur: Latacunga y Pujilí
+    - Este: cordillera Oriental, paso hacia el Oriente
+    - Oeste: laderas del Pichincha
+- Camellones del Guayas y terrazas andinas
+  - **Ubicación:**
+    - Lugar: Llanura del Guayas; terrazas de la Sierra
+    - Provincia o departamento: Guayas y provincias andinas
+    - Capital: Guayaquil
+    - Coordenadas: -2.00,-79.70 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-2.00,-79.70)
+  - **Escena 1** (mapa, vista superior): Franjas elevadas y canales en la llanura del Guayas; aparte, terrazas siguiendo curvas de nivel en la Sierra.
+  - **Escena 2** (vista isométrica): Corte con camellón, canal y peces, junto a muros de terraza con riego.
+  - **Escena 3** (nivel del suelo): A ras del agua, entre camellones sembrados, con una canoa.
+  - **Área geográfica (aproximada):**
+    - Norte: llanuras de Los Ríos
+    - Sur: golfo de Guayaquil
+    - Este: terrazas de la Sierra
+    - Oeste: cordillera Chongón-Colonche
+
+### Hito (2)
+- Nacimiento del tejido y fibras textiles
+  - **Ubicación:**
+    - Lugar: Centro de Quito; La Victoria en Pujilí
+    - Provincia o departamento: Pichincha y Cotopaxi
+    - Capital: Quito / Latacunga
+    - Coordenadas: -0.22,-78.51 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de fibras por región y lugares de tejido.
+  - **Escena 2** (vista isométrica): Patio con huso, telar de cintura y madejas.
+  - **Escena 3** (nivel del suelo): Mujer tejiendo en telar de cintura, con madejas de algodón, cabuya y lana.
+  - **Área geográfica (aproximada):**
+    - Norte: río Guayllabamba
+    - Sur: Latacunga y Pujilí
+    - Este: cordillera Oriental, paso hacia el Oriente
+    - Oeste: laderas del Pichincha
+- Señoríos étnicos: llactas, caciques, microverticalidad y tianguez
+  - **Ubicación:**
+    - Lugar: Parque Arqueológico Cochasquí, como sitio representativo
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: 0.05,-78.30 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.05,-78.30)
+  - **Escena 1** (mapa, vista superior): Mapa de llactas en distintos pisos ecológicos, unidas al tianguez.
+  - **Escena 2** (vista isométrica): Ladera en escalones ecológicos con llactas y mercado.
+  - **Escena 3** (nivel del suelo): Pirámide ilustrada del señorío: cacique, especialistas y familias, con pisos ecológicos y tianguez.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota y frontera con Colombia
+    - Sur: valle de Loja (Cañaris y Paltas)
+    - Este: Amazonía alta
+    - Oeste: estribaciones hacia la Costa
+
+## 5. Imperio Inca y conquista (1465–1533)
+
+### Lugares principales
+- Caranqui
+  - **Ubicación:**
+    - Lugar: Caranqui, ciudad de Ibarra
+    - Provincia o departamento: Imbabura
+    - Capital: Ibarra
+    - Coordenadas: 0.33,-78.12 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.33,-78.12)
+  - **Escena 1** (mapa, vista superior): Centro inca en Ibarra: plaza, recintos, piscina ritual con canales; el templo, ubicado como hipótesis. Volcán Imbabura al sureste.
+  - **Escena 2** (vista isométrica): Recinto de piedra con piscina hundida, desagües y edificios de techo de paja.
+  - **Escena 3** (nivel del suelo): Al borde de la piscina ceremonial, agua corriendo por canales y el Imbabura detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota
+    - Sur: río Guayllabamba
+    - Este: cordillera Oriental (Cayambe)
+    - Oeste: estribaciones de Intag
+- Callo · Cotopaxi
+  - **Ubicación:**
+    - Lugar: Hacienda San Agustín de Callo, cerca de Lasso
+    - Provincia o departamento: Cotopaxi
+    - Capital: Latacunga
+    - Coordenadas: -0.73,-78.60 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.73,-78.60)
+  - **Escena 1** (mapa, vista superior): Complejo inca pequeño: recintos rectangulares alrededor de patios, junto al Cápac Ñan, con el Cotopaxi al este.
+  - **Escena 2** (vista isométrica): Muros de sillares de piedra volcánica, vanos trapezoidales y techos de paja.
+  - **Escena 3** (nivel del suelo): En el patio, frente a un vano trapezoidal, con chasqui y llamas; Cotopaxi nevado.
+  - **Área geográfica (aproximada):**
+    - Norte: río Cutuchi, hacia Machachi
+    - Sur: Latacunga
+    - Este: volcán Cotopaxi
+    - Oeste: cordillera Occidental
+- Ingapirca
+  - **Ubicación:**
+    - Lugar: Complejo Arqueológico Ingapirca
+    - Provincia o departamento: Cañar
+    - Capital: Azogues
+    - Coordenadas: -2.545,-78.874 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.545,-78.874)
+  - **Escena 1** (mapa, vista superior): Seguir el mapa del sitio: templo elíptico al oeste, aposentos, bodegas, terrazas, baños y la zona cañari de Pilaloma.
+  - **Escena 2** (vista isométrica): Plataforma elíptica de sillares con recinto de doble cuarto arriba, plaza, collcas y escalinatas.
+  - **Escena 3** (nivel del suelo): Desde la plaza, el muro curvo del templo, sacerdote en la entrada y cultivos en terrazas.
+  - **Área geográfica (aproximada):**
+    - Norte: río Cañar
+    - Sur: río Silante y lomas de Ingapirca
+    - Este: cordillera Oriental
+    - Oeste: pueblo de Ingapirca y estribaciones
+- Tomebamba
+  - **Ubicación:**
+    - Lugar: Parque Arqueológico Pumapungo, Cuenca
+    - Provincia o departamento: Azuay
+    - Capital: Cuenca
+    - Coordenadas: -2.906,-78.997 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.906,-78.997)
+  - **Escena 1** (mapa, vista superior): Sector Pumapungo sobre el río: templo, plaza, aposentos de las acllas, terrazas, canal y estanque.
+  - **Escena 2** (vista isométrica): Edificios largos de piedra y paja sobre plataformas, con jardines aterrazados bajando al río.
+  - **Escena 3** (nivel del suelo): Patio del acllahuasi con mujeres tejiendo, vanos trapezoidales y montañas.
+  - **Área geográfica (aproximada):**
+    - Norte: centro de Cuenca
+    - Sur: río Tomebamba y El Ejido
+    - Este: río Yanuncay abajo, hacia el valle
+    - Oeste: barranco y centro histórico
+- Huayna Cápac 1525
+  - **Ubicación:**
+    - Lugar: Centro histórico de Quito (la sede del palacio es incierta)
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa con Quito, Tomebamba y Cusco unidos por el Cápac Ñan y los bandos señalados.
+  - **Escena 2** (vista isométrica): Palacio inca hipotético en Quito, con patios, guardias y séquito.
+  - **Escena 3** (nivel del suelo): Interior de un salón de piedra con nobles reunidos en duelo, sin mostrar el cuerpo.
+  - **Área geográfica (aproximada):**
+    - Norte: Quito
+    - Sur: Cusco (Perú)
+    - Este: estribaciones amazónicas
+    - Oeste: costa del Pacífico
+- Cajamarca 1532
+  - **Ubicación:**
+    - Lugar: Plaza de Armas de Cajamarca
+    - Provincia o departamento: Departamento de Cajamarca, Perú
+    - Capital: Cajamarca
+    - Coordenadas: -7.157,-78.517 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-7.157,-78.517)
+  - **Escena 1** (mapa, vista superior): Gran plaza rodeada de largos galpones, fortaleza cercana, camino a los baños termales y campamento inca.
+  - **Escena 2** (vista isométrica): Plaza cerrada con accesos estrechos, galpones de techo de paja y cerros.
+  - **Escena 3** (nivel del suelo): Desde la plaza, la litera de Atahualpa entrando con su séquito; sin violencia.
+  - **Área geográfica (aproximada):**
+    - Norte: galpones del lado norte de la plaza
+    - Sur: valle y baños de Pultumarca hacia el sureste
+    - Este: campamento inca y cerros
+    - Oeste: cerro Santa Apolonia
+
+### Pueblo / Nacionalidad (1)
+- Comparación: Guaraníes y Huaoranis
+  - **Ubicación:**
+    - Lugar: Región Amazónica; referencia en Tena
+    - Provincia o departamento: Seis provincias
+    - Capital: Varía por provincia
+    - Coordenadas: -0.99,-77.81 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.99,-77.81)
+  - **Escena 1** (mapa, vista superior): Mapa de Paraguay, Bolivia y la Amazonía ecuatoriana señalando ambos pueblos.
+  - **Escena 2** (vista isométrica): Dos viviendas comunales en su selva, lado a lado.
+  - **Escena 3** (nivel del suelo): Dos grupos comunitarios en sus selvas, guaraníes y waorani, con vivienda y actividades cotidianas, sin caricaturas.
+  - **Área geográfica (aproximada):**
+    - Norte: río Putumayo, frontera con Colombia
+    - Sur: Zamora Chinchipe
+    - Este: frontera con Perú
+    - Oeste: cordillera Oriental
+
+### Lugar / Sitio (9)
+- Pacaritambo y andenes circulares de Moray
+  - **Ubicación:**
+    - Lugar: Andenes de Moray, distrito de Maras
+    - Provincia o departamento: Departamento del Cusco, Perú
+    - Capital: Cusco
+    - Coordenadas: -13.330,-72.197 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-13.330,-72.197)
+  - **Escena 1** (mapa, vista superior): Anillos concéntricos de terrazas en varias hondonadas, con escaleras y canales.
+  - **Escena 2** (vista isométrica): Depresión circular escalonada con agricultores probando cultivos en distintos niveles.
+  - **Escena 3** (nivel del suelo): Desde el fondo, muros circulares subiendo alrededor y montañas.
+  - **Área geográfica (aproximada):**
+    - Norte: altiplano de Maras
+    - Sur: valle sagrado del Urubamba
+    - Este: pueblo de Maras y Urubamba
+    - Oeste: pampas de Chinchero
+- Cusco y la pirámide social inca
+  - **Ubicación:**
+    - Lugar: Plaza de Armas del Cusco
+    - Provincia o departamento: Departamento del Cusco, Perú
+    - Capital: Cusco
+    - Coordenadas: -13.517,-71.978 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-13.517,-71.978)
+  - **Escena 1** (mapa, vista superior): Ciudad entre dos ríos con plaza central, Coricancha, barrios de cancha y Sacsayhuamán al norte.
+  - **Escena 2** (vista isométrica): Manzanas de muros de piedra, techos de paja empinados y calles estrechas.
+  - **Escena 3** (nivel del suelo): Calle con muro de sillares ajustados, personas de distinta jerarquía y cerros.
+  - **Área geográfica (aproximada):**
+    - Norte: Sacsayhuamán
+    - Sur: unión de los ríos Huatanay y Tullumayo (Pumachupan)
+    - Este: río Tullumayo
+    - Oeste: río Huatanay
+- Los cuatro Suyos del Tahuantinsuyo
+  - **Ubicación:**
+    - Lugar: Centro del Tahuantinsuyo: Cusco
+    - Provincia o departamento: Departamento del Cusco, Perú
+    - Capital: Cusco
+    - Coordenadas: -13.517,-71.978 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-13.517,-71.978)
+  - **Escena 1** (mapa, vista superior): Mapa del Tahuantinsuyo en cuatro colores, Cusco al centro y el actual Ecuador en Chinchaysuyo.
+  - **Escena 2** (vista isométrica): Relieve andino con los cuatro caminos partiendo de la plaza del Cusco.
+  - **Escena 3** (nivel del suelo): Desde la plaza, cuatro caminos con viajeros de cada región.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Colombia (Pasto)
+    - Sur: centro de Chile y oeste de Argentina
+    - Este: Amazonía alta
+    - Oeste: océano Pacífico
+- El Cápac Ñan (30 000 km) y los chasquis
+  - **Ubicación:**
+    - Lugar: Tramo ecuatoriano visible en Achupallas–Ingapirca
+    - Provincia o departamento: Chimborazo y Cañar
+    - Capital: Riobamba / Azogues
+    - Coordenadas: -2.40,-78.80 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-2.40,-78.80)
+  - **Escena 1** (mapa, vista superior): Trazado norte-sur por la Sierra con ramales, tambos y puentes.
+  - **Escena 2** (vista isométrica): Tramo empedrado con escalones, drenaje, tambo y puente colgante.
+  - **Escena 3** (nivel del suelo): Chasqui con pututo y quipu llegando al relevo.
+  - **Área geográfica (aproximada):**
+    - Norte: río Ancasmayo (Colombia)
+    - Sur: Argentina y Chile
+    - Este: piedemonte amazónico
+    - Oeste: océano Pacífico
+- Tomebamba y los acllahuasi
+  - **Ubicación:**
+    - Lugar: Parque Arqueológico Pumapungo, Cuenca
+    - Provincia o departamento: Azuay
+    - Capital: Cuenca
+    - Coordenadas: -2.906,-78.997 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.906,-78.997)
+  - **Escena 1** (mapa, vista superior): Sector Pumapungo sobre el río: templo, plaza, aposentos de las acllas, terrazas, canal y estanque.
+  - **Escena 2** (vista isométrica): Edificios largos de piedra y paja sobre plataformas, con jardines aterrazados bajando al río.
+  - **Escena 3** (nivel del suelo): Patio del acllahuasi con mujeres tejiendo, vanos trapezoidales y montañas.
+  - **Área geográfica (aproximada):**
+    - Norte: centro de Cuenca
+    - Sur: río Tomebamba y El Ejido
+    - Este: río Yanuncay abajo, hacia el valle
+    - Oeste: barranco y centro histórico
+- San Agustín de Callo
+  - **Ubicación:**
+    - Lugar: Hacienda San Agustín de Callo, cerca de Lasso
+    - Provincia o departamento: Cotopaxi
+    - Capital: Latacunga
+    - Coordenadas: -0.73,-78.60 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.73,-78.60)
+  - **Escena 1** (mapa, vista superior): Complejo inca pequeño: recintos rectangulares alrededor de patios, junto al Cápac Ñan, con el Cotopaxi al este.
+  - **Escena 2** (vista isométrica): Muros de sillares de piedra volcánica, vanos trapezoidales y techos de paja.
+  - **Escena 3** (nivel del suelo): En el patio, frente a un vano trapezoidal, con chasqui y llamas; Cotopaxi nevado.
+  - **Área geográfica (aproximada):**
+    - Norte: río Cutuchi, hacia Machachi
+    - Sur: Latacunga
+    - Este: volcán Cotopaxi
+    - Oeste: cordillera Occidental
+- Ingapirca (Cañar) · complejo solar y lunar
+  - **Ubicación:**
+    - Lugar: Complejo Arqueológico Ingapirca
+    - Provincia o departamento: Cañar
+    - Capital: Azogues
+    - Coordenadas: -2.545,-78.874 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.545,-78.874)
+  - **Escena 1** (mapa, vista superior): Seguir el mapa del sitio: templo elíptico al oeste, aposentos, bodegas, terrazas, baños y la zona cañari de Pilaloma.
+  - **Escena 2** (vista isométrica): Plataforma elíptica de sillares con recinto de doble cuarto arriba, plaza, collcas y escalinatas.
+  - **Escena 3** (nivel del suelo): Desde la plaza, el muro curvo del templo, sacerdote en la entrada y cultivos en terrazas.
+  - **Área geográfica (aproximada):**
+    - Norte: río Cañar
+    - Sur: río Silante y lomas de Ingapirca
+    - Este: cordillera Oriental
+    - Oeste: pueblo de Ingapirca y estribaciones
+- Templo del Sol de Caranqui
+  - **Ubicación:**
+    - Lugar: Caranqui, ciudad de Ibarra
+    - Provincia o departamento: Imbabura
+    - Capital: Ibarra
+    - Coordenadas: 0.33,-78.12 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.33,-78.12)
+  - **Escena 1** (mapa, vista superior): Centro inca en Ibarra: plaza, recintos, piscina ritual con canales; el templo, ubicado como hipótesis. Volcán Imbabura al sureste.
+  - **Escena 2** (vista isométrica): Recinto de piedra con piscina hundida, desagües y edificios de techo de paja.
+  - **Escena 3** (nivel del suelo): Al borde de la piscina ceremonial, agua corriendo por canales y el Imbabura detrás.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota
+    - Sur: río Guayllabamba
+    - Este: cordillera Oriental (Cayambe)
+    - Oeste: estribaciones de Intag
+- Cajamarca: captura y rescate de Atahualpa
+  - **Ubicación:**
+    - Lugar: Plaza de Armas de Cajamarca
+    - Provincia o departamento: Departamento de Cajamarca, Perú
+    - Capital: Cajamarca
+    - Coordenadas: -7.157,-78.517 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-7.157,-78.517)
+  - **Escena 1** (mapa, vista superior): Gran plaza rodeada de largos galpones, fortaleza cercana, camino a los baños termales y campamento inca.
+  - **Escena 2** (vista isométrica): Plaza cerrada con accesos estrechos, galpones de techo de paja y cerros.
+  - **Escena 3** (nivel del suelo): Desde la plaza, la litera de Atahualpa entrando con su séquito; sin violencia.
+  - **Área geográfica (aproximada):**
+    - Norte: galpones del lado norte de la plaza
+    - Sur: valle y baños de Pultumarca hacia el sureste
+    - Este: campamento inca y cerros
+    - Oeste: cerro Santa Apolonia
+
+### Hito (5)
+- Regalos, malentendidos y territorios libres
+  - **Ubicación:**
+    - Lugar: Parque Arqueológico Cochasquí, como sitio representativo
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: 0.05,-78.30 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.05,-78.30)
+  - **Escena 1** (mapa, vista superior): Mapa del avance inca y los territorios que se mantuvieron libres.
+  - **Escena 2** (vista isométrica): Recinto donde enviados y caciques intercambian regalos.
+  - **Escena 3** (nivel del suelo): Enviados incas entregando telas y conchas a un cacique, con gestos que muestren dos interpretaciones distintas.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota y frontera con Colombia
+    - Sur: valle de Loja (Cañaris y Paltas)
+    - Este: Amazonía alta
+    - Oeste: estribaciones hacia la Costa
+- Confederaciones y resistencia de Yahuarcocha
+  - **Ubicación:**
+    - Lugar: Caranqui, ciudad de Ibarra
+    - Provincia o departamento: Imbabura
+    - Capital: Ibarra
+    - Coordenadas: 0.33,-78.12 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.33,-78.12)
+  - **Escena 1** (mapa, vista superior): Mapa de los señoríos aliados alrededor de Yahuarcocha.
+  - **Escena 2** (vista isométrica): Orilla de la laguna con fortalezas en las lomas.
+  - **Escena 3** (nivel del suelo): Laguna de Yahuarcocha al amanecer con guerreros de varios señoríos reunidos en la orilla.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota
+    - Sur: río Guayllabamba
+    - Este: cordillera Oriental (Cayambe)
+    - Oeste: estribaciones de Intag
+- La momia del Aconcagua
+  - **Ubicación:**
+    - Lugar: Cerro Aconcagua
+    - Provincia o departamento: Mendoza, Argentina
+    - Capital: Mendoza
+    - Coordenadas: -32.653,-70.011 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-32.653,-70.011)
+  - **Escena 1** (mapa, vista superior): Mapa de los Andes desde el Ecuador hasta el Aconcagua.
+  - **Escena 2** (vista isométrica): Santuario de altura con muro de piedra y ofrendas, sin restos humanos.
+  - **Escena 3** (nivel del suelo): Cumbre nevada del Aconcagua con una pequeña ofrenda ritual de piedras y textiles; no mostrar el cuerpo.
+  - **Área geográfica (aproximada):**
+    - Norte: cordillera de la Ramada
+    - Sur: valle del río Mendoza
+    - Este: precordillera de Mendoza
+    - Oeste: frontera con Chile
+- Sistema mitmaj (traslado de pueblos)
+  - **Ubicación:**
+    - Lugar: Centro del Tahuantinsuyo: Cusco
+    - Provincia o departamento: Departamento del Cusco, Perú
+    - Capital: Cusco
+    - Coordenadas: -13.517,-71.978 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-13.517,-71.978)
+  - **Escena 1** (mapa, vista superior): Mapa con flechas de los traslados mitmaj.
+  - **Escena 2** (vista isométrica): Aldea nueva con familias instalándose y terrazas.
+  - **Escena 3** (nivel del suelo): Familias con llamas y pertenencias caminando hacia nuevas tierras por una ladera andina.
+  - **Área geográfica (aproximada):**
+    - Norte: sur de Colombia (Pasto)
+    - Sur: centro de Chile y oeste de Argentina
+    - Este: Amazonía alta
+    - Oeste: océano Pacífico
+- Muerte de Huayna Cápac y guerra civil Atahualpa vs. Huáscar
+  - **Ubicación:**
+    - Lugar: Centro histórico de Quito (la sede del palacio es incierta)
+    - Provincia o departamento: Pichincha
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de los bandos de Quito y Cusco y su avance.
+  - **Escena 2** (vista isométrica): Camino andino entre dos ciudades, sin combate.
+  - **Escena 3** (nivel del suelo): Imagen dividida: Atahualpa en Quito y Huáscar en Cusco, unidos por un camino en el mapa.
+  - **Área geográfica (aproximada):**
+    - Norte: Quito
+    - Sur: Cusco (Perú)
+    - Este: estribaciones amazónicas
+    - Oeste: costa del Pacífico
+
+## 6. Colonia y República (1534–1900)
+
+### Lugares principales
+- Esmeraldas 1553
+  - **Ubicación:**
+    - Lugar: Costa de Esmeraldas; naufragio hacia Portete
+    - Provincia o departamento: Esmeraldas
+    - Capital: Esmeraldas
+    - Coordenadas: 0.80,-80.05 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=0.80,-80.05)
+  - **Escena 1** (mapa, vista superior): Costa con ríos, manglar, selva, lugar del naufragio y poblados libres.
+  - **Escena 2** (vista isométrica): Aldea protegida por la selva, casas sobre pilotes, huertos y canoas.
+  - **Escena 3** (nivel del suelo): En la orilla, africanos libres e indígenas conversando en igualdad.
+  - **Área geográfica (aproximada):**
+    - Norte: río Santiago
+    - Sur: río Esmeraldas y bahía de San Mateo
+    - Este: estribaciones andinas
+    - Oeste: océano Pacífico
+- Ferrocarril 1860
+  - **Ubicación:**
+    - Lugar: Nariz del Diablo, cerca de Alausí
+    - Provincia o departamento: Chimborazo
+    - Capital: Riobamba
+    - Coordenadas: -2.23,-78.87 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-2.23,-78.87)
+  - **Escena 1** (mapa, vista superior): Línea de Durán a Quito con estaciones y el zigzag de la Nariz del Diablo.
+  - **Escena 2** (vista isométrica): Montaña con los niveles del zigzag, puente y campamento de obreros.
+  - **Escena 3** (nivel del suelo): Obreros tendiendo rieles y una locomotora de vapor al pie del peñón.
+  - **Área geográfica (aproximada):**
+    - Norte: estación de Quito (Chimbacalle)
+    - Sur: Durán, junto a Guayaquil, extremo suroeste
+    - Este: Sierra central (Riobamba, Ambato)
+    - Oeste: llanura del Guayas
+
+### Pueblo / Nacionalidad (2)
+- Pueblo afroecuatoriano: Esmeraldas, libertad y marimba
+  - **Ubicación:**
+    - Lugar: Costa de Esmeraldas; naufragio hacia Portete
+    - Provincia o departamento: Esmeraldas
+    - Capital: Esmeraldas
+    - Coordenadas: 0.80,-80.05 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=0.80,-80.05)
+  - **Escena 1** (mapa, vista superior): Mapa de Esmeraldas y el valle del Chota.
+  - **Escena 2** (vista isométrica): Comunidad con casa, marimba y plaza.
+  - **Escena 3** (nivel del suelo): Fiesta afroecuatoriana con marimba, tambores y baile, en Esmeraldas y el Chota.
+  - **Área geográfica (aproximada):**
+    - Norte: río Santiago
+    - Sur: río Esmeraldas y bahía de San Mateo
+    - Este: estribaciones andinas
+    - Oeste: océano Pacífico
+- Pueblo mestizo y pueblo montubio
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de fincas montubias en la Costa y ciudades mestizas.
+  - **Escena 2** (vista isométrica): Finca de cacao junto a un río y plaza de pueblo.
+  - **Escena 3** (nivel del suelo): Familia montubia en una finca de cacao y, al lado, escena de convivencia mestiza en una plaza.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+
+## 7. Hitos y leyes (1960–2011)
+
+### Lugares principales
+- Clima y 2050
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador; referencia en Quito
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de Ecuador con glaciares, zonas de inundación y sequía, y áreas protegidas.
+  - **Escena 2** (vista isométrica): Corte de costa a Amazonía comparando hoy y 2050.
+  - **Escena 3** (nivel del suelo): Calle de una ciudad con árboles, bicicletas y paneles solares, y un nevado reducido.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía
+    - Oeste: océano Pacífico y Galápagos
+
+### Hito (8)
+- Ruta arqueológica de Udo Oberem
+  - **Ubicación:**
+    - Lugar: Caranqui, ciudad de Ibarra
+    - Provincia o departamento: Imbabura
+    - Capital: Ibarra
+    - Coordenadas: 0.33,-78.12 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.33,-78.12)
+  - **Escena 1** (mapa, vista superior): Mapa de la Sierra con los sitios estudiados por Udo Oberem.
+  - **Escena 2** (vista isométrica): Excavación con cuadrículas, carpas y muros de piedra.
+  - **Escena 3** (nivel del suelo): Arqueólogo con mapas y cuaderno recorriendo vestigios de piedra en la Sierra.
+  - **Área geográfica (aproximada):**
+    - Norte: río Chota
+    - Sur: río Guayllabamba
+    - Este: cordillera Oriental (Cayambe)
+    - Oeste: estribaciones de Intag
+- Hallazgo del fósil de Lucy (Australopithecus afarensis)
+  - **Ubicación:**
+    - Lugar: Hadar, región de Afar, Etiopía
+    - Provincia o departamento: Afar
+    - Capital: Semera
+    - Coordenadas: 11.10,40.58 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=11.10,40.58)
+  - **Escena 1** (mapa, vista superior): Mapa de África con Hadar destacado.
+  - **Escena 2** (vista isométrica): Sitio de excavación en barranco seco, con el hallazgo señalado.
+  - **Escena 3** (nivel del suelo): Reconstrucción de Lucy caminando erguida en la sabana, con un recuadro de sus restos fósiles.
+  - **Área geográfica (aproximada):**
+    - Norte: depresión de Afar
+    - Sur: valle medio del río Awash
+    - Este: río Awash y tierras bajas
+    - Oeste: escarpe de la meseta etíope
+- Bloques petroleros y desafío ambiental amazónico
+  - **Ubicación:**
+    - Lugar: Región Amazónica; referencia en Tena
+    - Provincia o departamento: Seis provincias
+    - Capital: Varía por provincia
+    - Coordenadas: -0.99,-77.81 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.99,-77.81)
+  - **Escena 1** (mapa, vista superior): Mapa de bloques petroleros y áreas protegidas amazónicas.
+  - **Escena 2** (vista isométrica): Selva en corte con plataforma, oleoducto, río y comunidad.
+  - **Escena 3** (nivel del suelo): Selva y río con una instalación petrolera delimitada, y una comunidad que cuida el agua.
+  - **Área geográfica (aproximada):**
+    - Norte: río Putumayo, frontera con Colombia
+    - Sur: Zamora Chinchipe
+    - Este: frontera con Perú
+    - Oeste: cordillera Oriental
+- Tratado de Kioto y metas del NRDC
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa del mundo que une Kioto con Ecuador.
+  - **Escena 2** (vista isométrica): Sala de acuerdos junto a un bosque y un manglar protegidos.
+  - **Escena 3** (nivel del suelo): Representantes reunidos ante un globo terráqueo y una familia plantando un manglar.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Ley Especial de Galápagos de 1998
+  - **Ubicación:**
+    - Lugar: Puerto Ayora, isla Santa Cruz
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.74,-90.31 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.74,-90.31)
+  - **Escena 1** (mapa, vista superior): Mapa de la Reserva Marina y las islas pobladas.
+  - **Escena 2** (vista isométrica): Puerto con control de guardaparques y barcos pequeños.
+  - **Escena 3** (nivel del suelo): Galápagos desde el mar con límites de la Reserva Marina, guardaparque, tortugas y barcos pequeños.
+  - **Área geográfica (aproximada):**
+    - Norte: isla Pinta y alrededores
+    - Sur: isla Española
+    - Este: isla San Cristóbal
+    - Oeste: isla Fernandina
+- Movilidad humana, crisis del 2000 y remesas
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de rutas migratorias a España, Estados Unidos y Canadá.
+  - **Escena 2** (vista isométrica): Aeropuerto y hogar conectados por videollamada.
+  - **Escena 3** (nivel del suelo): Familia despidiéndose en un aeropuerto y, al lado, la misma familia en videollamada.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Retroceso glaciar (+0,8 °C) en nevados ecuatorianos
+  - **Ubicación:**
+    - Lugar: Hacienda San Agustín de Callo, cerca de Lasso
+    - Provincia o departamento: Cotopaxi
+    - Capital: Latacunga
+    - Coordenadas: -0.73,-78.60 (aproximada, por confirmar) · [ver en el mapa](https://www.google.com/maps?q=-0.73,-78.60)
+  - **Escena 1** (mapa, vista superior): Mapa de nevados con el contorno del hielo antes y ahora.
+  - **Escena 2** (vista isométrica): Nevado en relieve con las dos líneas de glaciar.
+  - **Escena 3** (nivel del suelo): El mismo nevado comparado antes y ahora, con el hielo retrocediendo.
+  - **Área geográfica (aproximada):**
+    - Norte: río Cutuchi, hacia Machachi
+    - Sur: Latacunga
+    - Este: volcán Cotopaxi
+    - Oeste: cordillera Occidental
+- El largo verano de 2011 e incendios forestales
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de zonas afectadas por sequía e incendios en la Sierra.
+  - **Escena 2** (vista isométrica): Ladera seca con cortafuegos y brigadas.
+  - **Escena 3** (nivel del suelo): Bosque seco de la Sierra con humo lejano, bomberos forestales y comunidad apoyando.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+
+## 8. Geografía y actualidad (Hoy y 2050)
+
+### Lugares principales
+- Galápagos hoy
+  - **Ubicación:**
+    - Lugar: Puerto Ayora, isla Santa Cruz
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.74,-90.31 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.74,-90.31)
+  - **Escena 1** (mapa, vista superior): Islas habitadas y protegidas, puertos, Reserva Marina y sitios de visita.
+  - **Escena 2** (vista isométrica): Puerto Ayora con muelle, estación científica y manglar.
+  - **Escena 3** (nivel del suelo): Sendero con guía, visitantes a distancia, iguanas y lobos marinos.
+  - **Área geográfica (aproximada):**
+    - Norte: isla Pinta y alrededores
+    - Sur: isla Española
+    - Este: isla San Cristóbal
+    - Oeste: isla Fernandina
+
+### Pueblo / Nacionalidad (2)
+- Ocho pueblos y nacionalidades guardianes de la Amazonía
+  - **Ubicación:**
+    - Lugar: Región Amazónica; referencia en Tena
+    - Provincia o departamento: Seis provincias
+    - Capital: Varía por provincia
+    - Coordenadas: -0.99,-77.81 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.99,-77.81)
+  - **Escena 1** (mapa, vista superior): Mapa de la Amazonía con los ocho pueblos ubicados según fuentes verificadas.
+  - **Escena 2** (vista isométrica): Maloca y chacras junto a un río.
+  - **Escena 3** (nivel del suelo): Representantes de los ocho pueblos amazónicos en una maloca, cada uno con su nombre y vestimenta verificada.
+  - **Área geográfica (aproximada):**
+    - Norte: río Putumayo, frontera con Colombia
+    - Sur: Zamora Chinchipe
+    - Este: frontera con Perú
+    - Oeste: cordillera Oriental
+- 13 nacionalidades indígenas y pueblos en aislamiento
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de nacionalidades por región; sin ubicar puntos exactos de pueblos en aislamiento.
+  - **Escena 2** (vista isométrica): Mosaico de viviendas de Costa, Sierra y Amazonía.
+  - **Escena 3** (nivel del suelo): Mosaico de las nacionalidades en Costa, Sierra y Amazonía; para los pueblos en aislamiento, solo selva vista de lejos.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+
+### Lugar / Sitio (5)
+- Región Amazónica (Oriente) y estribaciones orientales
+  - **Ubicación:**
+    - Lugar: Región Amazónica; referencia en Tena
+    - Provincia o departamento: Seis provincias
+    - Capital: Varía por provincia
+    - Coordenadas: -0.99,-77.81 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.99,-77.81)
+  - **Escena 1** (mapa, vista superior): Seis provincias, ríos, áreas protegidas y el piedemonte andino.
+  - **Escena 2** (vista isométrica): Gradiente desde la cordillera hasta la selva baja con comunidades.
+  - **Escena 3** (nivel del suelo): Desde la canoa, selva alta en ambas orillas y guacamayos.
+  - **Área geográfica (aproximada):**
+    - Norte: río Putumayo, frontera con Colombia
+    - Sur: Zamora Chinchipe
+    - Este: frontera con Perú
+    - Oeste: cordillera Oriental
+- Ríos Napo, Pastaza, Santiago y lagunas amazónicas
+  - **Ubicación:**
+    - Lugar: Confluencia del río Napo en Coca, como referencia
+    - Provincia o departamento: Orellana
+    - Capital: Puerto Francisco de Orellana
+    - Coordenadas: -0.46,-76.99 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.46,-76.99)
+  - **Escena 1** (mapa, vista superior): Los tres ríos rotulados desde los Andes hasta la frontera, con lagunas.
+  - **Escena 2** (vista isométrica): Meandros, islas de arena, laguna de aguas oscuras y muelle comunitario.
+  - **Escena 3** (nivel del suelo): Laguna al amanecer con reflejos, canoa y aves.
+  - **Área geográfica (aproximada):**
+    - Norte: Napo: nororiente
+    - Sur: Santiago: suroriente
+    - Este: curso hacia Perú y el Amazonas
+    - Oeste: nacimientos en los Andes
+- Volcán Wolf y laguna de agua dulce El Junco
+  - **Ubicación:**
+    - Lugar: Volcán Wolf (Isabela); El Junco (San Cristóbal, -0.89,-89.48)
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: 0.02,-91.35 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=0.02,-91.35)
+  - **Escena 1** (mapa, vista superior): Isabela con el volcán Wolf y San Cristóbal con El Junco, en dos recuadros.
+  - **Escena 2** (vista isométrica): Caldera del volcán junto a cráter con laguna rodeada de helechos.
+  - **Escena 3** (nivel del suelo): Borde de El Junco con fragatas y neblina.
+  - **Área geográfica (aproximada):**
+    - Norte: volcán Wolf, norte de Isabela
+    - Sur: laguna El Junco, al sureste en San Cristóbal
+    - Este: isla San Cristóbal
+    - Oeste: costa occidental de Isabela
+- Estación científica Charles Darwin
+  - **Ubicación:**
+    - Lugar: Estación Científica Charles Darwin, Puerto Ayora
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.743,-90.304 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.743,-90.304)
+  - **Escena 1** (mapa, vista superior): Predio en Puerto Ayora con laboratorios, corrales de crianza, senderos y costa.
+  - **Escena 2** (vista isométrica): Edificios bajos entre cactus, corrales de tortugas y visitantes.
+  - **Escena 3** (nivel del suelo): Cuidadora alimentando tortugas juveniles en el corral.
+  - **Área geográfica (aproximada):**
+    - Norte: zona alta de Santa Cruz
+    - Sur: bahía Academia
+    - Este: centro de Puerto Ayora
+    - Oeste: costa de la isla Santa Cruz
+- Vertientes del Pacífico y del Amazonas
+  - **Ubicación:**
+    - Lugar: Divisoria andina; referencia en el paso de Papallacta
+    - Provincia o departamento: Napo y Pichincha
+    - Capital: Quito / Tena
+    - Coordenadas: -0.33,-78.20 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.33,-78.20)
+  - **Escena 1** (mapa, vista superior): Divisoria de aguas sobre los Andes y ríos principales en dos colores.
+  - **Escena 2** (vista isométrica): Relieve con flechas de agua bajando a ambos lados.
+  - **Escena 3** (nivel del suelo): Desde un páramo, dos arroyos corriendo en direcciones opuestas.
+  - **Área geográfica (aproximada):**
+    - Norte: ríos que nacen en el norte andino
+    - Sur: ríos hacia el golfo y Loja
+    - Este: vertiente amazónica (Napo, Pastaza)
+    - Oeste: vertiente del Pacífico (Guayas, Esmeraldas)
+
+### Área protegida (4)
+- Reservas ecológicas y refugio del oso de anteojos
+  - **Ubicación:**
+    - Lugar: Reserva Ecológica El Ángel, como referencia
+    - Provincia o departamento: Carchi
+    - Capital: Tulcán
+    - Coordenadas: 0.70,-77.90 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=0.70,-77.90)
+  - **Escena 1** (mapa, vista superior): Reservas de la Sierra, como Cayambe-Coca y El Ángel, con hábitat del oso.
+  - **Escena 2** (vista isométrica): Páramo con lagunas, frailejones y bosque andino en las quebradas.
+  - **Escena 3** (nivel del suelo): Oso de anteojos entre frailejones, visto de lejos.
+  - **Área geográfica (aproximada):**
+    - Norte: El Ángel (Carchi)
+    - Sur: Cayambe-Coca
+    - Este: estribaciones amazónicas
+    - Oeste: páramos y valles interandinos
+- Bosques protectores y parques nacionales
+  - **Ubicación:**
+    - Lugar: Parque Nacional Cajas, como referencia
+    - Provincia o departamento: Azuay
+    - Capital: Cuenca
+    - Coordenadas: -2.80,-79.22 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-2.80,-79.22)
+  - **Escena 1** (mapa, vista superior): Parques como Yasuní, Cajas y Cotopaxi señalados por región.
+  - **Escena 2** (vista isométrica): Tres bloques: selva, lagunas altoandinas y volcán con páramo.
+  - **Escena 3** (nivel del suelo): Guardaparque en un sendero con vista a una laguna.
+  - **Área geográfica (aproximada):**
+    - Norte: Cayapas Mataje (Esmeraldas)
+    - Sur: Podocarpus (Loja y Zamora)
+    - Este: Yasuní (Amazonía)
+    - Oeste: Machalilla (Manabí)
+- Refugios de vida silvestre (Isla Santa Clara y Pasochoa)
+  - **Ubicación:**
+    - Lugar: Volcán Pasochoa; isla Santa Clara (-3.17,-80.44)
+    - Provincia o departamento: Pichincha y El Oro
+    - Capital: Quito / Machala
+    - Coordenadas: -0.42,-78.50 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.42,-78.50)
+  - **Escena 1** (mapa, vista superior): Dos recuadros: isla Santa Clara en el golfo y cráter abierto del Pasochoa.
+  - **Escena 2** (vista isométrica): Isla rocosa con faro y aves, junto a ladera de bosque nublado.
+  - **Escena 3** (nivel del suelo): Lobos marinos y piqueros en la roca; en recuadro, colibrí en el bosque.
+  - **Área geográfica (aproximada):**
+    - Norte: Pasochoa (Pichincha)
+    - Sur: Santa Clara (El Oro, golfo de Guayaquil)
+    - Este: Pasochoa, en la Sierra
+    - Oeste: Santa Clara, en el mar
+- Parque binacional El Cóndor
+  - **Ubicación:**
+    - Lugar: Cordillera del Cóndor
+    - Provincia o departamento: Morona Santiago y Zamora Chinchipe
+    - Capital: Macas / Zamora
+    - Coordenadas: -3.50,-78.35 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-3.50,-78.35)
+  - **Escena 1** (mapa, vista superior): Cordillera del Cóndor con la frontera y las áreas protegidas de ambos países.
+  - **Escena 2** (vista isométrica): Mesetas de arenisca, cascadas y bosque de montaña.
+  - **Escena 3** (nivel del suelo): Mirador entre neblina con cascada y aves.
+  - **Área geográfica (aproximada):**
+    - Norte: valle del río Santiago
+    - Sur: confluencia con el río Marañón (Perú)
+    - Este: lado peruano de la cordillera
+    - Oeste: lado ecuatoriano (Morona Santiago y Zamora)
+
+### Hito (25)
+- Chacra amazónica: cacao, yuca y medicina ancestral
+  - **Ubicación:**
+    - Lugar: Región Amazónica; referencia en Tena
+    - Provincia o departamento: Seis provincias
+    - Capital: Varía por provincia
+    - Coordenadas: -0.99,-77.81 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.99,-77.81)
+  - **Escena 1** (mapa, vista superior): Plano de la chacra con cacao, yuca y plantas medicinales.
+  - **Escena 2** (vista isométrica): Huerto en capas bajo árboles, con la casa.
+  - **Escena 3** (nivel del suelo): Chacra amazónica con yuca, plátano, cacao y guayusa, cuidada por una familia.
+  - **Área geográfica (aproximada):**
+    - Norte: río Putumayo, frontera con Colombia
+    - Sur: Zamora Chinchipe
+    - Este: frontera con Perú
+    - Oeste: cordillera Oriental
+- Turismo sostenible y cultivos de altura en Galápagos
+  - **Ubicación:**
+    - Lugar: Puerto Ayora, isla Santa Cruz
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.74,-90.31 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.74,-90.31)
+  - **Escena 1** (mapa, vista superior): Mapa de la zona agrícola de Santa Cruz y sus senderos.
+  - **Escena 2** (vista isométrica): Finca de altura con café y cítricos.
+  - **Escena 3** (nivel del suelo): Zona alta de Galápagos con café y cítricos, y turistas en un sendero con guía.
+  - **Área geográfica (aproximada):**
+    - Norte: isla Pinta y alrededores
+    - Sur: isla Española
+    - Este: isla San Cristóbal
+    - Oeste: isla Fernandina
+- Artes de pesca artesanal permitidas
+  - **Ubicación:**
+    - Lugar: Puerto Ayora, isla Santa Cruz
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.74,-90.31 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.74,-90.31)
+  - **Escena 1** (mapa, vista superior): Mapa de zonas de pesca permitida y prohibida.
+  - **Escena 2** (vista isométrica): Lancha artesanal en corte sobre aguas con fauna libre.
+  - **Escena 3** (nivel del suelo): Pescadores artesanales usando línea de mano en una lancha pequeña, con tiburones nadando libres.
+  - **Área geográfica (aproximada):**
+    - Norte: isla Pinta y alrededores
+    - Sur: isla Española
+    - Este: isla San Cristóbal
+    - Oeste: isla Fernandina
+- Sistema Nacional de Áreas Protegidas (~20 % del país)
+  - **Ubicación:**
+    - Lugar: Parque Nacional Cajas, como referencia
+    - Provincia o departamento: Azuay
+    - Capital: Cuenca
+    - Coordenadas: -2.80,-79.22 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-2.80,-79.22)
+  - **Escena 1** (mapa, vista superior): Mapa nacional con las áreas protegidas en verde.
+  - **Escena 2** (vista isométrica): Relieve del país con un ícono por área.
+  - **Escena 3** (nivel del suelo): Mapa del Ecuador con las áreas protegidas en verde y un ícono de especie en cada región.
+  - **Área geográfica (aproximada):**
+    - Norte: Cayapas Mataje (Esmeraldas)
+    - Sur: Podocarpus (Loja y Zamora)
+    - Este: Yasuní (Amazonía)
+    - Oeste: Machalilla (Manabí)
+- Plan de cinco pasos y limpieza tras la ceniza
+  - **Ubicación:**
+    - Lugar: Cordilleras de los Andes; referencia en el volcán Chimborazo
+    - Provincia o departamento: Sierra (varias)
+    - Capital: Quito (capital nacional)
+    - Coordenadas: -1.469,-78.817 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-1.469,-78.817)
+  - **Escena 1** (mapa, vista superior): Mapa de zonas de caída de ceniza y puntos de encuentro.
+  - **Escena 2** (vista isométrica): Casa con familia limpiando techo y cubriendo agua.
+  - **Escena 3** (nivel del suelo): Familia en cinco viñetas: plan, mochila, tapar el agua, proteger nariz y ojos, y limpiar la ceniza.
+  - **Área geográfica (aproximada):**
+    - Norte: Nudo de Pasto, Colombia
+    - Sur: Nudo de Loja, hacia Perú
+    - Este: estribaciones amazónicas
+    - Oeste: llanuras de la Costa
+- Tala y crecimiento urbano desordenado en Costa y Sierra
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa comparando bosque y ciudad en dos fechas.
+  - **Escena 2** (vista isométrica): Borde urbano en corte junto al bosque.
+  - **Escena 3** (nivel del suelo): Borde de bosque talado junto a una ciudad que crece sin orden, contrastado con un área verde cuidada.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Derrames de petróleo y deforestación en la Amazonía
+  - **Ubicación:**
+    - Lugar: Región Amazónica; referencia en Tena
+    - Provincia o departamento: Seis provincias
+    - Capital: Varía por provincia
+    - Coordenadas: -0.99,-77.81 (punto de referencia de una zona amplia) · [ver en el mapa](https://www.google.com/maps?q=-0.99,-77.81)
+  - **Escena 1** (mapa, vista superior): Mapa de zonas amazónicas con derrames y deforestación.
+  - **Escena 2** (vista isométrica): Río con vía, claro talado y brigada de limpieza.
+  - **Escena 3** (nivel del suelo): Orilla amazónica afectada por un derrame y brigadas limpiando, con carretera al fondo.
+  - **Área geográfica (aproximada):**
+    - Norte: río Putumayo, frontera con Colombia
+    - Sur: Zamora Chinchipe
+    - Este: frontera con Perú
+    - Oeste: cordillera Oriental
+- Pesca de tiburones y sobrecarga turística en Galápagos
+  - **Ubicación:**
+    - Lugar: Puerto Ayora, isla Santa Cruz
+    - Provincia o departamento: Galápagos
+    - Capital: Puerto Baquerizo Moreno
+    - Coordenadas: -0.74,-90.31 (punto del sitio) · [ver en el mapa](https://www.google.com/maps?q=-0.74,-90.31)
+  - **Escena 1** (mapa, vista superior): Mapa de rutas turísticas y zonas de protección de tiburones.
+  - **Escena 2** (vista isométrica): Puerto con embarcaciones y guardaparques.
+  - **Escena 3** (nivel del suelo): Mar de Galápagos con un guardaparque vigilando, tiburones protegidos y muchas embarcaciones turísticas.
+  - **Área geográfica (aproximada):**
+    - Norte: isla Pinta y alrededores
+    - Sur: isla Española
+    - Este: isla San Cristóbal
+    - Oeste: isla Fernandina
+- Nuestros orígenes diversos y solidarios
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de las raíces culturales por región.
+  - **Escena 2** (vista isométrica): Plaza con grupos diversos conviviendo.
+  - **Escena 3** (nivel del suelo): Personas indígenas, mestizas y afroecuatorianas conviviendo en una plaza, con vestimenta respetuosa.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- ¿Cuántos somos y dónde vivimos? (15,74 M)
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de población por provincia con colores.
+  - **Escena 2** (vista isométrica): Cuatro bloques regionales con figuras proporcionales.
+  - **Escena 3** (nivel del suelo): Infografía con mapa de las cuatro regiones y figuras que representen la población por región.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Fiestas y costumbres de nuestras provincias
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de fiestas por provincia con íconos.
+  - **Escena 2** (vista isométrica): Plaza con tres comparsas diferenciadas.
+  - **Escena 3** (nivel del suelo): Collage de fiestas: Carnaval de Guaranda, Inti Raymi y la Mama Negra.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Efectos en el clima, aguas y enfermedades
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de lluvias, sequías y zonas con mosquitos.
+  - **Escena 2** (vista isométrica): Barrio en corte con agua estancada y drenaje.
+  - **Escena 3** (nivel del suelo): Calle costera inundada por lluvias y, en recuadro, un cauce con poca agua.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Impacto en agricultura, acuíferos, manglares y corales
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de campos, acuíferos, manglares y arrecifes.
+  - **Escena 2** (vista isométrica): Corte de tierra a mar con los cuatro impactos.
+  - **Escena 3** (nivel del suelo): Cuatro cuadros: suelo agrietado, deshielo de tundra, pozo salinizado y coral blanqueado.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Hábitos cotidianos y las 4 metas del NRDC
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Plano de barrio con ciclovía, árboles y reciclaje.
+  - **Escena 2** (vista isométrica): Casa y calle con las cuatro acciones.
+  - **Escena 3** (nivel del suelo): Niños usando bicicleta, secando ropa al sol, llevando bolsa de tela y plantando un árbol.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Diversidad cultural e interculturalidad sin discriminación
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa del Ecuador con sus culturas.
+  - **Escena 2** (vista isométrica): Patio escolar con actividades compartidas.
+  - **Escena 3** (nivel del suelo): Ronda de niñas y niños de distintas culturas compartiendo juegos y comida.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Lluvias desfasadas y desafíos para sembrar
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa del calendario de lluvias por región.
+  - **Escena 2** (vista isométrica): Parcela dividida entre sequía e inundación.
+  - **Escena 3** (nivel del suelo): Agricultor mirando un cielo con nubes de tormenta, con parte del sembrío seco y parte anegado.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Pisos climáticos y Fenómeno de El Niño
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de pisos climáticos y corrientes del Pacífico.
+  - **Escena 2** (vista isométrica): Corte Costa–Sierra–Amazonía con franjas climáticas.
+  - **Escena 3** (nivel del suelo): Corte de Costa, Sierra y Amazonía con pisos climáticos y el calentamiento del Pacífico señalado.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Prevención volcánica: mochila y plan de 5 pasos
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de evacuación con volcanes y puntos seguros.
+  - **Escena 2** (vista isométrica): Casa y ruta de evacuación hacia el punto de encuentro.
+  - **Escena 3** (nivel del suelo): Mochila abierta con agua, mascarillas, gafas y linterna, junto a un mapa de evacuación.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Fragilidad de ecosistemas en las cuatro regiones
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de ecosistemas frágiles por región.
+  - **Escena 2** (vista isométrica): Cuatro bloques con su amenaza.
+  - **Escena 3** (nivel del suelo): Cuatro paneles, uno por región, con un ecosistema y su principal amenaza.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Las seis reglas del buen visitante
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Plano de un sendero con seis puntos señalados.
+  - **Escena 2** (vista isométrica): Área natural en relieve con las seis reglas.
+  - **Escena 3** (nivel del suelo): Seis íconos en un sendero: basura, camino marcado, flora, fauna, agua y respeto.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Censo nacional, INEC, Registro Civil y PEA
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa censal por provincias y ciudades.
+  - **Escena 2** (vista isométrica): Barrio con encuestadores casa por casa.
+  - **Escena 3** (nivel del suelo): Encuestador del censo en una puerta, tabletas y un gráfico sencillo de población.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Diversidad regional: vestimenta, sabores y fiestas provinciales
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Mapa de trajes y platos por región.
+  - **Escena 2** (vista isométrica): Feria con cuatro puestos regionales.
+  - **Escena 3** (nivel del suelo): Mesa con trajes, platos típicos e instrumentos de las cuatro regiones.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Efecto invernadero natural vs. calentamiento global
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Diagrama superior del planeta con la distribución de gases.
+  - **Escena 2** (vista isométrica): Dos globos en corte comparando el efecto.
+  - **Escena 3** (nivel del suelo): Dos planetas comparados: invernadero natural equilibrado y atmósfera con exceso de gases.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Riesgos en salud y reciclaje escolar sin fundas plásticas
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Plano de la escuela con puntos de agua estancada y tachos.
+  - **Escena 2** (vista isométrica): Aulas y patio en corte con las acciones.
+  - **Escena 3** (nivel del suelo): Escolares eliminando agua estancada contra mosquitos y separando residuos sin fundas plásticas.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos
+- Reciclaje escolar y adiós a las fundas plásticas
+  - **Ubicación:**
+    - Lugar: Todo el Ecuador
+    - Provincia o departamento: Nacional
+    - Capital: Quito
+    - Coordenadas: -0.22,-78.51 (punto de referencia) · [ver en el mapa](https://www.google.com/maps?q=-0.22,-78.51)
+  - **Escena 1** (mapa, vista superior): Plano de la escuela con estaciones de reciclaje.
+  - **Escena 2** (vista isométrica): Patio con tachos de colores y bolsas de tela.
+  - **Escena 3** (nivel del suelo): Patio escolar con tachos de colores y estudiantes usando bolsas de tela.
+  - **Área geográfica (aproximada):**
+    - Norte: frontera con Colombia
+    - Sur: frontera con Perú
+    - Este: Amazonía y frontera con Perú
+    - Oeste: océano Pacífico y Galápagos

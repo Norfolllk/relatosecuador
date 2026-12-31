@@ -975,6 +975,7 @@ export default function App() {
           { id: 'assets', label: 'Cobertura' },
           { id: 'atlas', label: 'Culturas' },
           { id: 'timeline-map', label: 'Mapa' },
+          { id: 'docs', label: 'Documentos' },
         ] as const)
       : ([] as const);
 

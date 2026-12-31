@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culturas, lugares, línea de tiempo y mapa · Relatos del Ecuador</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F1EC;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --border: #E7E5E4;
+      --accent: #B45309;
+      --accent-dark: #92400E;
+      --sky: #0369A1;
+      --emerald: #047857;
+      --purple: #7E22CE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin: 0 0 4px;
+    }
+    h1 { font-size: 26px; margin: 0; line-height: 1.2; }
+    .subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 28px; font-weight: 800; font-family: ui-monospace, monospace; margin-top: 2px; }
+    .kpi-note { font-size: 11px; color: var(--muted); }
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .pill {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .pill.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .kind-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .kind-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .section-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+    .section-sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+    .timeline-scroll {
+      overflow-x: auto;
+      padding-bottom: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .era-col {
+      min-width: 265px;
+      max-width: 310px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .era-head {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .era-head-title { font-size: 12px; font-weight: 700; }
+    .era-head-range { font-size: 10px; opacity: 0.85; }
+    .era-count {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      background: rgba(255,255,255,.85);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    .era-items {
+      border-left: 2px solid #D6D3D1;
+      margin-left: 6px;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .tl-item {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .tl-item:hover { border-color: var(--accent); }
+    .tl-item.selected { border-color: var(--accent); box-shadow: 0 0 0 2px #FDE68A; }
+    .tl-dot {
+      position: absolute;
+      left: -21px;
+      top: 12px;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.1);
+    }
+    .tl-meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+    .tl-name { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .map-grid { grid-template-columns: 1fr; } }
+    .map-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .map-box { padding: 0; overflow: hidden; }
+    .map-canvas { background: #E7F2F7; }
+    svg.map { width: 100%; height: auto; display: block; }
+    .sa-split { display: grid; grid-template-columns: 1.4fr 1fr; }
+    @media (max-width: 720px) { .sa-split { grid-template-columns: 1fr; } }
+    .world-list {
+      padding: 12px;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .detail-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #F5F5F4;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      margin: 2px 3px 0 0;
+    }
+    .catalog { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+    details.unit-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    details.unit-block summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .chapter-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 14px 16px;
+    }
+    .chapter-head {
+      padding: 10px 14px;
+      background: #F5F5F4;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid #F5F5F4; vertical-align: top; }
+    th { font-size: 11px; color: var(--muted); background: #fff; font-weight: 700; white-space: nowrap; }
+    tr.active-row { background: #FFFBEB; }
+    .mono { font-family: ui-monospace, monospace; font-size: 10px; color: #78716C; }
+    footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card, details.unit-block { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Relatos del Ecuador · Estudios Sociales 5.º EGB</p>
+        <h1>Culturas, lugares, línea de tiempo y mapa</h1>
+        <p class="subtitle">Atlas completo interactivo y sin conexión · Unidades 3, 4, 5 y 6 · Generado el <span id="gen-date"></span></p>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="btn-print" type="button">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card controls no-print">
+      <div class="controls-row">
+        <input id="search-input" type="search" placeholder="Buscar cultura, pueblo, provincia, valle, año o hito (ej. Chanduy, Santa Elena, Cuenca, Cajamarca)..." />
+        <div class="pill-group" id="unit-pills"></div>
+      </div>
+      <div class="controls-row" id="kind-pills"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Línea de tiempo visual por época</h2>
+      <p class="section-sub">Haz clic en cualquier elemento para ubicarlo en el mapa de abajo y revisar su ficha completa.</p>
+      <div class="timeline-scroll" id="timeline"></div>
+    </div>
+
+    <div class="map-grid" id="map-section">
+      <div class="card map-box">
+        <div class="map-head">
+          <strong style="font-size:13px;" id="map-title">Mapa interactivo del Ecuador y Galápagos</strong>
+          <div class="pill-group no-print">
+            <button type="button" class="pill active" id="scope-ecuador">Ecuador</button>
+            <button type="button" class="pill" id="scope-mundo">Andes y mundo</button>
+          </div>
+        </div>
+        <div class="map-canvas" id="map-canvas"></div>
+      </div>
+
+      <div class="card" id="detail-panel"></div>
+    </div>
+
+    <div class="catalog" id="catalog"></div>
+
+    <footer>
+      Relatos del Ecuador · Archivo HTML autónomo (funciona sin conexión a internet)
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"generatedAt":"25 de diciembre de 2026","units":[{"id":"u3","number":3,"title":"Ecuador precolombino","pages":"Págs. 60–81"},{"id":"u4","number":4,"title":"Conociendo mi país","pages":"Págs. 82–101"},{"id":"u5","number":5,"title":"Una nueva historia","pages":"Págs. 102–123"},{"id":"u6","number":6,"title":"El Ecuador de las conquistas","pages":"Págs. 124–153"}],"stories":[{"id":"u3-agricultura","unitId":"u3","title":"El secreto de la semilla dorada","sceneCount":5},{"id":"u3-transicion-ecuador","unitId":"u3","title":"Del viaje sin descanso a los primeros pueblos","sceneCount":5},{"id":"u3-amazonia","unitId":"u3","title":"Aventura por la selva y los ríos de la Amazonía","sceneCount":5},{"id":"u3-galapagos","unitId":"u3","title":"Las islas encantadas de fuego y mar","sceneCount":5},{"id":"u3-areas-protegidas","unitId":"u3","title":"Los guardianes del 20 % del Ecuador","sceneCount":5},{"id":"u4-nomadismo-valdivia","unitId":"u4","title":"La aldea de Real Alto y las conchas viajeras","sceneCount":5},{"id":"u4-ceramica","unitId":"u4","title":"Barro, fuego y arte en seis culturas","sceneCount":5},{"id":"u4-sociedades-textil","unitId":"u4","title":"Oficios, textiles y el eco de los Andes","sceneCount":5},{"id":"u4-volcanes-climas","unitId":"u4","title":"Gigantes nevados, ríos y mochila lista","sceneCount":5},{"id":"u4-cuidado-areas","unitId":"u4","title":"Seis compromisos para proteger nuestro hogar","sceneCount":5},{"id":"u5-senorios","unitId":"u5","title":"Los señoríos étnicos y el gran mercado tianguez","sceneCount":5},{"id":"u5-diversidad-censo","unitId":"u5","title":"Somos muchos colores, músicas y sabores","sceneCount":5},{"id":"u5-calentamiento","unitId":"u5","title":"La Tierra con fiebre: el calentamiento global","sceneCount":5},{"id":"u6-imperio-inca","unitId":"u6","title":"El Imperio inca, sus cuatro Suyos y el chasqui corredor","sceneCount":5},{"id":"u6-crisis-incario","unitId":"u6","title":"Los incas en el norte y la historia de Atahualpa","sceneCount":5},{"id":"u6-huellas-incas","unitId":"u6","title":"Piedras que cuentan historia: Caranqui, Callo e Ingapirca","sceneCount":5},{"id":"u6-poblaciones-movilidad","unitId":"u6","title":"Raíces, luchas, viajes y respeto mutuo","sceneCount":5},{"id":"u6-cambio-climatico-ec","unitId":"u6","title":"Ecuador frente al cambio climático","sceneCount":5}],"kindLabels":{"cultura":"Cultura","pueblo":"Pueblo / Nacionalidad","lugar":"Lugar / Sitio","area-protegida":"Área protegida","hito":"Hito"},"eras":[{"id":"preceramico","label":"Precerámico y orígenes","range":"Antes de 3500 a. C.","accent":"#92400E","bg":"#FEF3C7","border":"#F59E0B"},{"id":"formativo","label":"Período Formativo","range":"3500–300 a. C.","accent":"#9A3412","bg":"#FFEDD5","border":"#EA580C"},{"id":"integracion","label":"Integración y Señoríos","range":"300 a. C.–1465 d. C.","accent":"#6B21A8","bg":"#F3E8FF","border":"#9333EA"},{"id":"incario","label":"Imperio Inca y conquista","range":"1465–1553","accent":"#991B1B","bg":"#FEE2E2","border":"#DC2626"},{"id":"reciente","label":"Hitos recientes y leyes","range":"1960–2011","accent":"#075985","bg":"#E0F2FE","border":"#0284C7"},{"id":"actualidad","label":"Geografía y actualidad","range":"Hoy","accent":"#065F46","bg":"#D1FAE5","border":"#059669"}],"entries":[{"id":"u3-a-01","unitId":"u3","storyId":"u3-agricultura","sceneId":"u3-agri-1","kind":"hito","name":"Bandas nómadas (caza, pesca y recolección)","location":"Costa, Sierra y Amazonía del actual Ecuador","period":"c. 11 000–9000 a. C.","summary":"Primeros pobladores que se desplazaban siguiendo animales, frutos y peces antes de la agricultura.","tags":["Nomadismo","Caza","Recolección"],"geo":{"era":"preceramico","sortYear":-11000,"scope":"ecuador","lon":-78.48,"lat":-0.25,"regionLabel":"Costa, Sierra y Oriente"}},{"id":"u3-a-02","unitId":"u3","storyId":"u3-agricultura","sceneId":"u3-agri-2","kind":"hito","name":"Observación femenina y domesticación de semillas","location":"América y tierras bajas tropicales","period":"c. 8000–4000 a. C.","summary":"Las mujeres descubrieron el ciclo de germinación al cuidar las semillas cerca de los campamentos.","tags":["Revolución agrícola","Semillas","Mujeres"],"geo":{"era":"preceramico","sortYear":-7500,"scope":"ecuador","lon":-79.45,"lat":-1.85,"regionLabel":"Tierras bajas tropicales"}},{"id":"u3-a-03","unitId":"u3","storyId":"u3-agricultura","sceneId":"u3-agri-3","kind":"hito","name":"Cultivo del maíz (Zea mays) y cerámica temprana","location":"Costa y valles interandinos del Ecuador","period":"c. 3500 a. C.","summary":"El maíz impulsó la alimentación sedentaria junto a vasijas para almacenar granos y cocinar.","tags":["Zea mays","Cerámica","Excedente"],"geo":{"era":"formativo","sortYear":-3500,"scope":"ecuador","lon":-79.75,"lat":-1.95,"regionLabel":"Costa y valles"}},{"id":"u3-a-04","unitId":"u3","storyId":"u3-agricultura","sceneId":"u3-agri-4","kind":"lugar","name":"Conuco amazónico y milpa de los valles","location":"Amazonía y valles interandinos","period":"Época precolombina (vigente)","summary":"Sistemas agrícolas ancestrales: policultivo rotativo en la selva (conuco) y asociación maíz-fréjol-calabaza (milpa).","tags":["Conuco","Milpa","Sistemas agrícolas"],"geo":{"era":"integracion","sortYear":200,"scope":"ecuador","lon":-77.15,"lat":-1.15,"regionLabel":"Amazonía y valles"}},{"id":"u3-a-05","unitId":"u3","storyId":"u3-agricultura","sceneId":"u3-agri-5","kind":"lugar","name":"Camellones del Guayas y terrazas andinas","location":"Cuenca del río Guayas (Guayas) y Sierra andina","period":"Época precolombina","summary":"Plataformas elevadas rodeadas de canales en zonas inundables (camellones) y escalones en laderas (terrazas).","tags":["Camellones","Terrazas","Ingeniería agrícola"],"geo":{"era":"integracion","sortYear":500,"scope":"ecuador","lon":-79.88,"lat":-2.08,"regionLabel":"Cuenca del Guayas"}},{"id":"u3-t-01","unitId":"u3","storyId":"u3-transicion-ecuador","sceneId":"u3-trans-1","kind":"hito","name":"Transición del nomadismo al semisedentarismo","location":"Territorio ecuatoriano","period":"c. 9000–3500 a. C.","summary":"Los grupos regresaban cada estación al campamento para cosechar las plantas que brotaban.","tags":["Semisedentarismo","Aldeas tempranas"],"geo":{"era":"preceramico","sortYear":-6500,"scope":"ecuador","lon":-80.25,"lat":-2.35,"regionLabel":"Litoral temprano"}},{"id":"u3-t-02","unitId":"u3","storyId":"u3-transicion-ecuador","sceneId":"u3-trans-2","kind":"cultura","name":"Cultura Las Vegas y los Amantes de Sumpa","location":"Península de Santa Elena (prov. Santa Elena)","period":"9000–6000 a. C.","summary":"Asentamiento costero más antiguo del Ecuador; destaca el entierro ritual de los Amantes de Sumpa y los primeros huertos.","tags":["Amantes de Sumpa","Santa Elena","Precerámico"],"geo":{"era":"preceramico","sortYear":-9000,"scope":"ecuador","lon":-80.86,"lat":-2.23,"regionLabel":"Santa Elena (península)"}},{"id":"u3-t-03","unitId":"u3","storyId":"u3-transicion-ecuador","sceneId":"u3-trans-3","kind":"cultura","name":"Cultura Valdivia","location":"Valle de Chanduy y península de Santa Elena (Santa Elena / Guayas / Manabí)","period":"3500–1800 a. C.","summary":"Primera cultura alfarera del Litoral ecuatoriano y de América del Sur; célebre por sus Venus de cerámica y vida aldeana.","tags":["Valle de Chanduy","Venus de Valdivia","Formativo temprano"],"geo":{"era":"formativo","sortYear":-3500,"scope":"ecuador","lon":-80.69,"lat":-2.4,"regionLabel":"Chanduy, Santa Elena"}},{"id":"u3-t-04","unitId":"u3","storyId":"u3-transicion-ecuador","sceneId":"u3-trans-3","kind":"cultura","name":"Cultura Machalilla","location":"Costa de Santa Elena, Guayas y sur de Manabí","period":"1800–1000 a. C.","summary":"Continuadora de Valdivia; innovó las botellas con asa de estribo y la decoración geométrica en franjas rojas.","tags":["Santa Elena","Manabí","Asa de estribo"],"geo":{"era":"formativo","sortYear":-1800,"scope":"ecuador","lon":-80.77,"lat":-1.49,"regionLabel":"Manabí / Santa Elena"}},{"id":"u3-t-05","unitId":"u3","storyId":"u3-transicion-ecuador","sceneId":"u3-trans-3","kind":"cultura","name":"Cultura Chorrera","location":"Costa de Santa Elena, Guayas, Los Ríos, Manabí y Esmeraldas","period":"1000–300 a. C.","summary":"Maestra de las botellas silbato, la pintura iridiscente y las figurillas naturalistas de animales y personas.","tags":["Santa Elena","Botella silbato","Formativo tardío"],"geo":{"era":"formativo","sortYear":-1000,"scope":"ecuador","lon":-79.68,"lat":-1.48,"regionLabel":"Los Ríos / Guayas / Sta. Elena"}},{"id":"u3-t-06","unitId":"u3","storyId":"u3-transicion-ecuador","sceneId":"u3-trans-4","kind":"hito","name":"Domesticación animal e intercambio interaldeano","location":"Costa y Sierra del Ecuador","period":"c. 3000–1000 a. C.","summary":"Crianza de llamas, alpacas y cuyes, más redes de trueque de alimentos, conchas y herramientas entre aldeas.","tags":["Rebaños","Trueque","Llamas"],"geo":{"era":"formativo","sortYear":-2200,"scope":"ecuador","lon":-78.68,"lat":-1.65,"regionLabel":"Sierra y Costa"}},{"id":"u3-t-07","unitId":"u3","storyId":"u3-transicion-ecuador","sceneId":"u3-trans-5","kind":"hito","name":"Hallazgo del fósil de Lucy (Australopithecus afarensis)","location":"Etiopía (África oriental · sección \"Mientras tanto en el mundo\")","period":"3,2 millones de años (hallada en 1974)","summary":"Esqueleto homínido bipedista descubierto en 1974, estudiado como referencia mundial de evolución humana.","tags":["1974","Evolución","Mientras tanto en el mundo"],"geo":{"era":"reciente","sortYear":1974,"scope":"mundo","lon":40.5,"lat":11.1,"regionLabel":"Etiopía (África)"}},{"id":"u3-am-01","unitId":"u3","storyId":"u3-amazonia","sceneId":"u3-amaz-1","kind":"lugar","name":"Región Amazónica (Oriente) y estribaciones orientales","location":"Sucumbíos, Orellana, Napo, Pastaza, Morona Santiago y Zamora Chinchipe","period":"Geografía actual","summary":"Bosque húmedo tropical que alberga enorme biodiversidad y desciende desde la cordillera Oriental.","tags":["Oriente","Biodiversidad","Relieve"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-76.55,"lat":-1.1,"regionLabel":"Oriente amazónico"}},{"id":"u3-am-02","unitId":"u3","storyId":"u3-amazonia","sceneId":"u3-amaz-2","kind":"lugar","name":"Ríos Napo, Pastaza, Santiago y lagunas amazónicas","location":"Cuenca amazónica del Ecuador","period":"Geografía actual","summary":"Principales arterias fluviales que nacen en los Andes y nutren la cuenca del Amazonas, junto a lagunas y humedales.","tags":["Napo","Pastaza","Santiago","Hidrografía"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-76.92,"lat":-0.95,"regionLabel":"Ríos Napo, Pastaza, Santiago"}},{"id":"u3-am-03","unitId":"u3","storyId":"u3-amazonia","sceneId":"u3-amaz-3","kind":"hito","name":"Chacra amazónica: cacao, yuca y medicina ancestral","location":"Comunidades amazónicas del Ecuador","period":"Tradición ancestral (vigente)","summary":"Sistema sostenible que combina cultivos alimenticios (yuca, plátano, cacao, guayusa) y plantas medicinales.","tags":["Chacra","Guayusa","Cacao"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-77.65,"lat":-1.55,"regionLabel":"Comunidades amazónicas"}},{"id":"u3-am-04","unitId":"u3","storyId":"u3-amazonia","sceneId":"u3-amaz-4","kind":"hito","name":"Bloques petroleros y desafío ambiental amazónico","location":"Nororiente amazónico (Sucumbíos y Orellana)","period":"Siglo XX–XXI","summary":"Análisis de la actividad petrolera como recurso económico frente a la necesidad de conservar la selva y sus aguas.","tags":["Petróleo","Conservación","Ambiente"],"geo":{"era":"reciente","sortYear":1995,"scope":"ecuador","lon":-76.42,"lat":-0.25,"regionLabel":"Sucumbíos y Orellana"}},{"id":"u3-am-05","unitId":"u3","storyId":"u3-amazonia","sceneId":"u3-amaz-5","kind":"pueblo","name":"Ocho pueblos y nacionalidades guardianes de la Amazonía","location":"Región Amazónica del Ecuador","period":"Actualidad","summary":"Kichwa, Shuar, Achuar, Waorani, Siona, Secoya, Cofán y Zápara (junto a pueblos indígenas amazónicos).","tags":["Shuar","Waorani","Kichwa","Cofán"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-76.12,"lat":-1.68,"regionLabel":"Amazonía (8 pueblos)"}},{"id":"u3-ga-01","unitId":"u3","storyId":"u3-galapagos","sceneId":"u3-gal-1","kind":"lugar","name":"Archipiélago de Galápagos (origen volcánico)","location":"Océano Pacífico, a ~1000 km de la costa ecuatoriana","period":"Formación geológica volcánica","summary":"Islas formadas por erupciones submarinas sobre un punto caliente; fauna y flora únicas en el planeta.","tags":["Islas Encantadas","Volcanes","Endemismo"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-90.52,"lat":-0.35,"isGalapagos":true,"regionLabel":"Galápagos"}},{"id":"u3-ga-02","unitId":"u3","storyId":"u3-galapagos","sceneId":"u3-gal-2","kind":"lugar","name":"Volcán Wolf y laguna de agua dulce El Junco","location":"Isla Isabela (Wolf) e Isla San Cristóbal (El Junco), Galápagos","period":"Geografía actual","summary":"Wolf es la mayor elevación de Galápagos (1707 m); El Junco es la única laguna permanente de agua dulce.","tags":["Volcán Wolf","Isla Isabela","El Junco"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-91.35,"lat":0.02,"isGalapagos":true,"regionLabel":"Isabela (Wolf) / S. Cristóbal"}},{"id":"u3-ga-03","unitId":"u3","storyId":"u3-galapagos","sceneId":"u3-gal-3","kind":"hito","name":"Turismo sostenible y cultivos de altura en Galápagos","location":"Zonas altas de Santa Cruz, San Cristóbal e Isabela","period":"Actualidad","summary":"Equilibrio entre ecoturismo controlado, agricultura local de café y cítricos, y protección de especies.","tags":["Ecoturismo","Agricultura insular"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-90.35,"lat":-0.68,"isGalapagos":true,"regionLabel":"Santa Cruz (zonas altas)"}},{"id":"u3-ga-04","unitId":"u3","storyId":"u3-galapagos","sceneId":"u3-gal-4","kind":"hito","name":"Ley Especial de Galápagos de 1998","location":"Provincia de Galápagos","period":"1998","summary":"Normativa clave que creó la Reserva Marina, reguló la residencia y priorizó la conservación insular.","tags":["1998","Reserva Marina","Legislación"],"geo":{"era":"reciente","sortYear":1998,"scope":"ecuador","lon":-89.58,"lat":-0.9,"isGalapagos":true,"regionLabel":"Galápagos (Ley 1998)"}},{"id":"u3-ga-05","unitId":"u3","storyId":"u3-galapagos","sceneId":"u3-gal-5","kind":"hito","name":"Artes de pesca artesanal permitidas","location":"Reserva Marina de Galápagos","period":"Actualidad","summary":"Prácticas selectivas (línea de mano, empate, buceo) que protegen tiburones, tortugas y peces juveniles.","tags":["Pesca artesanal","Reserva Marina"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-90.95,"lat":-0.82,"isGalapagos":true,"regionLabel":"Reserva Marina Galápagos"}},{"id":"u3-ar-01","unitId":"u3","storyId":"u3-areas-protegidas","sceneId":"u3-area-1","kind":"hito","name":"Sistema Nacional de Áreas Protegidas (~20 % del país)","location":"Todo el Ecuador (Costa, Sierra, Amazonía y Galápagos)","period":"Actualidad","summary":"Categorías de conservación administradas para resguardar biodiversidad, fuentes de agua y patrimonio natural.","tags":["20 % del territorio","SNAP","Conservación"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-78.42,"lat":-0.82,"regionLabel":"Red nacional (~20 %)"}},{"id":"u3-ar-02","unitId":"u3","storyId":"u3-areas-protegidas","sceneId":"u3-area-2","kind":"area-protegida","name":"Reservas ecológicas y refugio del oso de anteojos","location":"Sierra y estribaciones (p. ej. Cayambe-Coca, El Ángel)","period":"Actualidad","summary":"Protegen páramos, frailejones, fuentes hídricas y fauna emblemática como el oso andino.","tags":["Oso de anteojos","Páramo","Reserva ecológica"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-77.95,"lat":-0.05,"regionLabel":"Cayambe-Coca / El Ángel"}},{"id":"u3-ar-03","unitId":"u3","storyId":"u3-areas-protegidas","sceneId":"u3-area-3","kind":"area-protegida","name":"Bosques protectores y parques nacionales","location":"Ecuador continental e insular (p. ej. Yasuní, Cajas, Cotopaxi)","period":"Actualidad","summary":"Áreas de alto valor ecológico que regulan el clima, cuidan cuencas fluviales y permiten investigación y educación.","tags":["Parque nacional","Bosque protector"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-75.82,"lat":-0.95,"regionLabel":"Yasuní / Cajas / Cotopaxi"}},{"id":"u3-ar-04","unitId":"u3","storyId":"u3-areas-protegidas","sceneId":"u3-area-4","kind":"area-protegida","name":"Bosque Petrificado de Puyango","location":"Frontera entre El Oro y Loja (cantones Puyango y Las Lajas)","period":"Fósiles de ~100 millones de años","summary":"Árboles gigantes mineralizados bajo ceniza volcánica prehistórica; yacimiento paleontológico único en Sudamérica.","tags":["Puyango","El Oro / Loja","Fósiles"],"geo":{"era":"preceramico","sortYear":-12000,"scope":"ecuador","lon":-80.08,"lat":-3.89,"regionLabel":"Puyango (El Oro / Loja)"}},{"id":"u3-ar-05","unitId":"u3","storyId":"u3-areas-protegidas","sceneId":"u3-area-5","kind":"area-protegida","name":"Refugios de vida silvestre (Isla Santa Clara y Pasochoa)","location":"Isla Santa Clara (El Oro) y volcán Pasochoa (Pichincha)","period":"Actualidad","summary":"Resguardan colonias de aves marinas, lobos marinos y bosque nublado andino para especies residentes y migratorias.","tags":["Isla Santa Clara","Pasochoa","Refugio"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-80.43,"lat":-3.17,"regionLabel":"Santa Clara / Pasochoa"}},{"id":"u3-ar-06","unitId":"u3","storyId":"u3-areas-protegidas","sceneId":"u3-area-5","kind":"area-protegida","name":"Parque binacional El Cóndor","location":"Cordillera del Cóndor (frontera Ecuador–Perú)","period":"Actualidad","summary":"Símbolo de paz y conservación entre Ecuador y Perú que protege ecosistemas de montaña amazónica.","tags":["El Cóndor","Frontera Ecuador–Perú","Paz"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-78.45,"lat":-4.18,"regionLabel":"Cordillera del Cóndor"}},{"id":"u3-ar-07","unitId":"u3","storyId":"u3-areas-protegidas","sceneId":"u3-area-5","kind":"lugar","name":"Estación científica Charles Darwin","location":"Puerto Ayora, Isla Santa Cruz (Galápagos)","period":"Actualidad","summary":"Centro de investigación dedicado a estudiar clima, flora, fauna y recuperación de tortugas gigantes.","tags":["Charles Darwin","Santa Cruz","Ciencia"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-90.3,"lat":-0.74,"isGalapagos":true,"regionLabel":"Puerto Ayora, Santa Cruz"}},{"id":"u4-n-01","unitId":"u4","storyId":"u4-nomadismo-valdivia","sceneId":"u4-nom-1","kind":"hito","name":"Aldeas estables y viviendas duraderas","location":"Costa ecuatoriana (Santa Elena y Guayas)","period":"c. 3500–1800 a. C.","summary":"Paso de refugios temporales a casas de madera, bahareque y palma alrededor de tierras cultivables.","tags":["Sedentarismo","Aldeas","Bahareque"],"geo":{"era":"formativo","sortYear":-3200,"scope":"ecuador","lon":-80.45,"lat":-2.05,"regionLabel":"Santa Elena / Guayas"}},{"id":"u4-n-02","unitId":"u4","storyId":"u4-nomadismo-valdivia","sceneId":"u4-nom-2","kind":"lugar","name":"Cuencas fértiles y corrientes marinas del Pacífico","location":"Litoral de Santa Elena y Guayas","period":"Geografía histórica","summary":"Encuentro de ríos fértiles y corrientes marinas (Humboldt y cálida de El Niño) ideal para agricultura y pesca.","tags":["Corrientes marinas","Cuencas","Spondylus"],"geo":{"era":"formativo","sortYear":-3000,"scope":"ecuador","lon":-81.02,"lat":-2.05,"regionLabel":"Corrientes del Pacífico"}},{"id":"u4-n-03","unitId":"u4","storyId":"u4-nomadismo-valdivia","sceneId":"u4-nom-3","kind":"lugar","name":"Real Alto (Cultura Valdivia)","location":"Valle de Chanduy, prov. de Santa Elena","period":"c. 3500–1800 a. C.","summary":"Uno de los centros urbanos más antiguos de América: casas elípticas, plaza central y liderazgo comunitario matriarcal.","tags":["Real Alto","Valle de Chanduy","Santa Elena","Valdivia"],"geo":{"era":"formativo","sortYear":-3400,"scope":"ecuador","lon":-80.66,"lat":-2.42,"regionLabel":"Real Alto (Chanduy)"}},{"id":"u4-n-04","unitId":"u4","storyId":"u4-nomadismo-valdivia","sceneId":"u4-nom-4","kind":"hito","name":"Maíz de ocho hileras, metates y silos","location":"Real Alto y aldeas Valdivia (Santa Elena)","period":"c. 3000–1800 a. C.","summary":"Almacenamiento en silos subterráneos y molienda en piedra (metates) que aseguraron alimento todo el año.","tags":["Maíz","Metate","Silos"],"geo":{"era":"formativo","sortYear":-2800,"scope":"ecuador","lon":-80.52,"lat":-2.48,"regionLabel":"Santa Elena"}},{"id":"u4-n-05","unitId":"u4","storyId":"u4-nomadismo-valdivia","sceneId":"u4-nom-5","kind":"hito","name":"Excedentes y trueque de concha Spondylus","location":"Costa ecuatoriana hasta Sierra y Andes centrales","period":"Formativo y períodos posteriores","summary":"La concha Spondylus (\"mullu\") se intercambió por obsidiana, textiles y metales a largas distancias.","tags":["Spondylus","Mullu","Trueque"],"geo":{"era":"formativo","sortYear":-1900,"scope":"ecuador","lon":-80.85,"lat":-1.88,"regionLabel":"Ruta del Spondylus"}},{"id":"u4-c-01","unitId":"u4","storyId":"u4-ceramica","sceneId":"u4-cer-2","kind":"hito","name":"Hornos cerrados y técnica del bruñido","location":"Talleres alfareros ancestrales del Ecuador","period":"Período Formativo","summary":"Cocción controlada y pulido con piedra lisa para dar brillo e impermeabilidad a vasijas y figurillas.","tags":["Alfarería","Bruñido","Hornos"],"geo":{"era":"formativo","sortYear":-2600,"scope":"ecuador","lon":-80.22,"lat":-1.78,"regionLabel":"Talleres del Litoral"}},{"id":"u4-c-02","unitId":"u4","storyId":"u4-ceramica","sceneId":"u4-cer-4","kind":"cultura","name":"Estilos cerámicos del Litoral: Valdivia, Machalilla y Chorrera","location":"Santa Elena, Guayas, Manabí y Los Ríos","period":"3500–300 a. C.","summary":"Evolución de las figurillas Venus (Valdivia), asas de estribo (Machalilla) y botellas silbato (Chorrera).","tags":["Valdivia","Machalilla","Chorrera","Santa Elena"],"geo":{"era":"formativo","sortYear":-1500,"scope":"ecuador","lon":-80.55,"lat":-1.25,"regionLabel":"Manabí / Santa Elena"}},{"id":"u4-c-03","unitId":"u4","storyId":"u4-ceramica","sceneId":"u4-cer-5","kind":"cultura","name":"Cultura Cotocollao","location":"Valle de Quito (prov. de Pichincha)","period":"c. 1500–500 a. C.","summary":"Aldea serrana del Formativo famosa por su fina cerámica pulida de paredes delgadas y comercio con la Costa.","tags":["Quito","Pichincha","Sierra norte"],"geo":{"era":"formativo","sortYear":-1200,"scope":"ecuador","lon":-78.49,"lat":-0.11,"regionLabel":"Quito (Pichincha)"}},{"id":"u4-c-04","unitId":"u4","storyId":"u4-ceramica","sceneId":"u4-cer-5","kind":"cultura","name":"Cultura Cerro Narrío","location":"Cañar y Azuay (Sierra sur)","period":"c. 2000–400 a. C.","summary":"Cerámica de engobe rojo pulido y conchas trabajadas; importante nudo comercial entre Costa, Sierra y Amazonía.","tags":["Cañar","Azuay","Sierra sur"],"geo":{"era":"formativo","sortYear":-1400,"scope":"ecuador","lon":-78.93,"lat":-2.55,"regionLabel":"Cañar y Azuay"}},{"id":"u4-c-05","unitId":"u4","storyId":"u4-ceramica","sceneId":"u4-cer-5","kind":"cultura","name":"Tradición cerámica Pastaza","location":"Cuenca del río Pastaza (Amazonía ecuatoriana)","period":"c. 2000–1000 a. C.","summary":"Una de las cerámicas amazónicas más antiguas, con incisiones geométricas y formas adaptadas al bosque húmedo.","tags":["Pastaza","Amazonía","Cerámica"],"geo":{"era":"formativo","sortYear":-1600,"scope":"ecuador","lon":-77.38,"lat":-1.78,"regionLabel":"Cuenca del Pastaza"}},{"id":"u4-s-01","unitId":"u4","storyId":"u4-sociedades-textil","sceneId":"u4-soc-1","kind":"hito","name":"Especialización del trabajo y liderazgo chamánico","location":"Aldeas agroalfareras del Ecuador","period":"Período Formativo","summary":"Aparición de oficios diferenciados: alfareros, tejedores, agricultores, comerciantes y chamanes.","tags":["Oficios","Chamanes","Organización social"],"geo":{"era":"formativo","sortYear":-900,"scope":"ecuador","lon":-79.22,"lat":-1.12,"regionLabel":"Aldeas agroalfareras"}},{"id":"u4-s-02","unitId":"u4","storyId":"u4-sociedades-textil","sceneId":"u4-soc-2","kind":"lugar","name":"Cueva de los Tayos","location":"Cordillera del Cóndor, Morona Santiago (Amazonía)","period":"Hallazgos arqueológicos antiguos","summary":"Impresionante sistema de cavernas amazónicas con evidencia de uso ritual y comercio de Spondylus.","tags":["Los Tayos","Morona Santiago","Spondylus"],"geo":{"era":"formativo","sortYear":-1100,"scope":"ecuador","lon":-78.22,"lat":-3.05,"regionLabel":"Morona Santiago"}},{"id":"u4-s-03","unitId":"u4","storyId":"u4-sociedades-textil","sceneId":"u4-soc-2","kind":"lugar","name":"Quito y La Victoria en Pujilí","location":"Quito (Pichincha) y Pujilí (Cotopaxi)","period":"Tradición alfarera ancestral (vigente)","summary":"Centros andinos clave de intercambio, identidad cultural y continuidad alfarera (La Victoria en Pujilí).","tags":["Quito","Pujilí","Cotopaxi","Cerámica"],"geo":{"era":"integracion","sortYear":400,"scope":"ecuador","lon":-78.69,"lat":-0.95,"regionLabel":"Pujilí (Cotopaxi) / Quito"}},{"id":"u4-s-04","unitId":"u4","storyId":"u4-sociedades-textil","sceneId":"u4-soc-3","kind":"hito","name":"Nacimiento del tejido y fibras textiles","location":"Costa y Sierra del Ecuador","period":"Época precolombina hasta la actualidad","summary":"Uso de fibras vegetales (algodón, cabuya) y animales (lana de llama, alpaca) en telares de cintura y ceremonias.","tags":["Textiles","Algodón","Cabuya","Telar"],"geo":{"era":"integracion","sortYear":600,"scope":"ecuador","lon":-78.32,"lat":0.23,"regionLabel":"Costa y Sierra"}},{"id":"u4-s-05","unitId":"u4","storyId":"u4-sociedades-textil","sceneId":"u4-soc-5","kind":"cultura","name":"Cultura Vicús","location":"Piura, norte del Perú (\"Mientras tanto en el mundo\")","period":"c. 100–400 d. C.","summary":"Sociedad vecina contemporánea destacada por su orfebrería en oro y cobre y sus vasijas silbato.","tags":["Perú","Orfebrería","Mientras tanto en el mundo"],"geo":{"era":"integracion","sortYear":250,"scope":"mundo","lon":-80.22,"lat":-5.18,"regionLabel":"Piura (Perú)"}},{"id":"u4-v-01","unitId":"u4","storyId":"u4-volcanes-climas","sceneId":"u4-vol-1","kind":"lugar","name":"Cordilleras Occidental y Oriental y volcanes andinos","location":"Sierra ecuatoriana (Chimborazo, Cotopaxi, Cayambe, Antisana, Tungurahua, Pichincha)","period":"Geografía actual","summary":"Doble cadena montañosa que forma la Avenida de los Volcanes y divide el drenaje fluvial del Ecuador.","tags":["Avenida de los Volcanes","Chimborazo","Cotopaxi"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-78.81,"lat":-1.46,"regionLabel":"Avenida de los Volcanes"}},{"id":"u4-v-02","unitId":"u4","storyId":"u4-volcanes-climas","sceneId":"u4-vol-2","kind":"lugar","name":"Vertientes del Pacífico y del Amazonas","location":"Todo el Ecuador continental","period":"Geografía actual","summary":"Los ríos nacidos en los Andes corren hacia el océano Pacífico (Guayas, Esmeraldas) o hacia el Amazonas (Napo, Pastaza).","tags":["Cuencas hidrográficas","Pacífico","Amazonas"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-79.55,"lat":-0.68,"regionLabel":"Pacífico / Amazonas"}},{"id":"u4-v-03","unitId":"u4","storyId":"u4-volcanes-climas","sceneId":"u4-vol-3","kind":"hito","name":"Pisos climáticos y Fenómeno de El Niño","location":"Costa, Sierra y Amazonía","period":"Ciclo climático recurrente","summary":"Relación entre altitud, temperatura y lluvias extraordinarias causadas por el calentamiento del océano Pacífico.","tags":["Pisos climáticos","El Niño","Clima"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-80.62,"lat":-0.95,"regionLabel":"Costa (El Niño)"}},{"id":"u4-v-04","unitId":"u4","storyId":"u4-volcanes-climas","sceneId":"u4-vol-4","kind":"hito","name":"Prevención volcánica: mochila y plan de 5 pasos","location":"Zonas de influencia volcánica (Cotopaxi, Pichincha, Tungurahua)","period":"Actualidad","summary":"Preparación familiar ante caída de ceniza y lahares: agua, mascarillas, gafas, linterna y rutas de evacuación.","tags":["Mochila de emergencia","Ceniza","Prevención"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-78.44,"lat":-0.68,"regionLabel":"Cotopaxi / Pichincha"}},{"id":"u4-cu-01","unitId":"u4","storyId":"u4-cuidado-areas","sceneId":"u4-cuid-1","kind":"hito","name":"Fragilidad de ecosistemas en las cuatro regiones","location":"Costa, Sierra, Amazonía y Galápagos","period":"Actualidad","summary":"Identificación de amenazas: tala, urbanización desordenada, derrames petroleros, aleteo de tiburones y turismo masivo.","tags":["Ecosistemas frágiles","Tiburones","Deforestación"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-79.92,"lat":-2.65,"regionLabel":"Cuatro regiones"}},{"id":"u4-cu-02","unitId":"u4","storyId":"u4-cuidado-areas","sceneId":"u4-cuid-5","kind":"hito","name":"Las seis reglas del buen visitante","location":"Áreas protegidas del Ecuador","period":"Actualidad","summary":"Compromisos ciudadanos para no dejar basura, respetar senderos, no extraer flora/fauna y cuidar el agua.","tags":["Turismo responsable","Ciudadanía ambiental"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-78.72,"lat":-2.85,"regionLabel":"Áreas protegidas"}},{"id":"u5-se-01","unitId":"u5","storyId":"u5-senorios","sceneId":"u5-sen-1","kind":"hito","name":"Señoríos étnicos: llactas, caciques, microverticalidad y tianguez","location":"Costa, Sierra y Amazonía del Ecuador","period":"c. 500–1465 d. C. (Integración)","summary":"Cacicazgos regionales organizados en llactas que aprovechaban distintos pisos ecológicos y comerciaban en el tianguez.","tags":["Llactas","Caciques","Tianguez","Microverticalidad"],"geo":{"era":"integracion","sortYear":850,"scope":"ecuador","lon":-78.52,"lat":-0.45,"regionLabel":"Sierra, Costa y Oriente"}},{"id":"u5-se-02","unitId":"u5","storyId":"u5-senorios","sceneId":"u5-sen-2","kind":"cultura","name":"Señoríos de la Costa: navegantes manteños y monedas-hacha","location":"Manabí, Santa Elena, Guayas y Esmeraldas","period":"c. 800–1532 d. C.","summary":"Liga de mercaderes en balsas con vela triangular; comerciaban Spondylus y cobre con forma de hacha-moneda.","tags":["Manteño-Huancavilca","Balsas","Monedas-hacha"],"geo":{"era":"integracion","sortYear":1050,"scope":"ecuador","lon":-80.72,"lat":-0.98,"regionLabel":"Manabí / Santa Elena"}},{"id":"u5-se-03","unitId":"u5","storyId":"u5-senorios","sceneId":"u5-sen-3","kind":"cultura","name":"Señoríos de la Sierra y del Oriente amazónico","location":"Imbabura–Pichincha (Caranqui, Cayambe), Azuay–Cañar (Cañari) y Oriente","period":"c. 500–1500 d. C.","summary":"Fortalezas en lomas (pukaras), redes de mindalaes y conexión comercial con pueblos amazónicos.","tags":["Pukaras","Caranqui","Cañari","Oriente"],"geo":{"era":"integracion","sortYear":1150,"scope":"ecuador","lon":-78.18,"lat":0.08,"regionLabel":"Caranqui / Cañari / Oriente"}},{"id":"u5-se-04","unitId":"u5","storyId":"u5-senorios","sceneId":"u5-sen-4","kind":"hito","name":"Confederaciones y resistencia de Yahuarcocha","location":"Laguna de Yahuarcocha, Ibarra (prov. de Imbabura)","period":"Finales siglo XV / inicios siglo XVI","summary":"Alianza de los señoríos del norte (Caranqui, Cayambe, Otavalo, Cochasquí) para defender su territorio ante la expansión inca.","tags":["Yahuarcocha","Imbabura","Resistencia"],"geo":{"era":"incario","sortYear":1495,"scope":"ecuador","lon":-78.1,"lat":0.37,"regionLabel":"Yahuarcocha (Imbabura)"}},{"id":"u5-se-05","unitId":"u5","storyId":"u5-senorios","sceneId":"u5-sen-5","kind":"pueblo","name":"Comparación: Guaraníes y Huaoranis","location":"Sudamérica (Paraguay/Brasil/Argentina) y Amazonía ecuatoriana","period":"Mientras tanto en el mundo (1492)","summary":"Reflexión sobre el respeto a la selva y la organización comunitaria de pueblos originarios de América.","tags":["Guaraníes","Huaorani","Mientras tanto en el mundo"],"geo":{"era":"incario","sortYear":1492,"scope":"mundo","lon":-57.6,"lat":-25.3,"regionLabel":"Guaraníes / Huaorani"}},{"id":"u5-di-01","unitId":"u5","storyId":"u5-diversidad-censo","sceneId":"u5-div-2","kind":"hito","name":"Censo nacional, INEC, Registro Civil y PEA","location":"Ecuador","period":"Actualidad (referencia histórica 15,74 M)","summary":"Cómo el Estado cuenta a la población, mide la autoidentificación cultural y la Población Económicamente Activa.","tags":["INEC","Censo","PEA","Registro Civil"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-78.51,"lat":-0.22,"regionLabel":"Ecuador (INEC)"}},{"id":"u5-di-02","unitId":"u5","storyId":"u5-diversidad-censo","sceneId":"u5-div-4","kind":"hito","name":"Diversidad regional: vestimenta, sabores y fiestas provinciales","location":"Todas las provincias de Costa, Sierra, Amazonía y Galápagos","period":"Actualidad","summary":"Reconocimiento de las tradiciones, gastronomía, música y celebraciones propias de cada provincia ecuatoriana.","tags":["Cultura popular","Fiestas","Gastronomía"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-79.2,"lat":-3.99,"regionLabel":"Todas las provincias"}},{"id":"u5-ca-01","unitId":"u5","storyId":"u5-calentamiento","sceneId":"u5-cal-1","kind":"hito","name":"Efecto invernadero natural vs. calentamiento global","location":"Escala planetaria","period":"Actualidad","summary":"Diferencia entre el abrigo térmico natural de la atmósfera y el sobrecalentamiento por gases de actividad humana.","tags":["CO₂","Metano","Atmósfera"],"geo":{"era":"actualidad","sortYear":2024,"scope":"mundo","lon":0,"lat":20,"regionLabel":"Escala planetaria"}},{"id":"u5-ca-02","unitId":"u5","storyId":"u5-calentamiento","sceneId":"u5-cal-2","kind":"hito","name":"Tratado de Kioto y metas del NRDC","location":"Kioto (Japón) y alcance global","period":"Protocolo internacional y acción escolar","summary":"Acuerdos para reducir emisiones de CO₂ y metano (CH₄) y hábitos diarios para cuidar manglares, corales y cultivos.","tags":["Kioto","NRDC","Manglares","Corales"],"geo":{"era":"reciente","sortYear":1997,"scope":"mundo","lon":135.76,"lat":35.01,"regionLabel":"Kioto (Japón)"}},{"id":"u6-im-01","unitId":"u6","storyId":"u6-imperio-inca","sceneId":"u6-imp-1","kind":"lugar","name":"Pacaritambo y andenes circulares de Moray","location":"Cusco (Perú)","period":"Mito de origen y expansión inca","summary":"Relato mítico de Viracocha y los hermanos Ayar junto al laboratorio agrícola en terrazas concéntricas de Moray.","tags":["Viracocha","Pacaritambo","Moray","Cusco"],"geo":{"era":"incario","sortYear":1465,"scope":"mundo","lon":-72.19,"lat":-13.33,"regionLabel":"Moray / Cusco (Perú)"}},{"id":"u6-im-02","unitId":"u6","storyId":"u6-imperio-inca","sceneId":"u6-imp-2","kind":"cultura","name":"Culturas Tiahuanaco y Huari (herencia previa)","location":"Altiplano boliviano y sierra del Perú","period":"c. 500–1000 d. C.","summary":"Civilizaciones antecesoras de las que los incas heredaron arquitectura en piedra, caminos y uso de quipus.","tags":["Tiahuanaco","Huari","Quipus","Piedra"],"geo":{"era":"integracion","sortYear":700,"scope":"mundo","lon":-68.67,"lat":-16.55,"regionLabel":"Tiahuanaco / Huari"}},{"id":"u6-im-03","unitId":"u6","storyId":"u6-imperio-inca","sceneId":"u6-imp-3","kind":"lugar","name":"Cusco y la pirámide social inca","location":"Cusco (Perú)","period":"Siglos XV–XVI","summary":"Capital del imperio; organización jerárquica desde el Sapa Inca y la nobleza hasta el ayllu comunitario.","tags":["Cusco","Sapa Inca","Ayllu"],"geo":{"era":"incario","sortYear":1475,"scope":"mundo","lon":-71.97,"lat":-13.53,"regionLabel":"Cusco (Perú)"}},{"id":"u6-im-04","unitId":"u6","storyId":"u6-imperio-inca","sceneId":"u6-imp-4","kind":"lugar","name":"Los cuatro Suyos del Tahuantinsuyo","location":"Andes sudamericanos (Chinchaysuyo incluye al actual Ecuador)","period":"Siglos XV–XVI","summary":"División territorial imperial: Chinchaysuyo (norte), Antisuyo (este), Contisuyo (oeste) y Collasuyo (sur).","tags":["Tahuantinsuyo","Chinchaysuyo","Cuatro Suyos"],"geo":{"era":"incario","sortYear":1485,"scope":"mundo","lon":-75.2,"lat":-8.5,"regionLabel":"Cuatro Suyos (Andes)"}},{"id":"u6-im-05","unitId":"u6","storyId":"u6-imperio-inca","sceneId":"u6-imp-5","kind":"lugar","name":"El Cápac Ñan (30 000 km) y los chasquis","location":"De Colombia a Chile/Argentina pasando por la Sierra ecuatoriana","period":"Siglos XV–XVI","summary":"Red vial andina recorrida por mensajeros relevos (chasquis) para unir tambos, noticias y productos.","tags":["Cápac Ñan","Chasquis","Caminos incas"],"geo":{"era":"incario","sortYear":1490,"scope":"ecuador","lon":-78.85,"lat":-2.05,"regionLabel":"Cápac Ñan (Sierra)"}},{"id":"u6-cr-01","unitId":"u6","storyId":"u6-crisis-incario","sceneId":"u6-cri-2","kind":"lugar","name":"Tomebamba y los acllahuasi","location":"Cuenca (prov. de Azuay)","period":"Finales siglo XV – inicios siglo XVI","summary":"Segundo centro imperial del Tahuantinsuyo en tierras cañaris; sede de tambos reales y casas de mujeres escogidas (acllahuasi).","tags":["Tomebamba","Cuenca","Azuay","Acllahuasi"],"geo":{"era":"incario","sortYear":1500,"scope":"ecuador","lon":-79,"lat":-2.9,"regionLabel":"Tomebamba (Cuenca)"}},{"id":"u6-cr-02","unitId":"u6","storyId":"u6-crisis-incario","sceneId":"u6-cri-3","kind":"hito","name":"Sistema mitmaj (traslado de pueblos)","location":"Tahuantinsuyo (incluido el actual Ecuador)","period":"Siglos XV–XVI","summary":"Política imperial de reubicar comunidades para poblar zonas recién anexadas y asegurar lealtad y producción.","tags":["Mitmaj","Colonización inca"],"geo":{"era":"incario","sortYear":1505,"scope":"ecuador","lon":-78.6,"lat":-2.25,"regionLabel":"Sierra ecuatoriana"}},{"id":"u6-cr-03","unitId":"u6","storyId":"u6-crisis-incario","sceneId":"u6-cri-4","kind":"hito","name":"Muerte de Huayna Cápac y guerra civil Atahualpa vs. Huáscar","location":"Entre Quito/Tomebamba (Ecuador) y Cusco (Perú)","period":"1525–1532","summary":"La sucesión dividida debilitó al imperio justo antes del arribo de las expediciones españolas.","tags":["Huayna Cápac","Atahualpa","Huáscar","1525"],"geo":{"era":"incario","sortYear":1525,"scope":"ecuador","lon":-78.52,"lat":-1.18,"regionLabel":"Quito / Tomebamba / Cusco"}},{"id":"u6-cr-04","unitId":"u6","storyId":"u6-crisis-incario","sceneId":"u6-cri-5","kind":"lugar","name":"Cajamarca: captura y rescate de Atahualpa","location":"Cajamarca (sierra norte del Perú)","period":"1532–1533","summary":"Encuentro con Francisco Pizarro, promesa de la sala llena de oro y plata, y fin del imperio inca en 1533.","tags":["Cajamarca","1533","Atahualpa","Pizarro"],"geo":{"era":"incario","sortYear":1533,"scope":"mundo","lon":-78.51,"lat":-7.16,"regionLabel":"Cajamarca (Perú)"}},{"id":"u6-hu-01","unitId":"u6","storyId":"u6-huellas-incas","sceneId":"u6-hue-1","kind":"hito","name":"Ruta arqueológica de Udo Oberem","location":"Sierra del Ecuador","period":"Siglo XX (estudios arqueológicos)","summary":"Recorrido de investigación que documentó los principales vestigios incas y cañaris en Ecuador.","tags":["Udo Oberem","Arqueología"],"geo":{"era":"reciente","sortYear":1965,"scope":"ecuador","lon":-78.38,"lat":-1.05,"regionLabel":"Ruta Udo Oberem"}},{"id":"u6-hu-02","unitId":"u6","storyId":"u6-huellas-incas","sceneId":"u6-hue-2","kind":"lugar","name":"Templo del Sol de Caranqui","location":"Caranqui, Ibarra (prov. de Imbabura)","period":"Inicios siglo XVI","summary":"Vestigio arquitectónico inca asociado a la infancia de Atahualpa y al culto solar en el norte andino.","tags":["Caranqui","Imbabura","Ibarra","Atahualpa"],"geo":{"era":"incario","sortYear":1510,"scope":"ecuador","lon":-78.12,"lat":0.33,"regionLabel":"Caranqui (Imbabura)"}},{"id":"u6-hu-03","unitId":"u6","storyId":"u6-huellas-incas","sceneId":"u6-hue-3","kind":"lugar","name":"San Agustín de Callo","location":"Lasso, faldas del volcán Cotopaxi (prov. de Cotopaxi)","period":"Siglo XV","summary":"Hacienda levantada sobre muros incas de piedra volcánica tallada con trapecios imperiales.","tags":["San Agustín de Callo","Cotopaxi","Arquitectura inca"],"geo":{"era":"incario","sortYear":1502,"scope":"ecuador","lon":-78.59,"lat":-0.71,"regionLabel":"S. Agustín de Callo (Cotopaxi)"}},{"id":"u6-hu-04","unitId":"u6","storyId":"u6-huellas-incas","sceneId":"u6-hue-4","kind":"lugar","name":"Tomebamba en Cuenca e Ingapirca en Cañar","location":"Cuenca (Azuay) e Ingapirca (Cañar)","period":"Siglos XV–XVI","summary":"Tomebamba como urbe imperial sobre territorio cañari e Ingapirca como el complejo arqueológico más importante del Ecuador.","tags":["Tomebamba","Cuenca","Ingapirca","Cañar"],"geo":{"era":"incario","sortYear":1508,"scope":"ecuador","lon":-78.87,"lat":-2.54,"regionLabel":"Ingapirca (Cañar) / Cuenca"}},{"id":"u6-hu-05","unitId":"u6","storyId":"u6-huellas-incas","sceneId":"u6-hue-5","kind":"hito","name":"La momia del Aconcagua","location":"Cerro Aconcagua, Andes (Argentina · \"Mientras tanto en el mundo\")","period":"c. 1500 d. C.","summary":"Ofrenda ritual inca de altura (Capacocha) que muestra el alcance espiritual y territorial del Tahuantinsuyo.","tags":["Aconcagua","Argentina","Mientras tanto en el mundo"],"geo":{"era":"incario","sortYear":1500,"scope":"mundo","lon":-70.01,"lat":-32.65,"regionLabel":"Aconcagua (Argentina)"}},{"id":"u6-po-01","unitId":"u6","storyId":"u6-poblaciones-movilidad","sceneId":"u6-pob-1","kind":"pueblo","name":"13 nacionalidades indígenas y pueblos en aislamiento","location":"Costa, Sierra y Amazonía del Ecuador","period":"Actualidad","summary":"Reconocimiento de las lenguas, territorios y saberes indígenas, incluidos pueblos en aislamiento voluntario.","tags":["Nacionalidades","Interculturalidad","Aislamiento"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-77.45,"lat":-2.25,"regionLabel":"13 nacionalidades"}},{"id":"u6-po-02","unitId":"u6","storyId":"u6-poblaciones-movilidad","sceneId":"u6-pob-2","kind":"pueblo","name":"Pueblo mestizo y pueblo montubio","location":"Ecuador (montubio en el agro litoral: Guayas, Los Ríos, Manabí, El Oro)","period":"Historia republicana hasta hoy","summary":"Identidad del agro costero, tradición del cacao, rodeos, amorfinos y luchas sociales históricas.","tags":["Montubio","Mestizaje","Cacao"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-79.54,"lat":-1.78,"regionLabel":"Agro litoral (Montubio)"}},{"id":"u6-po-03","unitId":"u6","storyId":"u6-poblaciones-movilidad","sceneId":"u6-pob-3","kind":"pueblo","name":"Pueblo afroecuatoriano: Esmeraldas, libertad y marimba","location":"Esmeraldas y Valle del Chota (Imbabura / Carchi)","period":"Desde 1553 hasta hoy","summary":"Llegada histórica desde 1553, lucha por la libertad (palénques) y patrimonio musical de la marimba.","tags":["Esmeraldas","Marimba","1553","Valle del Chota"],"geo":{"era":"incario","sortYear":1553,"scope":"ecuador","lon":-79.65,"lat":0.96,"regionLabel":"Esmeraldas / Chota"}},{"id":"u6-po-04","unitId":"u6","storyId":"u6-poblaciones-movilidad","sceneId":"u6-pob-4","kind":"hito","name":"Movilidad humana, crisis del 2000 y remesas","location":"Ecuador → España, Italia, EE. UU. y otros destinos","period":"1960–2000 y actualidad","summary":"Procesos migratorios por la crisis económica del año 2000, aporte de remesas y convivencia intercultural.","tags":["2000","Migración","Remesas"],"geo":{"era":"reciente","sortYear":2000,"scope":"mundo","lon":-3.7,"lat":40.4,"regionLabel":"España / Italia / EE. UU."}},{"id":"u6-cl-01","unitId":"u6","storyId":"u6-cambio-climatico-ec","sceneId":"u6-cli-1","kind":"hito","name":"Retroceso glaciar (+0,8 °C) en nevados ecuatorianos","location":"Chimborazo, Cotopaxi, Cayambe y Antisana","period":"Siglo XX–XXI","summary":"Pérdida de masa glacial por el aumento de la temperatura media que afecta reservas de agua dulce.","tags":["Glaciares","+0,8 °C","Cambio climático"],"geo":{"era":"reciente","sortYear":2006,"scope":"ecuador","lon":-78.82,"lat":-1.42,"regionLabel":"Chimborazo / Cotopaxi"}},{"id":"u6-cl-02","unitId":"u6","storyId":"u6-cambio-climatico-ec","sceneId":"u6-cli-2","kind":"hito","name":"El largo verano de 2011 e incendios forestales","location":"Sierra y bosques secos del Ecuador","period":"2011","summary":"Sequía prolongada que elevó los incendios forestales y evidenció la vulnerabilidad climática del país.","tags":["2011","Sequía","Incendios forestales"],"geo":{"era":"reciente","sortYear":2011,"scope":"ecuador","lon":-79.12,"lat":-3.82,"regionLabel":"Sierra y bosque seco"}},{"id":"u6-cl-03","unitId":"u6","storyId":"u6-cambio-climatico-ec","sceneId":"u6-cli-4","kind":"hito","name":"Riesgos en salud y reciclaje escolar sin fundas plásticas","location":"Zonas tropicales y escuelas del Ecuador","period":"Actualidad","summary":"Aumento de vectores (dengue, malaria, Chagas) por clima más cálido y respuesta escolar mediante reciclaje.","tags":["Dengue","Malaria","Reciclaje escolar"],"geo":{"era":"actualidad","sortYear":2024,"scope":"ecuador","lon":-80.12,"lat":-0.42,"regionLabel":"Costa y escuelas"}}]};
+    const KIND_COLORS = {
+      cultura: { hex: '#B45309', bg: '#FEF3C7', text: '#78350F', border: '#FCD34D' },
+      pueblo: { hex: '#7E22CE', bg: '#F3E8FF', text: '#581C87', border: '#D8B4FE' },
+      lugar: { hex: '#0369A1', bg: '#E0F2FE', text: '#0C4A6E', border: '#7DD3FC' },
+      'area-protegida': { hex: '#047857', bg: '#D1FAE5', text: '#064E3B', border: '#6EE7B7' },
+      hito: { hex: '#57534E', bg: '#F5F5F4', text: '#292524', border: '#D6D3D1' }
+    };
+
+    const ECUADOR_OUTLINE = [[-78.88,1.44],[-77.82,1.05],[-77.45,0.45],[-76.25,0.12],[-75.2,-0.45],[-75.4,-1.02],[-76.45,-1.62],[-76.95,-2.55],[-77.85,-3.2],[-78.42,-3.95],[-78.95,-4.98],[-79.48,-4.75],[-80.28,-4.15],[-80.42,-3.45],[-79.88,-2.92],[-80.02,-2.35],[-80.52,-2.52],[-80.98,-2.22],[-80.82,-1.52],[-80.88,-0.96],[-80.38,-0.45],[-80.12,0.38],[-79.68,0.98],[-78.88,1.44]];
+    const ANDES_SPINE = [[-77.85,0.95],[-78.28,0.12],[-78.52,-0.42],[-78.68,-1.42],[-78.92,-2.58],[-79.15,-3.88],[-79.35,-4.65]];
+    const RIVERS = [
+      [[-77.82,-0.95],[-76.95,-0.46],[-75.35,-0.92]],
+      [[-78.45,-1.4],[-77.52,-1.78],[-76.72,-2.35]],
+      [[-79.55,-0.85],[-79.72,-1.65],[-79.88,-2.22]]
+    ];
+    const GALAPAGOS = [
+      [[-91.5,0.12],[-91.15,0.08],[-91.02,-0.42],[-90.88,-0.88],[-91.35,-0.95],[-91.48,-0.45]],
+      [[-91.68,-0.28],[-91.46,-0.25],[-91.45,-0.48],[-91.66,-0.46]],
+      [[-90.85,-0.15],[-90.58,-0.18],[-90.62,-0.34],[-90.84,-0.3]],
+      [[-90.52,-0.52],[-90.16,-0.54],[-90.18,-0.76],[-90.5,-0.72]],
+      [[-89.62,-0.72],[-89.26,-0.74],[-89.3,-0.95],[-89.64,-0.92]],
+      [[-90.52,-1.22],[-90.35,-1.22],[-90.36,-1.35],[-90.52,-1.34]]
+    ];
+    const SA_OUTLINE = [[-77.8,8.8],[-74.5,11.2],[-69.5,12.1],[-61.5,9.8],[-51,2.2],[-41.5,-2.8],[-34.8,-7.2],[-38.5,-14.8],[-41.5,-22.8],[-48.5,-28],[-53.5,-34.2],[-62.5,-39.5],[-65.5,-45.5],[-68.2,-53.8],[-72.8,-54.5],[-74.8,-45],[-72.5,-35],[-70.8,-22],[-77.2,-12],[-81.3,-4.8],[-79.8,0.8],[-77.8,6.2]];
+    const EC_MINI = [[-78.9,1.4],[-75.2,-0.4],[-76.9,-2.5],[-78.9,-5],[-81,-2.2],[-79.8,0.9]];
+
+    const state = {
+      unit: 'all',
+      kind: 'all',
+      search: '',
+      scope: 'ecuador',
+      selectedId: 'u3-t-03'
+    };
+
+    const storyMap = Object.fromEntries(DATA.stories.map(s => [s.id, s]));
+    const sortedEntries = [...DATA.entries].sort((a, b) => a.geo.sortYear - b.geo.sortYear || a.name.localeCompare(b.name));
+
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function projEc(lon, lat, isGal) {
+      if (isGal) return [28 + ((lon + 91.85) / 2.75) * 184, 118 + ((0.55 - lat) / 2.1) * 172];
+      return [252 + ((lon + 81.35) / 6.5) * 535, 34 + ((1.75 - lat) / 6.95) * 492];
+    }
+    function projSa(lon, lat) {
+      return [35 + ((lon + 83.5) / 50.5) * 440, 26 + ((13.5 - lat) / 69.5) * 468];
+    }
+    function toPath(pts, closed = true) {
+      return pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + (closed ? ' Z' : '');
+    }
+    function layoutPins(list, fn) {
+      const placed = [];
+      for (const entry of list) {
+        const base = fn(entry);
+        let x = base[0], y = base[1], tries = 0;
+        while (tries < 14 && placed.some(p => Math.hypot(p.x - x, p.y - y) < 16)) {
+          tries++;
+          const a = tries * 1.15, r = 10 + tries * 3.2;
+          x = base[0] + Math.cos(a) * r;
+          y = base[1] + Math.sin(a) * r;
+        }
+        placed.push({ entry, x, y });
+      }
+      return placed;
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return sortedEntries.filter(e => {
+        if (state.unit !== 'all' && e.unitId !== state.unit) return false;
+        if (state.kind !== 'all' && e.kind !== state.kind) return false;
+        if (!q) return true;
+        const st = storyMap[e.storyId]?.title || '';
+        return [e.name, e.location, e.period, e.summary, e.sceneId, e.geo.regionLabel, st, DATA.kindLabels[e.kind], e.tags.join(' ')]
+          .join(' ').toLowerCase().includes(q);
+      });
+    }
+
+    function selectEntry(id, scrollToMap) {
+      state.selectedId = id;
+      const entry = sortedEntries.find(e => e.id === id);
+      if (entry && scrollToMap) {
+        state.scope = entry.geo.scope;
+        document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      render();
+    }
+
+    function render() {
+      document.getElementById('gen-date').textContent = DATA.generatedAt;
+      const filtered = getFiltered();
+      const active = filtered.find(e => e.id === state.selectedId) || filtered[0] || null;
+      if (active) state.selectedId = active.id;
+
+      // KPIs
+      const cultures = DATA.entries.filter(e => e.kind === 'cultura' || e.kind === 'pueblo').length;
+      const places = DATA.entries.filter(e => e.kind === 'lugar' || e.kind === 'area-protegida').length;
+      const milestones = DATA.entries.filter(e => e.kind === 'hito').length;
+      document.getElementById('kpis').innerHTML = [
+        ['Mostrando / Total', filtered.length + ' / ' + DATA.entries.length, 'Unidades 3, 4, 5 y 6'],
+        ['Culturas y pueblos', cultures, 'Precolombinas y actuales'],
+        ['Lugares y áreas', places, 'Sitios, ríos y reservas'],
+        ['Hitos históricos', milestones, 'Hechos, leyes y procesos']
+      ].map(([l, v, n]) => '<div class="card"><div class="kpi-label">' + esc(l) + '</div><div class="kpi-value">' + esc(v) + '</div><div class="kpi-note">' + esc(n) + '</div></div>').join('');
+
+      // Unit pills
+      document.getElementById('unit-pills').innerHTML = ['all', 'u3', 'u4', 'u5', 'u6'].map(u =>
+        '<button type="button" class="pill ' + (state.unit === u ? 'active' : '') + '" data-unit="' + u + '">' +
+        (u === 'all' ? 'Todas' : 'Unidad ' + u.slice(1)) + '</button>'
+      ).join('');
+      document.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.onclick = () => { state.unit = btn.getAttribute('data-unit'); render(); };
+      });
+
+      // Kind pills
+      document.getElementById('kind-pills').innerHTML =
+        '<button type="button" class="kind-chip ' + (state.kind === 'all' ? 'active' : '') + '" style="' +
+        (state.kind === 'all' ? 'background:#1C1917;color:#fff;border-color:#1C1917;' : '') +
+        '" data-kind="all">Todos los tipos</button>' +
+        ['cultura', 'pueblo', 'lugar', 'area-protegida', 'hito'].map(k => {
+          const c = KIND_COLORS[k];
+          const isAct = state.kind === k;
+          const st = isAct ? 'background:' + c.bg + ';color:' + c.text + ';border-color:' + c.border + ';' : '';
+          return '<button type="button" class="kind-chip" style="' + st + '" data-kind="' + k + '"><span class="kind-dot" style="background:' + c.hex + '"></span>' + esc(DATA.kindLabels[k]) + '</button>';
+        }).join('');
+      document.querySelectorAll('[data-kind]').forEach(btn => {
+        btn.onclick = () => { state.kind = btn.getAttribute('data-kind'); render(); };
+      });
+
+      // Timeline
+      const tlEl = document.getElementById('timeline');
+      if (filtered.length === 0) {
+        tlEl.innerHTML = '<p style="font-size:13px;color:#57534E;padding:12px;">No hay elementos con ese filtro.</p>';
+      } else {
+        tlEl.innerHTML = DATA.eras.map(era => {
+          const items = filtered.filter(e => e.geo.era === era.id);
+          if (!items.length) return '';
+          return '<div class="era-col">' +
+            '<div class="era-head" style="background:' + era.bg + ';border-color:' + era.border + ';color:' + era.accent + '">' +
+              '<div><div class="era-head-title">' + esc(era.label) + '</div><div class="era-head-range">' + esc(era.range) + '</div></div>' +
+              '<span class="era-count">' + items.length + '</span>' +
+            '</div>' +
+            '<div class="era-items">' +
+              items.map(item => {
+                const c = KIND_COLORS[item.kind].hex;
+                const sel = active && active.id === item.id;
+                return '<button type="button" class="tl-item ' + (sel ? 'selected' : '') + '" data-select-tl="' + esc(item.id) + '">' +
+                  '<span class="tl-dot" style="background:' + c + '"></span>' +
+                  '<div class="tl-meta"><span class="mono">' + esc(item.unitId.toUpperCase() + ' · ' + item.period) + '</span><span style="color:#0369A1;font-weight:600;">' + esc(item.geo.regionLabel) + '</span></div>' +
+                  '<div class="tl-name">' + esc(item.name) + '</div>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        }).join('');
+        document.querySelectorAll('[data-select-tl]').forEach(btn => {
+          btn.onclick = () => selectEntry(btn.getAttribute('data-select-tl'), true);
+        });
+      }
+
+      // Map scope buttons
+      const ecPins = filtered.filter(e => e.geo.scope === 'ecuador');
+      const saPins = filtered.filter(e => e.geo.scope === 'mundo' && e.geo.lon <= -30 && e.geo.lat <= 15);
+      const glPins = filtered.filter(e => e.geo.scope === 'mundo' && (e.geo.lon > -30 || e.geo.lat > 15));
+      document.getElementById('scope-ecuador').textContent = 'Ecuador (' + ecPins.length + ')';
+      document.getElementById('scope-mundo').textContent = 'Andes y mundo (' + (saPins.length + glPins.length) + ')';
+      document.getElementById('scope-ecuador').classList.toggle('active', state.scope === 'ecuador');
+      document.getElementById('scope-mundo').classList.toggle('active', state.scope === 'mundo');
+      document.getElementById('map-title').textContent = state.scope === 'ecuador'
+        ? 'Mapa interactivo del Ecuador y Galápagos (' + ecPins.length + ' puntos)'
+        : 'Mapa de Sudamérica y contexto mundial (' + (saPins.length + glPins.length) + ' puntos)';
+
+      const mc = document.getElementById('map-canvas');
+      if (state.scope === 'ecuador') {
+        const laid = layoutPins(ecPins, e => projEc(e.geo.lon, e.geo.lat, e.geo.isGalapagos));
+        const eqY = projEc(-78, 0)[1];
+        let tooltip = '';
+        if (active && active.geo.scope === 'ecuador') {
+          const fp = laid.find(p => p.entry.id === active.id);
+          if (fp) {
+            const lbl = active.geo.regionLabel;
+            const bw = Math.max(96, lbl.length * 6.4 + 18);
+            const tx = Math.min(Math.max(fp.x - bw / 2, 10), 810 - bw);
+            const ty = fp.y > 60 ? fp.y - 34 : fp.y + 18;
+            tooltip = '<g pointer-events="none"><rect x="' + tx + '" y="' + ty + '" width="' + bw + '" height="22" rx="6" fill="#1C1917" opacity="0.92"/><text x="' + (tx + bw / 2) + '" y="' + (ty + 14.5) + '" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">' + esc(lbl) + '</text></g>';
+          }
+        }
+        mc.innerHTML = '<svg class="map" viewBox="0 0 820 560">' +
+          '<line x1="0" y1="' + eqY + '" x2="820" y2="' + eqY + '" stroke="#0284C7" stroke-opacity="0.22" stroke-dasharray="5 5"/>' +
+          '<text x="760" y="' + (eqY - 5) + '" font-size="9" fill="#0369A1" opacity="0.7" text-anchor="end" font-weight="600">Línea ecuatorial 0°</text>' +
+          '<path d="' + toPath(ECUADOR_OUTLINE.map(p => projEc(p[0], p[1]))) + '" fill="#FBF6E9" stroke="#8D7B63" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<path d="' + toPath([[-78,1.2],[-75.2,-0.4],[-76.9,-2.5],[-78.4,-4],[-78.8,-4.9],[-78.9,-2.6],[-78.5,-0.8]].map(p => projEc(p[0], p[1]))) + '" fill="#D6EAD4" opacity="0.55"/>' +
+          '<path d="' + toPath([[-78.55,1],[-77.85,0.9],[-78.15,-1.6],[-78.55,-4.3],[-79.35,-4.6],[-79.25,-2.2],[-78.95,0]].map(p => projEc(p[0], p[1]))) + '" fill="#EDE0C9" opacity="0.65"/>' +
+          '<path d="' + toPath(ANDES_SPINE.map(p => projEc(p[0], p[1])), false) + '" fill="none" stroke="#B69E81" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>' +
+          RIVERS.map(r => '<path d="' + toPath(r.map(p => projEc(p[0], p[1])), false) + '" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>').join('') +
+          '<text x="292" y="218" font-size="11" fill="#78716C" font-weight="700" opacity="0.65">COSTA</text>' +
+          '<text x="456" y="230" font-size="11" fill="#78350F" font-weight="700" opacity="0.55">SIERRA</text>' +
+          '<text x="615" y="242" font-size="11" fill="#065F46" font-weight="700" opacity="0.6">AMAZONÍA</text>' +
+          '<text x="468" y="34" font-size="11" fill="#78716C" font-weight="600" opacity="0.7">COLOMBIA</text>' +
+          '<text x="625" y="455" font-size="11" fill="#78716C" font-weight="600" opacity="0.7">PERÚ</text>' +
+          '<rect x="22" y="98" width="198" height="202" rx="14" fill="#DDEEF6" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+          '<text x="34" y="116" font-size="10" fill="#075985" font-weight="700">Islas Galápagos</text>' +
+          GALAPAGOS.map(g => '<path d="' + toPath(g.map(p => projEc(p[0], p[1], true))) + '" fill="#F0E7D2" stroke="#8D7B63" stroke-width="1.2"/>').join('') +
+          laid.map(p => {
+            const sel = active && active.id === p.entry.id;
+            const c = KIND_COLORS[p.entry.kind].hex;
+            return '<g transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')" data-pin="' + esc(p.entry.id) + '" style="cursor:pointer;">' +
+              (sel ? '<circle r="15" fill="' + c + '" opacity="0.24"/>' : '') +
+              '<circle r="' + (sel ? 8.5 : 6.2) + '" fill="' + c + '" stroke="#fff" stroke-width="' + (sel ? 2.6 : 1.8) + '"/></g>';
+          }).join('') + tooltip + '</svg>';
+      } else {
+        const laidSa = layoutPins(saPins, e => projSa(e.geo.lon, e.geo.lat));
+        mc.innerHTML = '<div class="sa-split">' +
+          '<svg class="map" viewBox="0 0 510 520">' +
+            '<path d="' + toPath(SA_OUTLINE.map(p => projSa(p[0], p[1]))) + '" fill="#FBF6E9" stroke="#8D7B63" stroke-width="2" stroke-linejoin="round"/>' +
+            '<path d="' + toPath(EC_MINI.map(p => projSa(p[0], p[1]))) + '" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>' +
+            '<text x="108" y="138" font-size="9.5" fill="#92400E" font-weight="700">Ecuador</text>' +
+            laidSa.map(p => {
+              const sel = active && active.id === p.entry.id;
+              const c = KIND_COLORS[p.entry.kind].hex;
+              return '<g transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')" data-pin="' + esc(p.entry.id) + '" style="cursor:pointer;">' +
+                (sel ? '<circle r="15" fill="' + c + '" opacity="0.24"/>' : '') +
+                '<circle r="' + (sel ? 9 : 7) + '" fill="' + c + '" stroke="#fff" stroke-width="2.2"/>' +
+                '<text x="11" y="3.5" font-size="9.5" fill="#1C1917" font-weight="700" stroke="#fff" stroke-width="2.5" paint-order="stroke">' + esc(p.entry.geo.regionLabel) + '</text></g>';
+            }).join('') +
+          '</svg>' +
+          '<div class="world-list"><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#57534E;">Referencias fuera de Sudamérica</div>' +
+            (glPins.length === 0 ? '<p style="font-size:12px;color:#57534E;">Sin hitos globales con este filtro.</p>' : glPins.map(e => {
+              const sel = active && active.id === e.id;
+              const c = KIND_COLORS[e.kind].hex;
+              return '<button type="button" class="tl-item ' + (sel ? 'selected' : '') + '" data-pin="' + esc(e.id) + '">' +
+                '<div class="tl-meta"><span><span class="kind-dot" style="background:' + c + ';margin-right:5px;"></span>' + esc(e.geo.regionLabel) + '</span><span>' + esc(e.period) + '</span></div>' +
+                '<div class="tl-name">' + esc(e.name) + '</div></button>';
+            }).join('')) +
+          '</div></div>';
+      }
+      document.querySelectorAll('[data-pin]').forEach(el => {
+        el.onclick = () => selectEntry(el.getAttribute('data-pin'), false);
+      });
+
+      // Detail inspector
+      const dp = document.getElementById('detail-panel');
+      if (!active) {
+        dp.innerHTML = '<p style="font-size:13px;color:#57534E;">Selecciona un punto para ver sus detalles.</p>';
+      } else {
+        const kc = KIND_COLORS[active.kind];
+        const stTitle = storyMap[active.storyId]?.title || active.storyId;
+        dp.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<span class="badge" style="background:' + kc.bg + ';color:' + kc.text + ';border-color:' + kc.border + '"><span class="kind-dot" style="background:' + kc.hex + '"></span>' + esc(DATA.kindLabels[active.kind]) + '</span>' +
+            '<span class="mono">' + esc(active.unitId.toUpperCase() + ' · ' + active.sceneId) + '</span>' +
+          '</div>' +
+          '<h3 style="font-size:18px;margin:10px 0 4px;line-height:1.25;">' + esc(active.name) + '</h3>' +
+          '<div class="detail-box">' +
+            '<div><strong>Ubicación:</strong> ' + esc(active.location) + '</div>' +
+            '<div><strong>Época / Año:</strong> ' + esc(active.period) + '</div>' +
+            '<div><strong>Capítulo:</strong> ' + esc(stTitle) + '</div>' +
+          '</div>' +
+          '<p style="font-size:13px;color:#44403C;margin:0 0 10px;">' + esc(active.summary) + '</p>' +
+          '<div>' + active.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>';
+      }
+
+      // Full catalog
+      const cat = document.getElementById('catalog');
+      const units = state.unit === 'all' ? DATA.units : DATA.units.filter(u => u.id === state.unit);
+      cat.innerHTML = units.map(unit => {
+        const uEntries = filtered.filter(e => e.unitId === unit.id);
+        if (!uEntries.length) return '';
+        const uStories = DATA.stories.filter(s => s.unitId === unit.id);
+        return '<details class="unit-block" open>' +
+          '<summary><span>Unidad ' + unit.number + ': ' + esc(unit.title) + ' <span style="font-size:12px;font-weight:500;color:#57534E;">· ' + esc(unit.pages) + '</span></span><span class="mono">' + uEntries.length + ' registros</span></summary>' +
+          uStories.map(st => {
+            const sEntries = uEntries.filter(e => e.storyId === st.id);
+            if (!sEntries.length) return '';
+            return '<div class="chapter-card">' +
+              '<div class="chapter-head"><span>' + esc(st.title) + '</span><span class="mono">' + sEntries.length + ' elementos · ' + st.sceneCount + ' escenas</span></div>' +
+              '<div class="table-wrap"><table><thead><tr><th>Cultura / Lugar / Hito</th><th>Tipo</th><th>Ubicación actual</th><th>Época / Año</th><th>Desarrollo en el capítulo</th></tr></thead><tbody>' +
+              sEntries.map(e => {
+                const kc = KIND_COLORS[e.kind];
+                return '<tr class="' + (active && active.id === e.id ? 'active-row' : '') + '" data-row="' + esc(e.id) + '" style="cursor:pointer;">' +
+                  '<td><strong>' + esc(e.name) + '</strong><div class="mono">' + esc(e.sceneId) + '</div></td>' +
+                  '<td><span class="badge" style="background:' + kc.bg + ';color:' + kc.text + ';border-color:' + kc.border + '">' + esc(DATA.kindLabels[e.kind]) + '</span></td>' +
+                  '<td>' + esc(e.location) + '</td>' +
+                  '<td style="white-space:nowrap;">' + esc(e.period) + '</td>' +
+                  '<td>' + esc(e.summary) + '<div>' + e.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div></td>' +
+                '</tr>';
+              }).join('') +
+              '</tbody></table></div></div>';
+          }).join('') +
+        '</details>';
+      }).join('');
+      document.querySelectorAll('[data-row]').forEach(row => {
+        row.onclick = () => selectEntry(row.getAttribute('data-row'), true);
+      });
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; render(); });
+    document.getElementById('scope-ecuador').onclick = () => { state.scope = 'ecuador'; render(); };
+    document.getElementById('scope-mundo').onclick = () => { state.scope = 'mundo'; render(); };
+    document.getElementById('btn-print').onclick = () => window.print();
+    render();
+  </script>
+</body>
+</html>

@@ -2,6 +2,7 @@ node_modules/
 .aistudio/
 build/
 dist/
+modules/
 coverage/
 .DS_Store
 *.log
