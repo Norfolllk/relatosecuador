@@ -75,6 +75,7 @@ import { DeveloperGalleryTab } from './DeveloperGalleryTab';
 import { DeveloperMediaTab, DeveloperMediaTools } from './DeveloperMediaTools';
 import { DeveloperMediatecaTab } from './DeveloperMediatecaTab';
 import { DeveloperReferenceDocsTab } from './DeveloperReferenceDocsTab';
+import { DeveloperStructureTab } from './DeveloperStructureTab';
 import { DeveloperTimelineMapTab } from './DeveloperTimelineMapTab';
 
 export type DeveloperTab =
@@ -87,6 +88,7 @@ export type DeveloperTab =
   | 'timeline-map'
   | 'mediateca'
   | 'docs'
+  | 'structure'
   | DeveloperMediaTab;
 
 interface DeveloperStudioViewProps {
@@ -112,6 +114,10 @@ interface DeveloperStudioViewProps {
   onExportStudioJson: () => void;
   onImportStudioJson: (jsonText: string) => { ok: boolean; message: string };
   onLogout?: () => void;
+  studentsCount?: number;
+  quizzesCount?: number;
+  quizSubmissionsCount?: number;
+  arcsSubmissionsCount?: number;
 }
 
 type GalleryPickerTarget =
@@ -152,6 +158,10 @@ export const DeveloperStudioView: React.FC<DeveloperStudioViewProps> = ({
   onExportStudioJson,
   onImportStudioJson,
   onLogout,
+  studentsCount = 0,
+  quizzesCount = 0,
+  quizSubmissionsCount = 0,
+  arcsSubmissionsCount = 0,
 }) => {
   const [selectedUnit, setSelectedUnit] = useState<UnitId>('u4');
   const storiesInUnit = useMemo(
@@ -793,6 +803,7 @@ export const DeveloperStudioView: React.FC<DeveloperStudioViewProps> = ({
                 { id: 'check', label: 'Diagnóstico' },
                 { id: 'backup', label: 'Respaldo' },
                 { id: 'docs', label: 'Documentos' },
+                { id: 'structure', label: 'Estructura' },
               ] as const
             ).map((tab) => (
               <button
@@ -3303,6 +3314,20 @@ export const DeveloperStudioView: React.FC<DeveloperStudioViewProps> = ({
       {activeTab === 'mediateca' && <DeveloperMediatecaTab />}
 
       {activeTab === 'docs' && <DeveloperReferenceDocsTab />}
+
+      {activeTab === 'structure' && (
+        <DeveloperStructureTab
+          storiesCount={effectiveStories.length}
+          storyOverridesCount={Object.keys(storyOverrides).length}
+          glossaryOverridesCount={Object.keys(glossaryImageOverrides).length}
+          videoOverridesCount={Object.keys(sceneVideoOverrides).length}
+          gamesCount={games.length}
+          studentsCount={studentsCount}
+          quizzesCount={quizzesCount}
+          quizSubmissionsCount={quizSubmissionsCount}
+          arcsSubmissionsCount={arcsSubmissionsCount}
+        />
+      )}
 
       {(activeTab === 'changes' ||
         activeTab === 'check' ||

@@ -89,15 +89,79 @@ export function buildAtlasStandaloneHtml(stories: TopicStory[]): string {
     .pill.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
     .kind-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 11px; font-weight: 600; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer; }
     .kind-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
-    .timeline-scroll { overflow-x: auto; padding-bottom: 10px; display: flex; gap: 14px; }
-    .era-col { min-width: 265px; max-width: 310px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px; flex-shrink: 0; }
-    .era-head { padding: 8px 10px; border-radius: 10px; border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .era-items { border-left: 2px solid #D6D3D1; margin-left: 6px; padding-left: 14px; display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
-    .tl-item { position: relative; text-align: left; width: 100%; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
-    .tl-item.selected { border-color: var(--accent); box-shadow: 0 0 0 2px #FDE68A; }
-    .tl-dot { position: absolute; left: -21px; top: 12px; width: 11px; height: 11px; border-radius: 999px; border: 2px solid #fff; }
-    .tl-meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
-    .tl-name { font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .tlx { background: #1F2547; border-radius: 16px; padding: 18px 0 10px; color: #fff; overflow: hidden; margin-bottom: 16px; }
+    .tlx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 0 18px; }
+    .tlx-head h2 { margin: 0; font-size: 18px; }
+    .tlx-head p { margin: 2px 0 0; font-size: 12px; color: #B8BEDD; }
+    .tlx-nav { display: flex; gap: 8px; align-items: center; font-size: 12px; color: #B8BEDD; }
+    .tlx-nav button { width: 34px; height: 34px; border-radius: 999px; border: 2px solid #4A5390; background: transparent; color: #fff; font-size: 16px; cursor: pointer; }
+    .tlx-nav button:hover:not(:disabled) { background: #3D4A8F; }
+    .tlx-nav button:disabled { opacity: .3; cursor: default; }
+    .tlx-modes { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #2B3364; }
+    .tlx-modes button { border: 0; border-radius: 999px; padding: 7px 16px; background: transparent; color: #B8BEDD; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tlx-modes button[aria-pressed="true"] { background: #fff; color: #1F2547; }
+    .tlx-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 4px 14px 12px; }
+    .tlx-legend button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #4A5390; border-radius: 999px; background: transparent; color: #fff; padding: 4px 11px; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .tlx-legend button i { width: 11px; height: 11px; border-radius: 999px; background: var(--c); display: inline-block; }
+    .tlx-legend button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #1F2547; }
+    .tlx-legend button[aria-pressed="true"] i { background: #1F2547; }
+    .tlx-all { border: 2px solid #fff; border-radius: 999px; padding: 7px 18px; background: transparent; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tlx-all:hover, .tlx-all[aria-pressed="true"] { background: #fff; color: #1F2547; }
+    .tlx-nav[hidden] { display: none; }
+    .tlx-scroll.all { cursor: default; overflow: visible; }
+    .all-title { margin: 14px 18px 8px; font-size: 14px; }
+    .all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); row-gap: 14px; padding: 0 12px; }
+    .all-item { position: relative; padding: 30px 5px 0; display: flex; }
+    .all-item::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 4px; background: #3D4A8F; }
+    .all-item::after { content: ''; position: absolute; left: 18px; top: 2px; width: 10px; height: 10px; border-radius: 999px; border: 5px solid var(--c); background: #1F2547; }
+    .all-item .ev-card { position: static; width: 100%; height: auto; min-height: 150px; transform: none; }
+    .all-item.sel .ev-card { border-color: var(--c); background: color-mix(in srgb, var(--c) 24%, transparent); }
+    .eras { display: flex; overflow-x: auto; padding: 16px 12px 8px; }
+    .era-node { flex: 1 0 128px; position: relative; background: none; border: 0; color: #B8BEDD; cursor: pointer; padding: 0 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; font: inherit; }
+    .era-node::before { content: ''; position: absolute; top: 15px; left: 0; right: 0; height: 4px; background: #3D4A8F; }
+    .era-ring { position: relative; width: 34px; height: 34px; border-radius: 999px; background: #1F2547; border: 4px solid var(--c); display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; transition: transform .2s; }
+    .era-node:hover .era-ring { transform: scale(1.15); }
+    .era-node.on .era-ring { background: var(--c); color: #1F2547; box-shadow: 0 0 0 5px rgba(255,255,255,.18); }
+    .era-name { font-size: 11px; font-weight: 700; line-height: 1.25; text-align: center; }
+    .era-node.on .era-name { color: var(--c); }
+    .era-info { font-size: 10px; text-align: center; }
+    .tlx-scroll { overflow-x: auto; cursor: grab; scrollbar-color: #4A5390 transparent; }
+    .tlx-scroll.drag { cursor: grabbing; user-select: none; }
+    .tlx-track { position: relative; height: 755px; min-width: 100%; }
+    .tlx-axis { position: absolute; left: 10px; right: 10px; top: 368px; height: 14px; border-radius: 999px; background: #3D4A8F; }
+    .tlx-axis::after { content: ''; position: absolute; left: 8px; right: 8px; top: 5px; border-top: 4px dotted #7C89D6; }
+    .ev { position: absolute; top: 0; width: 0; height: 755px; }
+    .ev-ring { position: absolute; left: -18px; top: 357px; width: 36px; height: 36px; border-radius: 999px; border: 5px solid var(--c); background: #1F2547; cursor: pointer; padding: 0; transition: transform .2s; }
+    .ev-ring::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; background: #4F63C9; }
+    .ev-stem { position: absolute; left: -2px; width: 4px; background: var(--c); border-radius: 4px; }
+    .ev-tip { position: absolute; left: -8px; border-left: 8px solid transparent; border-right: 8px solid transparent; }
+    .ev-num { position: absolute; left: -16px; width: 32px; height: 32px; border-radius: 999px; background: var(--c); color: #1F2547; border: 3px solid #fff; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+    .ev.up .ev-stem { top: 40px; height: 317px; } .ev.up .ev-tip { top: 28px; border-bottom: 13px solid var(--c); } .ev.up .ev-num { top: 0; }
+    .ev.down .ev-stem { top: 393px; height: 317px; } .ev.down .ev-tip { top: 709px; border-top: 13px solid var(--c); } .ev.down .ev-num { top: 720px; }
+    .ev-card { position: absolute; left: 16px; width: 214px; height: 310px; text-align: left; background: color-mix(in srgb, var(--c) 9%, transparent); border: 2px solid transparent; border-radius: 14px; padding: 8px; color: #fff; cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: 6px; overflow: hidden; transition: background .2s, transform .2s; }
+    .ev.up .ev-card { top: 38px; } .ev.down .ev-card { top: 398px; }
+    .ev-card:hover { background: color-mix(in srgb, var(--c) 18%, transparent); }
+    .ev.up .ev-card:hover { transform: translateY(-4px); } .ev.down .ev-card:hover { transform: translateY(4px); }
+    .ev.sel .ev-card { background: color-mix(in srgb, var(--c) 24%, transparent); border-color: var(--c); }
+    .ev.sel .ev-ring { transform: scale(1.25); box-shadow: 0 0 0 6px rgba(255,255,255,.2); }
+    .ev-pill { align-self: flex-start; max-width: 100%; background: var(--c); color: #1F2547; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; line-height: 1.25; }
+    .ev-name { font-size: 13px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; }
+    .ev-place { font-size: 11px; color: #B8BEDD; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; }
+    .ev-ux { align-self: flex-start; border: 1px solid var(--c); border-radius: 6px; padding: 1px 7px; font-size: 10px; font-weight: 800; color: #fff; white-space: nowrap; flex-shrink: 0; }
+    .ev-desc { font-size: 11px; color: #E3E6F7; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; }
+    .ev-pill, .ev-kind { flex-shrink: 0; }
+    .ev-kind { margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: var(--c); text-transform: uppercase; }
+    .ev-kind svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .tlx button:focus-visible, .tlx-scroll:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+    .tlx-empty { padding: 24px 18px; font-size: 13px; color: #B8BEDD; text-align: center; }
+    @media (max-width: 600px) {
+      .tlx-scroll { overflow: visible; cursor: default; }
+      .tlx-track { height: auto; width: auto !important; padding: 8px 12px; }
+      .tlx-axis, .ev-stem, .ev-tip, .ev-num { display: none; }
+      .ev { position: relative; left: auto !important; width: auto; height: auto; border-left: 4px solid var(--c); margin-left: 12px; padding: 4px 0 4px 8px; }
+      .ev-ring { left: -20px; top: 14px; width: 36px; height: 36px; }
+      .ev .ev-card { position: static; width: 100%; height: auto; padding-left: 18px; transform: none !important; }
+    }
     .map-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
     @media (max-width: 900px) { .map-grid { grid-template-columns: 1fr; } }
     .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -140,11 +204,27 @@ export function buildAtlasStandaloneHtml(stories: TopicStory[]): string {
       <div class="controls-row" id="kind-pills"></div>
     </div>
 
-    <div class="card">
-      <h2 style="font-size:16px;margin:0 0 4px;">Línea de tiempo visual por época</h2>
-      <p style="font-size:12px;color:#57534E;margin:0 0 12px;">Haz clic en una tarjeta para volar en 3D hasta su ubicación real.</p>
-      <div class="timeline-scroll" id="timeline"></div>
-    </div>
+    <section class="tlx" aria-label="Línea de tiempo visual por época">
+      <div class="tlx-head">
+        <div>
+          <h2 id="tl-title">Línea de tiempo por unidad</h2>
+          <p id="tl-help"></p>
+        </div>
+        <div class="tlx-modes no-print" role="group" aria-label="Organización de la línea de tiempo">
+          <button type="button" data-mode="unidad">Por unidad</button>
+          <button type="button" data-mode="fecha">Por fecha</button>
+        </div>
+        <button type="button" class="tlx-all no-print" id="tl-all" aria-pressed="false">Ver todo</button>
+        <div class="tlx-nav no-print" id="tl-nav">
+          <button type="button" id="tl-prev" aria-label="Hecho anterior">←</button>
+          <span id="tl-pos" aria-live="polite"></span>
+          <button type="button" id="tl-next" aria-label="Hecho siguiente">→</button>
+        </div>
+      </div>
+      <div class="eras no-print" id="tl-eras"></div>
+      <div class="tlx-legend" id="tl-legend" aria-label="Colores por tipo. Toca uno para filtrar."></div>
+      <div class="tlx-scroll" id="timeline" tabindex="0" aria-label="Hechos de la línea de tiempo. Usa las flechas del teclado."></div>
+    </section>
 
     <div class="map-grid" id="map-section">
       <div class="card" style="padding:0;overflow:hidden;">
@@ -186,10 +266,43 @@ export function buildAtlasStandaloneHtml(stories: TopicStory[]): string {
       sudamerica: { center: [-71.5, -11.5], zoom: 3.1, pitch: 30, bearing: 0 },
       mundo: { center: [10, 12], zoom: 1.45, pitch: 0, bearing: 0 }
     };
-    const state = { unit: 'all', kind: 'all', search: '', selectedId: 'u4-s-02', style: 'satellite', is3D: true };
+    const state = { unit: 'all', kind: 'all', search: '', selectedId: 'u4-s-02', style: 'satellite', is3D: true, mode: 'unidad', group: 'u3', all: false };
     const storyMap = Object.fromEntries(DATA.stories.map(s => [s.id, s]));
     const sortedEntries = [...DATA.entries].sort((a, b) => a.geo.sortYear - b.geo.sortYear || a.name.localeCompare(b.name));
     const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const TL_COLORS = ['#FFC907', '#06C7E8', '#FF4F93', '#C987FF', '#FF9A1F', '#13D6A3', '#E44BF0', '#8FE04A'];
+    const TL_KIND = { principal: '#FF5C7A', cultura: '#FF9A3D', pueblo: '#C58CFF', lugar: '#29C5F6', 'area-protegida': '#2FD98B', hito: '#FFD84D' };
+    const TL_YEARS = {
+      'lp-puyango_geologico': -100000000, 'lp-cordillera_andes': -65000000, 'u4-v-01': -65000000,
+      'lp-galapagos_origen': -5000000, 'u3-ga-01': -5000000, 'lp-las_vegas_sumpa': -9000,
+      'lp-cuenca_guayas': -4000, 'lp-valdivia_chanduy': -3500, 'lp-cultura_cerro_narrio': -2000,
+      'lp-cultura_pastaza': -2000, 'lp-machalilla_chorrera': -1800, 'lp-cultura_cotocollao': -1500,
+      'lp-corrientes_humboldt_nino': -1000, 'lp-cuenca_amazonica': -500, 'lp-senorios_etnicos': -500,
+      'lp-cultura_vicus': 100, 'lp-cultura_manteno': 800, 'lp-tomebamba_acllahuasi': 1470,
+      'lp-caranqui_imbabura': 1480, 'lp-ingapirca_canar': 1485, 'lp-san_agustin_callo': 1490,
+      'lp-huayna_capac_guerra_civil': 1525, 'lp-cajamarca_pizarro': 1532, 'lp-esmeraldas_1553': 1553,
+      'lp-ferrocarril_1860': 1860, 'lp-ecuador_1998_2050': 1960, 'lp-galapagos_actualidad': 1998
+    };
+    const yearOf = e => TL_YEARS[e.id] ?? e.geo.sortYear;
+    const eraIndex = id => { const i = DATA.eras.findIndex(x => x.id === id); return i < 0 ? DATA.eras.length : i; };
+    const storyIndex = e => { const i = DATA.stories.findIndex(s => s.id === e.storyId); return i < 0 ? DATA.stories.length : i; };
+    const byDate = (a, b) => eraIndex(a.geo.era) - eraIndex(b.geo.era) || yearOf(a) - yearOf(b) || a.name.localeCompare(b.name);
+    const byBook = (a, b) => storyIndex(a) - storyIndex(b) || a.sceneId.localeCompare(b.sceneId, 'es', { numeric: true }) || a.id.localeCompare(b.id);
+    const uxLabel = e => {
+      const unitStories = DATA.stories.filter(s => s.unitId === e.unitId);
+      const i = unitStories.findIndex(s => s.id === e.storyId);
+      return i < 0 ? 'U' + e.unitId.slice(1) : 'U' + e.unitId.slice(1) + ' · Tema ' + String(i + 1).padStart(2, '0');
+    };
+    const iconSvg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+    const TL_ICONS = {
+      principal: iconSvg('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4.2 6.1-.8z"/>'),
+      cultura: iconSvg('<path d="M8 3h8M9 3v3c-3 2-5 4-5 8 0 4 3 7 5 7h6c2 0 5-3 5-7 0-4-2-6-5-8V3M5 12h14"/>'),
+      pueblo: iconSvg('<circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7M15 13c4 0 7 2 7 6"/>'),
+      lugar: iconSvg('<path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+      'area-protegida': iconSvg('<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l9-9"/>'),
+      hito: iconSvg('<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>')
+    };
+    let tlItems = [], tlShown = '';
 
     function styleSpec(mode, is3D) {
       const sat = mode === 'satellite';
@@ -266,20 +379,7 @@ export function buildAtlasStandaloneHtml(stories: TopicStory[]): string {
         }).join('');
       document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { state.kind = b.getAttribute('data-k'); render(); });
 
-      document.getElementById('timeline').innerHTML = DATA.eras.map(era => {
-        const items = filtered.filter(e => e.geo.era === era.id);
-        if (!items.length) return '';
-        return '<div class="era-col"><div class="era-head" style="background:' + era.bg + ';border-color:' + era.border + ';color:' + era.accent + '"><div><div style="font-size:12px;font-weight:700;">' + esc(era.label) + '</div><div style="font-size:10px;">' + esc(era.range) + '</div></div><span class="mono">' + items.length + '</span></div><div class="era-items">' +
-          items.map(it => '<button type="button" class="tl-item ' + (active && active.id === it.id ? 'selected' : '') + '" data-tl="' + esc(it.id) + '"><span class="tl-dot" style="background:' + KIND_COLORS[it.kind].hex + '"></span><div class="tl-meta"><span class="mono">' + esc(it.unitId.toUpperCase() + ' · ' + it.period) + '</span><span style="color:#0369A1;font-weight:600;">' + esc(it.geo.regionLabel) + '</span></div><div class="tl-name">' + esc(it.name) + '</div></button>').join('') +
-        '</div></div>';
-      }).join('');
-      document.querySelectorAll('[data-tl]').forEach(b => b.onclick = () => {
-        const id = b.getAttribute('data-tl'); state.selectedId = id;
-        const entry = sortedEntries.find(e => e.id === id);
-        flyToEntry(entry);
-        document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        render();
-      });
+      renderTimeline(filtered, active);
 
       if (map) {
         markers.forEach(m => m.remove());
@@ -327,6 +427,148 @@ export function buildAtlasStandaloneHtml(stories: TopicStory[]): string {
       });
     }
 
+    function renderTimeline(filtered, active) {
+      const tlEl = document.getElementById('timeline');
+      const porFecha = state.mode === 'fecha';
+      const groups = (porFecha
+        ? DATA.eras.map((x, i) => ({ id: x.id, label: x.label, info: x.range, color: TL_COLORS[i % TL_COLORS.length], mark: String(i + 1).padStart(2, '0'), items: filtered.filter(e => e.geo.era === x.id).sort(byDate) }))
+        : DATA.units.map((u, i) => ({ id: u.id, label: 'Unidad ' + u.number + ': ' + u.title, info: u.pages, color: TL_COLORS[i % TL_COLORS.length], mark: 'U' + u.number, items: filtered.filter(e => e.unitId === u.id).sort(byBook) }))
+      ).filter(g => g.items.length);
+      const group = groups.find(g => g.id === (porFecha ? active && active.geo.era : state.group)) || groups[0];
+      tlItems = porFecha ? [...filtered].sort(byDate) : group ? group.items : [];
+      if (!porFecha && group) state.group = group.id;
+      const idx = tlItems.findIndex(e => active && e.id === active.id);
+      document.getElementById('tl-pos').textContent = group ? (idx < 0 ? '–' : idx + 1) + ' de ' + tlItems.length : '';
+      document.getElementById('tl-prev').disabled = !group || idx <= 0;
+      document.getElementById('tl-next').disabled = !group || idx === tlItems.length - 1;
+      document.getElementById('tl-title').textContent = state.all
+        ? (porFecha ? 'Todos los hechos por fecha' : 'Todos los hechos por unidad')
+        : (porFecha ? 'Línea de tiempo por fecha' : 'Línea de tiempo por unidad');
+      document.getElementById('tl-help').textContent = state.all
+        ? (filtered.length + ' elementos. Toca uno para verlo en el mapa.')
+        : (porFecha ? 'Del hecho más antiguo al más reciente. Toca una época para saltar a ella.' : 'Elige una unidad. Los hechos siguen el orden de los capítulos.');
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.mode === state.mode);
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          const cur = sortedEntries.find(e => e.id === state.selectedId);
+          if (cur && cur.unitId !== state.group) state.group = cur.unitId;
+          render();
+        };
+      });
+      const legend = document.getElementById('tl-legend');
+      legend.innerHTML = Object.keys(TL_KIND).filter(k => DATA.kindLabels[k]).map(k =>
+        '<button type="button" style="--c:' + TL_KIND[k] + '" aria-pressed="' + (state.kind === k) + '" data-legend="' + k + '"><i></i>' + esc(DATA.kindLabels[k]) + '</button>'
+      ).join('');
+      legend.querySelectorAll('[data-legend]').forEach(btn => {
+        btn.onclick = () => { state.kind = state.kind === btn.dataset.legend ? 'all' : btn.dataset.legend; render(); };
+      });
+      const erasEl = document.getElementById('tl-eras');
+      const erasLeft = erasEl.scrollLeft;
+      erasEl.innerHTML = groups.map(g =>
+        '<button type="button" class="era-node ' + (g === group ? 'on' : '') + '" aria-pressed="' + (g === group) + '" style="--c:' + g.color + '" data-group="' + esc(g.id) + '">' +
+        '<span class="era-ring">' + g.mark + '</span><span class="era-name">' + esc(g.label) + '</span>' +
+        '<span class="era-info">' + esc(g.info) + ' · ' + g.items.length + '</span></button>'
+      ).join('');
+      erasEl.scrollLeft = erasLeft;
+      erasEl.querySelectorAll('[data-group]').forEach(btn => {
+        btn.onclick = () => {
+          const target = groups.find(g => g.id === btn.dataset.group);
+          if (!porFecha) state.group = target.id;
+          state.selectedId = target.items[0].id;
+          flyToEntry(target.items[0]);
+          render();
+        };
+      });
+      if (!group) { tlEl.innerHTML = '<p class="tlx-empty">No hay elementos con ese filtro.</p>'; tlShown = ''; return; }
+      const allBtn = document.getElementById('tl-all');
+      allBtn.textContent = state.all ? 'Volver a la línea' : 'Ver todo';
+      allBtn.setAttribute('aria-pressed', state.all);
+      allBtn.onclick = () => {
+        state.all = !state.all;
+        if (state.all) { state.unit = 'all'; state.kind = 'all'; state.search = ''; document.getElementById('search-input').value = ''; }
+        render();
+      };
+      document.getElementById('tl-nav').hidden = state.all;
+      erasEl.style.display = state.all ? 'none' : '';
+      tlEl.classList.toggle('all', state.all);
+      const selectFromTl = (id, scrollMap) => {
+        state.selectedId = id;
+        const entry = sortedEntries.find(e => e.id === id);
+        flyToEntry(entry);
+        if (scrollMap) document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        render();
+      };
+      if (state.all) {
+        tlEl.innerHTML = groups.map(g => '<h3 class="all-title" style="color:' + g.color + '">' + esc(g.label) + ' · ' + g.items.length + '</h3><div class="all-grid">' +
+          g.items.map(item => {
+            const sel = active && active.id === item.id;
+            return '<div class="all-item' + (sel ? ' sel' : '') + '" style="--c:' + (TL_KIND[item.kind] || '#FFD84D') + '">' +
+              '<button type="button" class="ev-card" aria-pressed="' + !!sel + '" data-select-tl="' + esc(item.id) + '">' +
+              '<span class="ev-ux">' + esc(uxLabel(item)) + '</span><span class="ev-pill">' + esc(item.period.split('(')[0].trim()) + '</span><span class="ev-name">' + esc(item.name) + '</span>' +
+              '<span class="ev-desc">' + esc(item.summary) + '</span>' +
+              '<span class="ev-place">' + esc(item.geo.regionLabel) + '</span>' +
+              '<span class="ev-kind">' + (TL_ICONS[item.kind] || '') + esc(DATA.kindLabels[item.kind]) + '</span>' +
+              '</button></div>';
+          }).join('') + '</div>').join('');
+        tlEl.querySelectorAll('[data-select-tl]').forEach(btn => { btn.onclick = () => selectFromTl(btn.dataset.selectTl, true); });
+        tlShown = '';
+        return;
+      }
+      const left = tlEl.scrollLeft;
+      tlEl.innerHTML = '<div class="tlx-track" style="width:' + (tlItems.length * 125 + 170) + 'px"><div class="tlx-axis"></div>' +
+        tlItems.map((item, i) => {
+          const sel = active && active.id === item.id;
+          const color = TL_KIND[item.kind] || '#FFD84D';
+          const eraObj = DATA.eras[eraIndex(item.geo.era)];
+          const extra = porFecha ? '' : (eraObj ? eraObj.label : '');
+          return '<div class="ev ' + (i % 2 ? 'down' : 'up') + (sel ? ' sel' : '') + '" style="left:' + (45 + i * 125) + 'px;--c:' + color + '">' +
+            '<span class="ev-stem"></span><span class="ev-tip"></span><span class="ev-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+            '<button type="button" class="ev-ring" tabindex="-1" aria-hidden="true" data-select-tl="' + esc(item.id) + '"></button>' +
+            '<button type="button" class="ev-card" aria-pressed="' + !!sel + '" data-select-tl="' + esc(item.id) + '">' +
+            '<span class="ev-ux">' + esc(uxLabel(item)) + '</span><span class="ev-pill">' + esc(item.period.split('(')[0].trim()) + '</span><span class="ev-name">' + esc(item.name) + '</span>' +
+            '<span class="ev-desc">' + esc(item.summary) + '</span>' +
+            '<span class="ev-place">' + esc(item.geo.regionLabel) + (extra ? ' · ' + esc(extra) : '') + '</span>' +
+            '<span class="ev-kind">' + (TL_ICONS[item.kind] || '') + esc(DATA.kindLabels[item.kind]) + '</span>' +
+            '</button></div>';
+        }).join('') + '</div>';
+      tlEl.querySelectorAll('[data-select-tl]').forEach(btn => { btn.onclick = () => selectFromTl(btn.dataset.selectTl, true); });
+      const key = (porFecha ? 'fecha' : group.id) + ':' + tlItems.length;
+      tlEl.scrollLeft = key === tlShown ? left : 0;
+      tlShown = key;
+      if (idx >= 0) {
+        const x = 45 + idx * 125;
+        if (x - 30 < tlEl.scrollLeft || x + 240 > tlEl.scrollLeft + tlEl.clientWidth) tlEl.scrollLeft = Math.max(0, x - tlEl.clientWidth / 2 + 110);
+      }
+    }
+    function stepTimeline(dir) {
+      const i = tlItems.findIndex(e => e.id === state.selectedId);
+      const next = tlItems[i + dir];
+      if (next) { state.selectedId = next.id; flyToEntry(next); render(); }
+    }
+    function initTimeline() {
+      const el = document.getElementById('timeline');
+      document.getElementById('tl-prev').onclick = () => stepTimeline(-1);
+      document.getElementById('tl-next').onclick = () => stepTimeline(1);
+      el.addEventListener('keydown', ev => {
+        if (!state.all && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) {
+          ev.preventDefault();
+          stepTimeline(ev.key === 'ArrowRight' ? 1 : -1);
+          el.focus({ preventScroll: true });
+        }
+      });
+      let start = null, moved = false;
+      el.addEventListener('pointerdown', ev => { if (!state.all && ev.pointerType === 'mouse' && ev.button === 0) { start = { x: ev.clientX, s: el.scrollLeft }; moved = false; } });
+      window.addEventListener('pointermove', ev => {
+        if (!start) return;
+        const d = ev.clientX - start.x;
+        if (Math.abs(d) > 5) { moved = true; el.classList.add('drag'); }
+        if (moved) el.scrollLeft = start.s - d;
+      });
+      window.addEventListener('pointerup', () => { start = null; el.classList.remove('drag'); });
+      el.addEventListener('click', ev => { if (moved) { ev.stopPropagation(); ev.preventDefault(); moved = false; } }, true);
+    }
+
     document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; render(); });
     document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => {
       document.querySelectorAll('[data-cam]').forEach(x => x.classList.remove('active')); b.classList.add('active');
@@ -337,6 +579,7 @@ export function buildAtlasStandaloneHtml(stories: TopicStory[]): string {
     document.getElementById('style-topo').onclick = () => { state.style = 'topo'; document.getElementById('style-topo').classList.add('active'); document.getElementById('style-sat').classList.remove('active'); map?.setStyle(styleSpec('topo', state.is3D)); };
     document.getElementById('toggle-3d').onclick = e => { state.is3D = !state.is3D; e.currentTarget.classList.toggle('active', state.is3D); e.currentTarget.textContent = state.is3D ? 'Relieve 3D' : 'Vista 2D'; map?.setStyle(styleSpec(state.style, state.is3D)); map?.easeTo({ pitch: state.is3D ? 52 : 0, duration: 500 }); };
     document.getElementById('btn-print').onclick = () => window.print();
+    initTimeline();
     render();
   </script>
 </body>

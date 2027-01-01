@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   AlertCircle,
@@ -230,6 +230,19 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
   const [inspectedStudentId, setInspectedStudentId] = useState<string | null>(
     students[0]?.id ?? null
   );
+
+  useEffect(() => {
+    if (students.length === 0) {
+      if (inspectedStudentId !== null) setInspectedStudentId(null);
+      return;
+    }
+    if (!inspectedStudentId || !students.some((s) => s.id === inspectedStudentId)) {
+      const fallback = students.some((s) => s.id === activeStudentId)
+        ? activeStudentId
+        : students[0].id;
+      setInspectedStudentId(fallback);
+    }
+  }, [students, activeStudentId, inspectedStudentId]);
   const [expandedStudentId, setExpandedStudentId] = useState<string | null>(null);
   const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
 

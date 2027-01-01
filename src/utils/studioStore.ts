@@ -10,7 +10,7 @@ import {
   StudioState,
 } from '../types/studio';
 
-const STUDIO_STORAGE_KEY = 'relatos-ecuador-5egb-studio-v2';
+export const STUDIO_STORAGE_KEY = 'relatos-ecuador-5egb-studio-v2';
 const LEGACY_COMPLETED_KEY = 'relatos-ecuador-5egb-completed-v1';
 
 function readLegacyCompleted(): string[] {
@@ -239,14 +239,19 @@ export function loadStudioState(): StudioState {
               return { ...game, triviaItems: [...game.triviaItems, ...missingItems] };
             })
           : DEFAULT_GAMES;
+      const validActiveStudentId = students.some((s) => s.id === parsed.activeStudentId)
+        ? parsed.activeStudentId!
+        : students[0].id;
       return {
         role:
           parsed.role === 'profesor' || parsed.role === 'desarrollador'
             ? parsed.role
             : 'estudiante',
-        activeStudentId: parsed.activeStudentId || students[0].id,
+        activeStudentId: validActiveStudentId,
         students,
         storyOverrides: parsed.storyOverrides ?? {},
+        glossaryImageOverrides: parsed.glossaryImageOverrides ?? {},
+        sceneVideoOverrides: parsed.sceneVideoOverrides ?? {},
         customGames,
       };
     }
@@ -260,6 +265,8 @@ export function loadStudioState(): StudioState {
     activeStudentId: students[0].id,
     students,
     storyOverrides: {},
+    glossaryImageOverrides: {},
+    sceneVideoOverrides: {},
     customGames: DEFAULT_GAMES,
   };
 }

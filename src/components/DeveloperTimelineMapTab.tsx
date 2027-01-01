@@ -3,6 +3,9 @@ import * as maplibregl from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
+  ArrowDownAZ,
+  ArrowUpAZ,
+  ArrowUpDown,
   BookOpen,
   Box,
   Calendar,
@@ -46,6 +49,13 @@ import {
   SECONDARY_SITE_PINS,
 } from '../data/timelineAtlasBaseData';
 import { TopicStory, UnitId } from '../types/curriculum';
+import {
+  TL_KIND_ORDER,
+  VisualTimelineByEra,
+  compareAtlasByBook,
+  compareAtlasByDate,
+  getAtlasEntryUxLabel,
+} from './VisualTimelineByEra';
 import {
   CustomMap3DImage,
   CustomMap3DImageStore,
@@ -239,6 +249,9 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
   const [unitFilter, setUnitFilter] = useState<UnitId | 'all'>('all');
   const [kindFilter, setKindFilter] = useState<BaseAtlasKind | 'all'>('all');
   const [search, setSearch] = useState('');
+  const [catalogSearch, setCatalogSearch] = useState('');
+  const [catalogSort, setCatalogSort] = useState<'book' | 'date' | 'alpha' | 'kind'>('book');
+  const [catalogDir, setCatalogDir] = useState<'asc' | 'desc'>('asc');
   const [selectedId, setSelectedId] = useState<string>('u3-t-03');
   const [mapStyle, setMapStyle] = useState<MapStyleMode>('satellite');
   const [is3D, setIs3D] = useState(true);
@@ -576,6 +589,51 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
         .includes(q);
     });
   }, [sortedEntries, unitFilter, kindFilter, search, storyMetaMap]);
+
+  const catalogEntries = useMemo(() => {
+    const q = catalogSearch.trim().toLowerCase();
+    const base = q
+      ? filtered.filter((entry) => {
+          const storyTitle = storyMetaMap[entry.storyId] ?? '';
+          return [
+            entry.name,
+            entry.location,
+            entry.period,
+            entry.summary,
+            entry.sceneId,
+            entry.geo.regionLabel,
+            storyTitle,
+            getAtlasEntryUxLabel(entry),
+            BASE_ATLAS_KIND_LABELS[entry.kind],
+            entry.tags.join(' '),
+          ]
+            .join(' ')
+            .toLowerCase()
+            .includes(q);
+        })
+      : filtered;
+
+    const dir = catalogDir === 'asc' ? 1 : -1;
+    const sorted = [...base].sort((a, b) => {
+      if (catalogSort === 'date') return compareAtlasByDate(a, b) * dir;
+      if (catalogSort === 'alpha') return a.name.localeCompare(b.name, 'es') * dir;
+      if (catalogSort === 'kind') {
+        const diff = TL_KIND_ORDER.indexOf(a.kind) - TL_KIND_ORDER.indexOf(b.kind);
+        return (diff !== 0 ? diff : a.name.localeCompare(b.name, 'es')) * dir;
+      }
+      return compareAtlasByBook(a, b) * dir;
+    });
+    return sorted;
+  }, [filtered, catalogSearch, catalogSort, catalogDir, storyMetaMap]);
+
+  const handleCatalogSortClick = (next: 'book' | 'date' | 'alpha' | 'kind') => {
+    if (catalogSort === next) {
+      setCatalogDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setCatalogSort(next);
+      setCatalogDir('asc');
+    }
+  };
 
   const activeEntry = useMemo(
     () =>
@@ -1464,119 +1522,21 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
         </div>
       </div>
 
-      {/* SECTION 1: VISUAL TIMELINE BY ERA (all 8 eras) */}
+      {/* SECTION 1: VISUAL TIMELINE BY ERA (dark-indigo interactive design) */}
       {viewMode === 'atlas' && (
-      <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-amber-800" />
-            <h4 className="font-bold text-sm text-stone-900">
-              Línea de tiempo visual por época
-            </h4>
-          </div>
-          <span className="text-[11px] text-stone-500">
-            Haz clic en una tarjeta para ubicarla en el mapa y ver su ficha completa
-          </span>
-        </div>
-
-        {filtered.length === 0 ? (
-          <p className="text-xs text-stone-500 py-6 text-center">
-            No hay elementos que coincidan con el filtro seleccionado.
-          </p>
-        ) : (
-          <div className="overflow-x-auto pb-2">
-            <div className="flex gap-4 min-w-max items-stretch">
-              {BASE_ATLAS_ERAS.map((era) => {
-                const items = filtered.filter((e) => e.eras.includes(era.id));
-                if (items.length === 0) return null;
-                return (
-                  <div
-                    key={era.id}
-                    className="flex flex-col rounded-2xl border border-stone-200 bg-[#FAF9F6] p-3 min-w-[270px] max-w-[310px]"
-                  >
-                    <div
-                      className="rounded-xl px-3 py-2 mb-3 border flex items-center justify-between gap-2"
-                      style={{
-                        backgroundColor: era.bg,
-                        borderColor: era.border,
-                        color: era.accent,
-                      }}
-                    >
-                      <div>
-                        <div className="text-xs font-bold leading-tight">{era.label}</div>
-                        <div className="text-[10px] opacity-85 font-medium">{era.range}</div>
-                      </div>
-                      <span className="text-[11px] font-mono font-bold bg-white/85 rounded-lg px-2 py-0.5 shrink-0">
-                        {items.length}
-                      </span>
-                    </div>
-
-                    <div className="relative pl-4 space-y-2 border-l-2 border-stone-300/80 ml-1.5 max-h-[300px] overflow-y-auto pr-1">
-                      {items.map((item) => {
-                        const isSelected = activeEntry?.id === item.id;
-                        const color = BASE_ATLAS_KIND_COLORS[item.kind].hex;
-                        return (
-                          <button
-                            key={`${era.id}-${item.id}`}
-                            type="button"
-                            onClick={() => handleSelectEntry(item, true)}
-                            className={`relative w-full text-left rounded-xl border p-2.5 transition-all cursor-pointer ${
-                              isSelected
-                                ? 'bg-white border-amber-700 ring-2 ring-amber-200 shadow-sm'
-                                : 'bg-white border-stone-200 hover:border-amber-500'
-                            }`}
-                          >
-                            <span
-                              className="absolute -left-[23px] top-3.5 w-3 h-3 rounded-full border-2 border-white shadow-sm"
-                              style={{ backgroundColor: color }}
-                            />
-                            <div className="flex items-center justify-between gap-2 text-[10px] text-stone-500 mb-0.5">
-                              <span className="font-mono font-semibold text-stone-700 truncate">
-                                {item.unitId.toUpperCase()} · {item.period}
-                              </span>
-                              <span className="truncate font-semibold text-sky-800 max-w-[115px]">
-                                {item.geo.regionLabel}
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="text-xs font-bold text-stone-900 leading-snug">
-                                {item.name}
-                              </div>
-                              {(() => {
-                                const itemPhotos = getEntryCustomImagesWithSource(
-                                  customImagesStore,
-                                  item
-                                );
-                                if (itemPhotos.length === 0) return null;
-                                return (
-                                  <span
-                                    title={`${itemPhotos.length} imagen(es) subida(s)`}
-                                    className="inline-flex items-center gap-1 shrink-0"
-                                  >
-                                    <img
-                                      src={itemPhotos[0].src}
-                                      alt={itemPhotos[0].caption}
-                                      className="w-6 h-6 rounded object-cover border border-amber-300"
-                                    />
-                                    <span className="inline-flex items-center gap-0.5 text-[10px] font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded px-1 py-0.5">
-                                      <ImageIcon className="w-2.5 h-2.5" />
-                                      <span>{itemPhotos.length}</span>
-                                    </span>
-                                  </span>
-                                );
-                              })()}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </div>
+        <VisualTimelineByEra
+          entries={filtered}
+          activeEntry={activeEntry}
+          kindFilter={kindFilter}
+          onKindFilterChange={setKindFilter}
+          onResetFiltersForAll={() => {
+            setUnitFilter('all');
+            setKindFilter('all');
+            setSearch('');
+          }}
+          onSelectEntry={(item, scrollToMap) => handleSelectEntry(item, scrollToMap)}
+          customImagesStore={customImagesStore}
+        />
       )}
 
       {/* SECTION 2: INTERACTIVE MAP + FICHA INSPECTOR */}
@@ -1931,13 +1891,104 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
             className="hidden"
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <h4 className="text-sm font-bold text-stone-900">
-              Catálogo completo por unidad y capítulo
-            </h4>
-            <span className="text-[11px] text-stone-500">
-              Haz clic en cualquier fila para ubicarla · Sube, elimina fotos o crea su escena 3D
-            </span>
+          <div className="bg-white border border-stone-200 rounded-2xl p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <h4 className="text-sm font-bold text-stone-900">
+                  Catálogo completo por unidad y capítulo
+                </h4>
+                <span className="text-[11px] font-mono font-semibold text-stone-600 bg-[#F3F1EC] border border-stone-200 rounded-lg px-2 py-0.5">
+                  {catalogEntries.length} / {BASE_ATLAS_ENTRIES.length}
+                </span>
+              </div>
+              <span className="text-[11px] text-stone-500">
+                Haz clic en cualquier fila para ubicarla · Sube, elimina fotos o crea su escena 3D
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Catalog Search */}
+              <div className="relative flex-1 min-w-[220px]">
+                <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={catalogSearch}
+                  onChange={(e) => setCatalogSearch(e.target.value)}
+                  placeholder="Buscar en el catálogo (nombre, lugar, época, tema o etiqueta)..."
+                  aria-label="Buscar en el catálogo completo"
+                  className="w-full pl-8 pr-8 py-1.5 text-xs bg-[#FAF9F6] border border-stone-200 rounded-xl text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-amber-600 focus:bg-white"
+                />
+                {catalogSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setCatalogSearch('')}
+                    aria-label="Limpiar búsqueda del catálogo"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-md text-stone-400 hover:text-stone-700 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {/* Catalog Sort Buttons */}
+              <div
+                role="group"
+                aria-label="Ordenar catálogo"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F3F1EC] border border-stone-200 rounded-xl"
+              >
+                <span className="inline-flex items-center gap-1 px-2 text-[10.5px] font-bold text-stone-500">
+                  <ArrowUpDown className="w-3 h-3" />
+                  <span>Ordenar:</span>
+                </span>
+                {(
+                  [
+                    { id: 'book', label: 'Por libro' },
+                    { id: 'date', label: 'Cronológico' },
+                    { id: 'alpha', label: 'A–Z' },
+                    { id: 'kind', label: 'Por tipo' },
+                  ] as const
+                ).map((opt) => {
+                  const active = catalogSort === opt.id;
+                  const labelText =
+                    opt.id === 'alpha' && active && catalogDir === 'desc' ? 'Z–A' : opt.label;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => handleCatalogSortClick(opt.id)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-white text-stone-900 shadow-sm border border-stone-200'
+                          : 'text-stone-600 hover:text-stone-900 border border-transparent'
+                      }`}
+                    >
+                      {opt.id === 'alpha' && active &&
+                        (catalogDir === 'asc' ? (
+                          <ArrowDownAZ className="w-3 h-3 text-amber-800" />
+                        ) : (
+                          <ArrowUpAZ className="w-3 h-3 text-amber-800" />
+                        ))}
+                      <span>{labelText}</span>
+                      {active && opt.id !== 'alpha' && (
+                        <span className="text-[10px] font-mono text-amber-800">
+                          {catalogDir === 'asc' ? '↑' : '↓'}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => setCatalogDir((d) => (d === 'asc' ? 'desc' : 'asc'))}
+                  title={catalogDir === 'asc' ? 'Cambiar a orden descendente' : 'Cambiar a orden ascendente'}
+                  aria-label={catalogDir === 'asc' ? 'Cambiar a orden descendente' : 'Cambiar a orden ascendente'}
+                  className="inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-semibold rounded-lg text-stone-600 hover:text-stone-900 hover:bg-white/70 cursor-pointer border border-transparent"
+                >
+                  {catalogDir === 'asc' ? 'Asc ↑' : 'Desc ↓'}
+                </button>
+              </div>
+            </div>
           </div>
 
           {catalogUploadError && (
@@ -1946,247 +1997,436 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
             </div>
           )}
 
-          {BASE_ATLAS_UNITS.map((unit) => {
-            const unitItems = filtered.filter((e) => {
-              const units = e.units && e.units.length > 0 ? e.units : [e.unitId];
-              return units.includes(unit.id);
-            });
-            if (unitItems.length === 0) return null;
+          {catalogEntries.length === 0 ? (
+            <div className="bg-white border border-stone-200 rounded-2xl p-8 text-center space-y-2">
+              <p className="text-xs font-semibold text-stone-700">
+                No hay registros en el catálogo que coincidan con tu búsqueda.
+              </p>
+              {catalogSearch && (
+                <button
+                  type="button"
+                  onClick={() => setCatalogSearch('')}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-50 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Limpiar búsqueda del catálogo</span>
+                </button>
+              )}
+            </div>
+          ) : catalogSort === 'book' ? (
+            BASE_ATLAS_UNITS.map((unit) => {
+              const unitItems = catalogEntries.filter((e) => {
+                const units = e.units && e.units.length > 0 ? e.units : [e.unitId];
+                return units.includes(unit.id);
+              });
+              if (unitItems.length === 0) return null;
 
-            const unitPhotoCount = unitItems.reduce(
-              (acc, item) => acc + (customImagesStore[getMap3DImageStorageKey(item)]?.length ?? 0),
-              0
-            );
-            const unitScene3DCount = unitItems.reduce(
-              (acc, item) => acc + (scene3DStore[item.id] ? 1 : 0),
-              0
-            );
+              const unitPhotoCount = unitItems.reduce(
+                (acc, item) => acc + (customImagesStore[getMap3DImageStorageKey(item)]?.length ?? 0),
+                0
+              );
+              const unitScene3DCount = unitItems.reduce(
+                (acc, item) => acc + (scene3DStore[item.id] ? 1 : 0),
+                0
+              );
 
-            const storyGroups = [
-              { id: 'lp', title: 'Lugares principales' },
-              ...BASE_ATLAS_STORIES.filter((s) => s.unitId === unit.id).map((s) => ({
-                id: s.id,
-                title: s.title,
-              })),
-            ];
+              const storyGroups = [
+                { id: 'lp', title: 'Lugares principales' },
+                ...BASE_ATLAS_STORIES.filter((s) => s.unitId === unit.id).map((s) => ({
+                  id: s.id,
+                  title: s.title,
+                })),
+              ];
 
-            return (
-              <details
-                key={unit.id}
-                open
-                className="group bg-white border border-stone-200 rounded-2xl overflow-hidden"
-              >
-                <summary className="list-none px-4 py-3 bg-[#FAF9F6] border-b border-stone-200 cursor-pointer flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <ChevronDown className="w-4 h-4 text-stone-500 transition-transform group-open:rotate-0 -rotate-90" />
-                    <span className="text-sm font-bold text-stone-900">
-                      Unidad {unit.number}: {unit.title}
-                    </span>
-                    <span className="text-[11px] text-stone-500 font-medium hidden sm:inline">
-                      · {unit.pages}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {unitPhotoCount > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                        <ImageIcon className="w-3 h-3" />
-                        <span>
-                          {unitPhotoCount} {unitPhotoCount === 1 ? 'foto' : 'fotos'}
-                        </span>
+              return (
+                <details
+                  key={unit.id}
+                  open
+                  className="group bg-white border border-stone-200 rounded-2xl overflow-hidden"
+                >
+                  <summary className="list-none px-4 py-3 bg-[#FAF9F6] border-b border-stone-200 cursor-pointer flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <ChevronDown className="w-4 h-4 text-stone-500 transition-transform group-open:rotate-0 -rotate-90" />
+                      <span className="text-sm font-bold text-stone-900">
+                        Unidad {unit.number}: {unit.title}
                       </span>
-                    )}
-                    {unitScene3DCount > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                        <Box className="w-3 h-3" />
-                        <span>
-                          {unitScene3DCount} {unitScene3DCount === 1 ? 'escena 3D' : 'escenas 3D'}
-                        </span>
+                      <span className="text-[11px] text-stone-500 font-medium hidden sm:inline">
+                        · {unit.pages}
                       </span>
-                    )}
-                    <span className="text-xs font-mono font-semibold text-stone-600 bg-white border border-stone-200 rounded-lg px-2 py-0.5">
-                      {unitItems.length}
-                    </span>
-                  </div>
-                </summary>
-
-                <div className="p-4 space-y-4">
-                  {storyGroups.map((group) => {
-                    const rows = unitItems.filter((e) => e.storyId === group.id);
-                    if (rows.length === 0) return null;
-                    return (
-                      <div key={group.id} className="space-y-2">
-                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-stone-800 border-b border-stone-100 pb-1">
-                          <span>{group.title}</span>
-                          <span className="font-mono text-[10px] text-stone-500">
-                            {rows.length} registros
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {unitPhotoCount > 0 && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
+                          <ImageIcon className="w-3 h-3" />
+                          <span>
+                            {unitPhotoCount} {unitPhotoCount === 1 ? 'foto' : 'fotos'}
                           </span>
-                        </div>
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-left border-collapse text-xs">
-                            <thead>
-                              <tr className="text-[10px] uppercase tracking-wider text-stone-500 bg-[#FAF9F6]">
-                                <th className="py-1.5 px-2 font-bold">Tipo</th>
-                                <th className="py-1.5 px-2 font-bold">Nombre</th>
-                                <th className="py-1.5 px-2 font-bold">Ubicación</th>
-                                <th className="py-1.5 px-2 font-bold">Época</th>
-                                <th className="py-1.5 px-2 font-bold">Coordenadas</th>
-                                <th className="py-1.5 px-2 font-bold">Imágenes</th>
-                                <th className="py-1.5 px-2 font-bold text-right">Escena 3D</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {rows.map((row) => {
-                                const kc = BASE_ATLAS_KIND_COLORS[row.kind];
-                                const isSelected = activeEntry?.id === row.id;
-                                const rowPhotos = getEntryCustomImagesWithSource(
-                                  customImagesStore,
-                                  row
-                                );
-                                const hasSavedScene = Boolean(scene3DStore[row.id]);
-                                const isRowUploading = catalogUploadingId === row.id;
-                                const rowUploadId = `cat-upload-${unit.id}-${group.id}-${row.id}`;
-                                return (
-                                  <tr
-                                    key={`${unit.id}-${group.id}-${row.id}`}
-                                    onClick={() => handleSelectEntry(row, true)}
-                                    className={`border-t border-stone-100 cursor-pointer transition-colors ${
-                                      isSelected
-                                        ? 'bg-amber-50/90'
-                                        : 'hover:bg-stone-50'
-                                    }`}
-                                  >
-                                    <td className="py-2 px-2 whitespace-nowrap">
-                                      <span
-                                        className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-md border ${kc.chip}`}
-                                      >
-                                        <span
-                                          className="w-1.5 h-1.5 rounded-full"
-                                          style={{ backgroundColor: kc.hex }}
-                                        />
-                                        <span>{BASE_ATLAS_KIND_LABELS[row.kind]}</span>
-                                      </span>
-                                    </td>
-                                    <td className="py-2 px-2 font-bold text-stone-900">
-                                      {row.name}
-                                    </td>
-                                    <td className="py-2 px-2 text-stone-600">{row.location}</td>
-                                    <td className="py-2 px-2 text-stone-600 whitespace-nowrap">
-                                      {row.period}
-                                    </td>
-                                    <td className="py-2 px-2 font-mono text-[10.5px] text-stone-500 whitespace-nowrap">
-                                      {row.geo.lat.toFixed(3)}, {row.geo.lon.toFixed(3)}
-                                    </td>
-                                    <td
-                                      className="py-2 px-2"
-                                      onClick={(e) => e.stopPropagation()}
+                        </span>
+                      )}
+                      {unitScene3DCount > 0 && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
+                          <Box className="w-3 h-3" />
+                          <span>
+                            {unitScene3DCount} {unitScene3DCount === 1 ? 'escena 3D' : 'escenas 3D'}
+                          </span>
+                        </span>
+                      )}
+                      <span className="text-xs font-mono font-semibold text-stone-600 bg-white border border-stone-200 rounded-lg px-2 py-0.5">
+                        {unitItems.length}
+                      </span>
+                    </div>
+                  </summary>
+
+                  <div className="p-4 space-y-4">
+                    {storyGroups.map((group) => {
+                      const rows = unitItems.filter((e) => e.storyId === group.id);
+                      if (rows.length === 0) return null;
+                      return (
+                        <div key={group.id} className="space-y-2">
+                          <div className="flex items-center justify-between gap-2 text-xs font-bold text-stone-800 border-b border-stone-100 pb-1">
+                            <span>{group.title}</span>
+                            <span className="font-mono text-[10px] text-stone-500">
+                              {rows.length} registros
+                            </span>
+                          </div>
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse text-xs">
+                              <thead>
+                                <tr className="text-[10px] uppercase tracking-wider text-stone-500 bg-[#FAF9F6]">
+                                  <th className="py-1.5 px-2 font-bold">Tipo</th>
+                                  <th className="py-1.5 px-2 font-bold">Nombre</th>
+                                  <th className="py-1.5 px-2 font-bold">Ubicación</th>
+                                  <th className="py-1.5 px-2 font-bold">Época</th>
+                                  <th className="py-1.5 px-2 font-bold">Coordenadas</th>
+                                  <th className="py-1.5 px-2 font-bold">Imágenes</th>
+                                  <th className="py-1.5 px-2 font-bold text-right">Escena 3D</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {rows.map((row) => {
+                                  const kc = BASE_ATLAS_KIND_COLORS[row.kind];
+                                  const isSelected = activeEntry?.id === row.id;
+                                  const rowPhotos = getEntryCustomImagesWithSource(
+                                    customImagesStore,
+                                    row
+                                  );
+                                  const hasSavedScene = Boolean(scene3DStore[row.id]);
+                                  const isRowUploading = catalogUploadingId === row.id;
+                                  const rowUploadId = `cat-upload-${unit.id}-${group.id}-${row.id}`;
+                                  return (
+                                    <tr
+                                      key={`${unit.id}-${group.id}-${row.id}`}
+                                      onClick={() => handleSelectEntry(row, true)}
+                                      className={`border-t border-stone-100 cursor-pointer transition-colors ${
+                                        isSelected
+                                          ? 'bg-amber-50/90'
+                                          : 'hover:bg-stone-50'
+                                      }`}
                                     >
-                                      <div className="flex flex-wrap items-center gap-1.5 min-w-[140px]">
-                                        {rowPhotos.map((img) => (
-                                          <div
-                                            key={`${img.storageKey}-${img.id}`}
-                                            className="relative group w-9 h-9 rounded-lg overflow-hidden border border-stone-200 bg-stone-100 shrink-0 hover:border-amber-600"
-                                          >
-                                            <button
-                                              type="button"
-                                              title={
-                                                img.isLinked
-                                                  ? `${img.caption || 'Ver imagen'} (vinculada del Mapa 3D)`
-                                                  : img.caption || 'Ver imagen'
+                                      <td className="py-2 px-2 whitespace-nowrap">
+                                        <span
+                                          className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-md border ${kc.chip}`}
+                                        >
+                                          <span
+                                            className="w-1.5 h-1.5 rounded-full"
+                                            style={{ backgroundColor: kc.hex }}
+                                          />
+                                          <span>{BASE_ATLAS_KIND_LABELS[row.kind]}</span>
+                                        </span>
+                                      </td>
+                                      <td className="py-2 px-2 font-bold text-stone-900">
+                                        {row.name}
+                                      </td>
+                                      <td className="py-2 px-2 text-stone-600">{row.location}</td>
+                                      <td className="py-2 px-2 text-stone-600 whitespace-nowrap">
+                                        {row.period}
+                                      </td>
+                                      <td className="py-2 px-2 font-mono text-[10.5px] text-stone-500 whitespace-nowrap">
+                                        {row.geo.lat.toFixed(3)}, {row.geo.lon.toFixed(3)}
+                                      </td>
+                                      <td
+                                        className="py-2 px-2"
+                                        onClick={(e) => e.stopPropagation()}
+                                      >
+                                        <div className="flex flex-wrap items-center gap-1.5 min-w-[140px]">
+                                          {rowPhotos.map((img) => (
+                                            <div
+                                              key={`${img.storageKey}-${img.id}`}
+                                              className="relative group w-9 h-9 rounded-lg overflow-hidden border border-stone-200 bg-stone-100 shrink-0 hover:border-amber-600"
+                                            >
+                                              <button
+                                                type="button"
+                                                title={
+                                                  img.isLinked
+                                                    ? `${img.caption || 'Ver imagen'} (vinculada del Mapa 3D)`
+                                                    : img.caption || 'Ver imagen'
+                                                }
+                                                aria-label={`Ampliar imagen de ${row.name}`}
+                                                onClick={() => setCatalogPreview({ img, entry: row })}
+                                                className="w-full h-full block cursor-pointer"
+                                              >
+                                                <img
+                                                  src={img.src}
+                                                  alt={img.caption || row.name}
+                                                  className="w-full h-full object-cover"
+                                                />
+                                              </button>
+                                              <button
+                                                type="button"
+                                                title="Eliminar imagen"
+                                                aria-label={`Eliminar imagen de ${row.name}`}
+                                                onClick={() => handleDeleteEntryImage(img)}
+                                                className="absolute top-0 right-0 p-0.5 bg-red-700/90 text-white hover:bg-red-800 rounded-bl-md cursor-pointer"
+                                              >
+                                                <X className="w-2.5 h-2.5" />
+                                              </button>
+                                            </div>
+                                          ))}
+                                          <input
+                                            id={rowUploadId}
+                                            type="file"
+                                            accept="image/*"
+                                            multiple
+                                            disabled={isRowUploading}
+                                            onChange={(e) => {
+                                              const files = e.target.files
+                                                ? Array.from(e.target.files)
+                                                : [];
+                                              e.target.value = '';
+                                              if (files.length > 0) {
+                                                stageFilesForEntry(row, files);
                                               }
-                                              aria-label={`Ampliar imagen de ${row.name}`}
-                                              onClick={() => setCatalogPreview({ img, entry: row })}
-                                              className="w-full h-full block cursor-pointer"
-                                            >
-                                              <img
-                                                src={img.src}
-                                                alt={img.caption || row.name}
-                                                className="w-full h-full object-cover"
-                                              />
-                                            </button>
-                                            <button
-                                              type="button"
-                                              title="Eliminar imagen"
-                                              aria-label={`Eliminar imagen de ${row.name}`}
-                                              onClick={() => handleDeleteEntryImage(img)}
-                                              className="absolute top-0 right-0 p-0.5 bg-red-700/90 text-white hover:bg-red-800 rounded-bl-md cursor-pointer"
-                                            >
-                                              <X className="w-2.5 h-2.5" />
-                                            </button>
-                                          </div>
-                                        ))}
-                                        <input
-                                          id={rowUploadId}
-                                          type="file"
-                                          accept="image/*"
-                                          multiple
-                                          disabled={isRowUploading}
-                                          onChange={(e) => {
-                                            const files = e.target.files
-                                              ? Array.from(e.target.files)
-                                              : [];
-                                            e.target.value = '';
-                                            if (files.length > 0) {
-                                              stageFilesForEntry(row, files);
+                                            }}
+                                            className="sr-only"
+                                          />
+                                          <label
+                                            htmlFor={rowUploadId}
+                                            aria-disabled={isRowUploading}
+                                            title={
+                                              rowPhotos.length > 0
+                                                ? 'Añadir más imágenes'
+                                                : 'Subir 1–3 imágenes para este registro'
                                             }
+                                            className={`inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-semibold rounded-lg border border-stone-200 bg-white text-stone-700 select-none ${
+                                              isRowUploading
+                                                ? 'opacity-60 pointer-events-none'
+                                                : 'hover:border-amber-600 hover:text-amber-900 cursor-pointer'
+                                            }`}
+                                          >
+                                            {isRowUploading ? (
+                                              <Loader2 className="w-3 h-3 animate-spin" />
+                                            ) : (
+                                              <ImagePlus className="w-3 h-3" />
+                                            )}
+                                            <span>{rowPhotos.length > 0 ? '+' : 'Subir'}</span>
+                                          </label>
+                                        </div>
+                                      </td>
+                                      <td
+                                        className="py-2 px-2 text-right whitespace-nowrap"
+                                        onClick={(e) => e.stopPropagation()}
+                                      >
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setSelectedId(row.id);
+                                            setActiveScene3DEntry(row);
                                           }}
-                                          className="sr-only"
-                                        />
-                                        <label
-                                          htmlFor={rowUploadId}
-                                          aria-disabled={isRowUploading}
-                                          title={
-                                            rowPhotos.length > 0
-                                              ? 'Añadir más imágenes'
-                                              : 'Subir 1–3 imágenes para este registro'
-                                          }
-                                          className={`inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-semibold rounded-lg border border-stone-200 bg-white text-stone-700 select-none ${
-                                            isRowUploading
-                                              ? 'opacity-60 pointer-events-none'
-                                              : 'hover:border-amber-600 hover:text-amber-900 cursor-pointer'
+                                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg border cursor-pointer transition-colors ${
+                                            hasSavedScene
+                                              ? 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+                                              : 'bg-amber-50 border-amber-300 text-amber-950 hover:bg-amber-100'
                                           }`}
                                         >
-                                          {isRowUploading ? (
-                                            <Loader2 className="w-3 h-3 animate-spin" />
-                                          ) : (
-                                            <ImagePlus className="w-3 h-3" />
-                                          )}
-                                          <span>{rowPhotos.length > 0 ? '+' : 'Subir'}</span>
-                                        </label>
-                                      </div>
-                                    </td>
-                                    <td
-                                      className="py-2 px-2 text-right whitespace-nowrap"
-                                      onClick={(e) => e.stopPropagation()}
-                                    >
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          setSelectedId(row.id);
-                                          setActiveScene3DEntry(row);
-                                        }}
-                                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg border cursor-pointer transition-colors ${
-                                          hasSavedScene
-                                            ? 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'
-                                            : 'bg-amber-50 border-amber-300 text-amber-950 hover:bg-amber-100'
-                                        }`}
-                                      >
-                                        <Box className="w-3.5 h-3.5" />
-                                        <span>{hasSavedScene ? 'Editar 3D' : 'Escena 3D'}</span>
-                                      </button>
-                                    </td>
-                                  </tr>
-                                );
-                              })}
-                            </tbody>
-                          </table>
+                                          <Box className="w-3.5 h-3.5" />
+                                          <span>{hasSavedScene ? 'Editar 3D' : 'Escena 3D'}</span>
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </details>
-            );
-          })}
+                      );
+                    })}
+                  </div>
+                </details>
+              );
+            })
+          ) : (
+            <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden">
+              <div className="px-4 py-2.5 bg-[#FAF9F6] border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-stone-900">
+                  Vista ordenada:{' '}
+                  {catalogSort === 'date'
+                    ? 'Cronológico'
+                    : catalogSort === 'alpha'
+                      ? catalogDir === 'asc'
+                        ? 'Alfabético (A–Z)'
+                        : 'Alfabético (Z–A)'
+                      : 'Por tipo'}
+                  {' · '}
+                  {catalogDir === 'asc' ? 'Ascendente ↑' : 'Descendente ↓'}
+                </span>
+                <span className="font-mono text-[11px] text-stone-500">
+                  {catalogEntries.length} registros
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="text-[10px] uppercase tracking-wider text-stone-500 bg-[#FAF9F6]">
+                      <th className="py-1.5 px-2 font-bold">Tipo</th>
+                      <th className="py-1.5 px-2 font-bold">Unidad / Tema</th>
+                      <th className="py-1.5 px-2 font-bold">Nombre</th>
+                      <th className="py-1.5 px-2 font-bold">Ubicación</th>
+                      <th className="py-1.5 px-2 font-bold">Época</th>
+                      <th className="py-1.5 px-2 font-bold">Coordenadas</th>
+                      <th className="py-1.5 px-2 font-bold">Imágenes</th>
+                      <th className="py-1.5 px-2 font-bold text-right">Escena 3D</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {catalogEntries.map((row) => {
+                      const kc = BASE_ATLAS_KIND_COLORS[row.kind];
+                      const isSelected = activeEntry?.id === row.id;
+                      const rowPhotos = getEntryCustomImagesWithSource(customImagesStore, row);
+                      const hasSavedScene = Boolean(scene3DStore[row.id]);
+                      const isRowUploading = catalogUploadingId === row.id;
+                      const rowUploadId = `cat-flat-upload-${row.id}`;
+                      return (
+                        <tr
+                          key={`flat-${row.id}`}
+                          onClick={() => handleSelectEntry(row, true)}
+                          className={`border-t border-stone-100 cursor-pointer transition-colors ${
+                            isSelected ? 'bg-amber-50/90' : 'hover:bg-stone-50'
+                          }`}
+                        >
+                          <td className="py-2 px-2 whitespace-nowrap">
+                            <span
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-md border ${kc.chip}`}
+                            >
+                              <span
+                                className="w-1.5 h-1.5 rounded-full"
+                                style={{ backgroundColor: kc.hex }}
+                              />
+                              <span>{BASE_ATLAS_KIND_LABELS[row.kind]}</span>
+                            </span>
+                          </td>
+                          <td className="py-2 px-2 whitespace-nowrap font-mono text-[10.5px] font-semibold text-stone-700">
+                            {getAtlasEntryUxLabel(row)}
+                          </td>
+                          <td className="py-2 px-2 font-bold text-stone-900">{row.name}</td>
+                          <td className="py-2 px-2 text-stone-600">{row.location}</td>
+                          <td className="py-2 px-2 text-stone-600 whitespace-nowrap">
+                            {row.period}
+                          </td>
+                          <td className="py-2 px-2 font-mono text-[10.5px] text-stone-500 whitespace-nowrap">
+                            {row.geo.lat.toFixed(3)}, {row.geo.lon.toFixed(3)}
+                          </td>
+                          <td className="py-2 px-2" onClick={(e) => e.stopPropagation()}>
+                            <div className="flex flex-wrap items-center gap-1.5 min-w-[140px]">
+                              {rowPhotos.map((img) => (
+                                <div
+                                  key={`${img.storageKey}-${img.id}`}
+                                  className="relative group w-9 h-9 rounded-lg overflow-hidden border border-stone-200 bg-stone-100 shrink-0 hover:border-amber-600"
+                                >
+                                  <button
+                                    type="button"
+                                    title={
+                                      img.isLinked
+                                        ? `${img.caption || 'Ver imagen'} (vinculada del Mapa 3D)`
+                                        : img.caption || 'Ver imagen'
+                                    }
+                                    aria-label={`Ampliar imagen de ${row.name}`}
+                                    onClick={() => setCatalogPreview({ img, entry: row })}
+                                    className="w-full h-full block cursor-pointer"
+                                  >
+                                    <img
+                                      src={img.src}
+                                      alt={img.caption || row.name}
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    title="Eliminar imagen"
+                                    aria-label={`Eliminar imagen de ${row.name}`}
+                                    onClick={() => handleDeleteEntryImage(img)}
+                                    className="absolute top-0 right-0 p-0.5 bg-red-700/90 text-white hover:bg-red-800 rounded-bl-md cursor-pointer"
+                                  >
+                                    <X className="w-2.5 h-2.5" />
+                                  </button>
+                                </div>
+                              ))}
+                              <input
+                                id={rowUploadId}
+                                type="file"
+                                accept="image/*"
+                                multiple
+                                disabled={isRowUploading}
+                                onChange={(e) => {
+                                  const files = e.target.files ? Array.from(e.target.files) : [];
+                                  e.target.value = '';
+                                  if (files.length > 0) {
+                                    stageFilesForEntry(row, files);
+                                  }
+                                }}
+                                className="sr-only"
+                              />
+                              <label
+                                htmlFor={rowUploadId}
+                                aria-disabled={isRowUploading}
+                                title={
+                                  rowPhotos.length > 0
+                                    ? 'Añadir más imágenes'
+                                    : 'Subir 1–3 imágenes para este registro'
+                                }
+                                className={`inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-semibold rounded-lg border border-stone-200 bg-white text-stone-700 select-none ${
+                                  isRowUploading
+                                    ? 'opacity-60 pointer-events-none'
+                                    : 'hover:border-amber-600 hover:text-amber-900 cursor-pointer'
+                                }`}
+                              >
+                                {isRowUploading ? (
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <ImagePlus className="w-3 h-3" />
+                                )}
+                                <span>{rowPhotos.length > 0 ? '+' : 'Subir'}</span>
+                              </label>
+                            </div>
+                          </td>
+                          <td
+                            className="py-2 px-2 text-right whitespace-nowrap"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedId(row.id);
+                                setActiveScene3DEntry(row);
+                              }}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg border cursor-pointer transition-colors ${
+                                hasSavedScene
+                                  ? 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+                                  : 'bg-amber-50 border-amber-300 text-amber-950 hover:bg-amber-100'
+                              }`}
+                            >
+                              <Box className="w-3.5 h-3.5" />
+                              <span>{hasSavedScene ? 'Editar 3D' : 'Escena 3D'}</span>
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

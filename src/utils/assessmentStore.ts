@@ -18,7 +18,7 @@ import {
 import { StudentProfile } from '../types/studio';
 import { UnitId } from '../types/curriculum';
 
-const ASSESSMENTS_STORAGE_KEY = 'relatos-ecuador-assessments-v1';
+export const ASSESSMENTS_STORAGE_KEY = 'relatos-ecuador-assessments-v1';
 
 export function createDefaultAssessmentState(): AssessmentState {
   return {

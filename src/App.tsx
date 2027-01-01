@@ -64,6 +64,7 @@ import {
   loadStudioState,
   saveStudioState,
   sortHistoryNewestFirst,
+  STUDIO_STORAGE_KEY,
 } from './utils/studioStore';
 
 import {
@@ -77,6 +78,7 @@ import {
 } from './types/assessments';
 import { StudentAssessmentsView } from './components/StudentAssessmentsView';
 import {
+  ASSESSMENTS_STORAGE_KEY,
   createDefaultAssessmentState,
   loadAssessmentState,
   saveAssessmentState,
@@ -141,6 +143,18 @@ export default function App() {
     saveAssessmentState(assessments);
   }, [assessments]);
 
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STUDIO_STORAGE_KEY && event.newValue) {
+        setStudio(loadStudioState());
+      } else if (event.key === ASSESSMENTS_STORAGE_KEY && event.newValue) {
+        setAssessments(loadAssessmentState());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   const handleOpenUnitAssessment = (unitId: UnitId) => {
     const unitQuiz = assessments.quizzes.find(
       (q) => q.active && q.unitId === unitId && q.category === 'unidad'
@@ -160,12 +174,43 @@ export default function App() {
       ...prev,
       quizSubmissions: [submission, ...prev.quizSubmissions],
     }));
+    const now = submission.completedAt || new Date().toISOString();
+    const scorePercent = Math.round(submission.grade10 * 10);
+    const quizMeta = assessments.quizzes.find((q) => q.id === submission.quizId);
+    setStudio((prev) => ({
+      ...prev,
+      students: prev.students.map((st) => {
+        if (st.id !== submission.studentId) return st;
+        const newEvent: ProgressHistoryEvent = {
+          id: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          studentId: st.id,
+          type: 'quiz_answered',
+          title: quizMeta?.title ?? 'Cuestionario',
+          detail: `${submission.score}/${submission.total} correctas · ${submission.grade10.toFixed(1)}/10 (${submission.level})`,
+          unitId: quizMeta?.unitId ?? 'all',
+          scorePercent,
+          timestamp: now,
+        };
+        return {
+          ...st,
+          history: [newEvent, ...st.history],
+          lastActiveAt: now,
+        };
+      }),
+    }));
   };
 
   const handleSubmitArcs = (submission: ArcsSubmission) => {
     setAssessments((prev) => ({
       ...prev,
       arcsSubmissions: [submission, ...prev.arcsSubmissions],
+    }));
+    const now = submission.completedAt || new Date().toISOString();
+    setStudio((prev) => ({
+      ...prev,
+      students: prev.students.map((st) =>
+        st.id === submission.studentId ? { ...st, lastActiveAt: now } : st
+      ),
     }));
   };
 
@@ -615,28 +660,69 @@ export default function App() {
   };
 
   const handleExportStudioJson = () => {
+    const bundle = {
+      ...studio,
+      assessments,
+      exportedAt: new Date().toISOString(),
+    };
     downloadTextFile(
       'relatos-ecuador-respaldo.json',
-      JSON.stringify(studio, null, 2),
+      JSON.stringify(bundle, null, 2),
       'application/json;charset=utf-8'
     );
   };
 
   const handleImportStudioJson = (jsonText: string) => {
     try {
-      const parsed = JSON.parse(jsonText) as Partial<StudioState>;
+      const parsed = JSON.parse(jsonText) as Partial<StudioState> & {
+        assessments?: Partial<AssessmentState>;
+      };
       if (!Array.isArray(parsed.students) || !Array.isArray(parsed.customGames)) {
         return { ok: false, message: 'El archivo JSON no tiene el formato esperado.' };
       }
+      const importedStudents = parsed.students!;
       setStudio((prev) => ({
         ...prev,
-        students: parsed.students!,
+        activeStudentId: importedStudents.some((s) => s.id === prev.activeStudentId)
+          ? prev.activeStudentId
+          : importedStudents[0]?.id ?? prev.activeStudentId,
+        students: importedStudents,
         customGames: parsed.customGames!,
         storyOverrides: parsed.storyOverrides ?? {},
         glossaryImageOverrides: parsed.glossaryImageOverrides ?? prev.glossaryImageOverrides ?? {},
         sceneVideoOverrides: parsed.sceneVideoOverrides ?? prev.sceneVideoOverrides ?? {},
       }));
-      return { ok: true, message: 'Respaldo importado y aplicado correctamente.' };
+      if (parsed.assessments && typeof parsed.assessments === 'object') {
+        const defaults = createDefaultAssessmentState();
+        setAssessments({
+          quizzes:
+            Array.isArray(parsed.assessments.quizzes) && parsed.assessments.quizzes.length > 0
+              ? parsed.assessments.quizzes
+              : defaults.quizzes,
+          arcsItems:
+            Array.isArray(parsed.assessments.arcsItems) && parsed.assessments.arcsItems.length > 0
+              ? parsed.assessments.arcsItems
+              : defaults.arcsItems,
+          quizSubmissions: Array.isArray(parsed.assessments.quizSubmissions)
+            ? parsed.assessments.quizSubmissions
+            : [],
+          arcsSubmissions: Array.isArray(parsed.assessments.arcsSubmissions)
+            ? parsed.assessments.arcsSubmissions
+            : [],
+          observations: Array.isArray(parsed.assessments.observations)
+            ? parsed.assessments.observations
+            : [],
+          ludicSessions: Array.isArray(parsed.assessments.ludicSessions)
+            ? parsed.assessments.ludicSessions
+            : [],
+        });
+      }
+      return {
+        ok: true,
+        message: parsed.assessments
+          ? 'Respaldo completo (estudio y cuestionarios) importado y aplicado.'
+          : 'Respaldo importado y aplicado correctamente.',
+      };
     } catch {
       return { ok: false, message: 'No se pudo leer el archivo JSON.' };
     }
@@ -975,7 +1061,9 @@ export default function App() {
           { id: 'assets', label: 'Cobertura' },
           { id: 'atlas', label: 'Culturas' },
           { id: 'timeline-map', label: 'Mapa' },
+          { id: 'mediateca', label: 'Mediateca' },
           { id: 'docs', label: 'Documentos' },
+          { id: 'structure', label: 'Estructura' },
         ] as const)
       : ([] as const);
 
@@ -2249,6 +2337,10 @@ export default function App() {
                 setIsDevAuthenticated(false);
                 setDeveloperTab('overview');
               }}
+              studentsCount={studio.students.length}
+              quizzesCount={assessments.quizzes.length}
+              quizSubmissionsCount={assessments.quizSubmissions.length}
+              arcsSubmissionsCount={assessments.arcsSubmissions.length}
             />
           ))}
       </main>
