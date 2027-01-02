@@ -75,8 +75,116 @@ const PROJECT_TREE: TreeNode[] = [
         path: 'server.ts',
         kind: 'file',
         description:
-          'Servidor Express en puerto 3000 con middlewares de Vite en desarrollo. Expone /api/mediateca, /api/faltantes, /api/map3d-saved y /api/scene3d/analyze.',
+          'Servidor Express en puerto 3000 con middlewares de Vite en desarrollo. Monta las rutas modularizadas desde server/ (/api/health, /api/mediateca, /api/faltantes, /api/map3d-saved y /api/scene3d/analyze).',
         roles: ['compartido', 'desarrollador'],
+      },
+      {
+        id: 'server-dir',
+        name: 'server/',
+        path: 'server/',
+        kind: 'folder',
+        description:
+          'Arquitectura modular del backend Express separada en config/, middleware/, routes/ y services/.',
+        roles: ['desarrollador'],
+        countLabel: '10 archivos',
+        children: [
+          {
+            id: 'server-index',
+            name: 'index.ts',
+            path: 'server/index.ts',
+            kind: 'file',
+            description: 'Registra todos los routers bajo /api con cabeceras de seguridad y respuesta 404 JSON.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-env',
+            name: 'config/env.ts',
+            path: 'server/config/env.ts',
+            kind: 'file',
+            description: 'Variables de entorno tipadas, rutas absolutas y límites de tamaño para el servidor.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-security',
+            name: 'middleware/security.ts',
+            path: 'server/middleware/security.ts',
+            kind: 'file',
+            description: 'Validación de rutas seguras, saneamiento de nombres de archivo, verificación de origen y cabeceras HTTP.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-map3d-service',
+            name: 'services/map3dStorage.ts',
+            path: 'server/services/map3dStorage.ts',
+            kind: 'file',
+            description: 'Persistencia atómica en disco para el mapa HTML 3D guardado.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-mediateca-service',
+            name: 'services/mediatecaService.ts',
+            path: 'server/services/mediatecaService.ts',
+            kind: 'file',
+            description: 'Carga en caché de manifest.json y verificación de archivos faltantes en mediateca.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-route-health',
+            name: 'routes/health.ts',
+            path: 'server/routes/health.ts',
+            kind: 'file',
+            description: 'Endpoint GET /api/health con estado del servidor e integraciones configuradas.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-route-mapa3d-manifest',
+            name: 'routes/mapa3d.ts',
+            path: 'server/routes/mapa3d.ts',
+            kind: 'file',
+            description: 'Endpoint GET /api/mapa-3d/manifest con catálogo de bundles, láminas y colecciones Firestore del Mapa 3D.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-route-galeria-manifest',
+            name: 'routes/galeria.ts',
+            path: 'server/routes/galeria.ts',
+            kind: 'file',
+            description: 'Endpoint GET /api/galeria/manifest con búsqueda, filtro por colección y paginación para la Galería editorial 16:9.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-route-mediateca',
+            name: 'routes/mediateca.ts',
+            path: 'server/routes/mediateca.ts',
+            kind: 'file',
+            description: 'Endpoint GET /api/mediateca con búsqueda, filtro por colección y paginación.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-route-faltantes',
+            name: 'routes/faltantes.ts',
+            path: 'server/routes/faltantes.ts',
+            kind: 'file',
+            description: 'Endpoint GET /api/faltantes que analiza notas del libro y audita archivos de la mediateca.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-route-map3d',
+            name: 'routes/map3dSaved.ts',
+            path: 'server/routes/map3dSaved.ts',
+            kind: 'file',
+            description: 'Endpoints GET/POST/DELETE /api/map3d-saved protegidos por verificación de mismo origen.',
+            roles: ['desarrollador'],
+          },
+          {
+            id: 'server-route-scene3d',
+            name: 'routes/scene3d.ts',
+            path: 'server/routes/scene3d.ts',
+            kind: 'file',
+            description: 'Endpoint POST /api/scene3d/analyze que delega en scene3dAnalyze.ts.',
+            roles: ['desarrollador'],
+          },
+        ],
       },
       {
         id: 'scene3d-analyze',
@@ -304,7 +412,7 @@ const PROJECT_TREE: TreeNode[] = [
                 name: 'DeveloperTimelineMapTab.tsx',
                 path: 'src/components/DeveloperTimelineMapTab.tsx',
                 kind: 'file',
-                description: 'Atlas interactivo, línea de tiempo y contenedor del mapa 3D (/assets/aistudio/mapa-3d/index.html).',
+                description: 'Atlas interactivo, línea de tiempo y contenedor del mapa 3D (/assets/mapa-3d/index.html).',
                 roles: ['desarrollador', 'profesor', 'estudiante'],
               },
               {
@@ -461,7 +569,7 @@ const PROJECT_TREE: TreeNode[] = [
             name: 'map3DSource.ts + customMap3DStorage.ts',
             path: 'src/utils/map3DSource.ts',
             kind: 'file',
-            description: 'Resuelve la URL activa del mapa 3D (/assets/aistudio/mapa-3d/index.html o HTML guardado).',
+            description: 'Resuelve la URL activa del mapa 3D (/assets/mapa-3d/index.html o HTML guardado).',
             roles: ['desarrollador', 'estudiante', 'profesor'],
           },
           {
@@ -472,6 +580,14 @@ const PROJECT_TREE: TreeNode[] = [
             description: 'Almacén local de escenas 3D personalizadas y exportación HTML del atlas.',
             roles: ['desarrollador'],
             storageKey: 'ecuador_atlas_3d_scenes_v1',
+          },
+          {
+            id: 'util-section-cloud-sync',
+            name: 'sectionCollectionsSync.ts',
+            path: 'src/utils/sectionCollectionsSync.ts',
+            kind: 'file',
+            description: 'Sincronización en tiempo real con colecciones independientes de Firestore: map3dScenes, timelineMapMeta, map3dMedia, galleryItems y mediatecaItems.',
+            roles: ['compartido', 'desarrollador'],
           },
         ],
       },
@@ -496,13 +612,22 @@ const PROJECT_TREE: TreeNode[] = [
     countLabel: '1079 archivos',
     children: [
       {
-        id: 'pub-aistudio',
-        name: 'assets/aistudio/',
-        path: 'public/assets/aistudio/',
+        id: 'pub-mapa-3d',
+        name: 'assets/mapa-3d/',
+        path: 'public/assets/mapa-3d/',
         kind: 'folder',
-        description: 'Incluye mapa-3d/ compilado, galerías, anexos Markdown/PDF/HTML de referencia y vistas de lugares.',
+        description: 'Mapa 3D independiente al mismo nivel que mediateca/ y galeria/. Incluye index.html, manifest.json, README.md y assets/.',
         roles: ['desarrollador', 'estudiante', 'profesor'],
-        countLabel: '609 archivos',
+        countLabel: '17 archivos',
+      },
+      {
+        id: 'pub-galeria',
+        name: 'assets/galeria/',
+        path: 'public/assets/galeria/',
+        kind: 'folder',
+        description: 'Galería editorial 16:9 · Archivo Origen independiente al mismo nivel que mediateca/ y mapa-3d/. Incluye index.html, manifest.json, README.md, assets/ y 484 imágenes.',
+        roles: ['desarrollador', 'compartido'],
+        countLabel: '489 archivos',
       },
       {
         id: 'pub-mediateca',
@@ -512,6 +637,14 @@ const PROJECT_TREE: TreeNode[] = [
         description: 'Colección de imágenes y manifest.json consumidos por la pestaña Mediateca y el endpoint /api/mediateca.',
         roles: ['desarrollador', 'compartido'],
         countLabel: '469 archivos',
+      },
+      {
+        id: 'pub-aistudio',
+        name: 'assets/aistudio/',
+        path: 'public/assets/aistudio/',
+        kind: 'folder',
+        description: 'Anexos Markdown/PDF/HTML de referencia y vistas sueltas (.jpg) consumidas por las escenas del atlas y el Mapa 3D.',
+        roles: ['desarrollador', 'estudiante', 'profesor'],
       },
       {
         id: 'pub-downloads',
@@ -558,6 +691,13 @@ const SYNC_FLOWS: {
     mechanism: 'assessmentStore + studio.students',
     detail:
       'Editar, añadir o eliminar preguntas e ítems ARCS se refleja de inmediato en Estudiante > Cuestionarios. Los nuevos estudiantes quedan disponibles para iniciar sesión y registrar progreso.',
+  },
+  {
+    source: 'Desarrollador (Mapa 3D / Galería / Mediateca)',
+    target: 'Firestore (colecciones independientes)',
+    mechanism: 'map3dScenes · timelineMapMeta · map3dMedia · galleryItems · mediatecaItems',
+    detail:
+      'Cada sección visual y espacial posee su propia colección en Firestore (sin binarios base64 ni HTML crudo) con reglas por rol y lectura restringida a registros publicados para usuarios no administradores.',
   },
   {
     source: 'Desarrollador (Respaldo JSON)',
@@ -836,9 +976,10 @@ export const DeveloperStructureTab: React.FC<DeveloperStructureTabProps> = ({
               <span>Rutas del servidor Express</span>
             </div>
             <ul className="space-y-1.5 text-[11px] font-mono text-stone-700">
+              <li>GET /api/health</li>
               <li>GET /api/mediateca</li>
               <li>GET /api/faltantes</li>
-              <li>GET/POST /api/map3d-saved</li>
+              <li>GET/POST/DELETE /api/map3d-saved</li>
               <li>POST /api/scene3d/analyze</li>
             </ul>
             <p className="text-[11px] text-stone-500 pt-1">

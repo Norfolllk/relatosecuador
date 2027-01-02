@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Download, Loader2, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Cloud, Download, Loader2, RefreshCw, Search, X } from 'lucide-react';
+import { useMediatecaCloudSync, MediatecaItemRecord } from '../utils/sectionCollectionsSync';
 
 interface MediatecaItem {
   n: number;
@@ -27,11 +28,27 @@ const normalize = (value: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
+function makeMediatecaId(item: MediatecaItem): string {
+  const stem = item.file.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 80);
+  return `med-${String(item.n).padStart(3, '0')}-${stem}`;
+}
+
 export const DeveloperMediatecaTab: React.FC = () => {
-  const [items, setItems] = useState<MediatecaItem[]>([]);
+  const {
+    cloudItems,
+    cloudCount,
+    canWrite,
+    isConnected,
+    isSyncing,
+    error: cloudError,
+    syncBatch,
+  } = useMediatecaCloudSync();
+
+  const [manifestItems, setManifestItems] = useState<MediatecaItem[]>([]);
   const [headerDescription, setHeaderDescription] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [selectedFile, setSelectedFile] = useState<string | null>(null);
   const previewRef = useRef<HTMLDivElement | null>(null);
@@ -45,7 +62,7 @@ export const DeveloperMediatecaTab: React.FC = () => {
       })
       .then((data) => {
         if (!active) return;
-        setItems(Array.isArray(data.items) ? data.items : []);
+        setManifestItems(Array.isArray(data.items) ? data.items : []);
         setHeaderDescription(data.description ?? '');
         setLoading(false);
       })
@@ -58,6 +75,41 @@ export const DeveloperMediatecaTab: React.FC = () => {
       active = false;
     };
   }, []);
+
+  // Merge cloud metadata overlays on top of manifest entries so Firestore edits reflect live
+  const items = useMemo(() => {
+    if (cloudItems.length === 0) return manifestItems;
+    const byFile = new Map<string, MediatecaItemRecord>();
+    for (const c of cloudItems) {
+      byFile.set(c.file, c);
+    }
+    const merged: MediatecaItem[] = manifestItems.map((m) => {
+      const ov = byFile.get(m.file);
+      if (!ov) return m;
+      byFile.delete(m.file);
+      return {
+        n: ov.n || m.n,
+        code: ov.code || m.code,
+        collection: ov.collection || m.collection,
+        scene: ov.scene || m.scene,
+        title: ov.title || m.title,
+        file: m.file,
+        description: ov.description || m.description,
+      };
+    });
+    for (const extra of byFile.values()) {
+      merged.push({
+        n: extra.n,
+        code: extra.code,
+        collection: extra.collection,
+        scene: extra.scene,
+        title: extra.title,
+        file: extra.file,
+        description: extra.description,
+      });
+    }
+    return merged.sort((a, b) => a.n - b.n);
+  }, [manifestItems, cloudItems]);
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim());
@@ -98,6 +150,25 @@ export const DeveloperMediatecaTab: React.FC = () => {
     if (next) selectItem(next.file);
   };
 
+  const handleSyncCatalog = async () => {
+    setSyncNotice(null);
+    const records: MediatecaItemRecord[] = items.map((item) => ({
+      id: makeMediatecaId(item),
+      n: item.n,
+      code: item.code,
+      collection: item.collection,
+      scene: item.scene,
+      title: item.title,
+      file: item.file,
+      url: MEDIATECA_BASE + item.file,
+      description: item.description,
+    }));
+    const written = await syncBatch(records);
+    if (written > 0) {
+      setSyncNotice(`Mediateca sincronizada en la nube (${written} registros en Firestore).`);
+    }
+  };
+
   if (loading) {
     return (
       <div className="bg-white border border-stone-200 rounded-2xl p-6 flex items-center gap-2.5 text-sm text-stone-600">
@@ -124,6 +195,13 @@ export const DeveloperMediatecaTab: React.FC = () => {
             <p className="text-xs text-stone-500 mt-0.5">
               {items.length} ilustraciones en orden editorial · {collectionCount} colecciones ·{' '}
               {filtered.length} visibles
+              {isConnected && (
+                <>
+                  {' '}
+                  · <span className="font-medium text-emerald-800">{cloudCount} en nube</span> (colección{' '}
+                  <span className="font-mono">mediatecaItems</span>)
+                </>
+              )}
             </p>
             {headerDescription && (
               <p className="text-[11px] text-stone-500 mt-1 max-w-3xl leading-relaxed">
@@ -131,27 +209,56 @@ export const DeveloperMediatecaTab: React.FC = () => {
               </p>
             )}
           </div>
-          <div className="relative w-full lg:w-96 shrink-0">
-            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar por título, colección, escena o archivo…"
-              className="w-full pl-8 pr-8 py-2 text-xs border border-stone-200 rounded-lg bg-white"
-            />
-            {query && (
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+            {canWrite && (
               <button
                 type="button"
-                onClick={() => setQuery('')}
-                aria-label="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                disabled={isSyncing}
+                onClick={() => void handleSyncCatalog()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 hover:border-amber-500 transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
               >
-                <X className="w-3.5 h-3.5" />
+                {isSyncing ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Cloud className="w-3.5 h-3.5" />
+                )}
+                <span>{cloudCount > 0 ? 'Actualizar nube' : 'Sincronizar en nube'}</span>
+                {!isSyncing && cloudCount > 0 && <RefreshCw className="w-3 h-3 opacity-70" />}
               </button>
             )}
+            <div className="relative flex-1 lg:w-80 shrink-0">
+              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Buscar por título, colección, escena o archivo…"
+                className="w-full pl-8 pr-8 py-2 text-xs border border-stone-200 rounded-lg bg-white"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Limpiar búsqueda"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
+
+        {cloudError && (
+          <div className="px-3 py-2 text-xs font-medium text-red-800 bg-red-50 border border-red-200 rounded-lg">
+            {cloudError}
+          </div>
+        )}
+        {syncNotice && !cloudError && (
+          <div className="px-3 py-2 text-xs font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg">
+            {syncNotice}
+          </div>
+        )}
       </div>
 
       {selected && (

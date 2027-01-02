@@ -11,6 +11,8 @@
 8. Unbounded arrays are prohibited; every list field has a strict `.size() <= MAX` bound.
 9. Teacher-only research logs (`/observations`, `/ludicSessions`) are restricted strictly to verified admins.
 10. Quiz and ARCS submissions are immutable for students once created (only verified admins may edit or delete).
+11. Independent visual/spatial collections (`/map3dScenes`, `/timelineMapMeta`, `/map3dMedia`, `/galleryItems`, `/mediatecaItems`) include `published: bool` and `authorUid`; only verified admins can create, update, or delete records, while non-admin reads strictly filter `published == true`.
+12. Asset URL fields (`mapUrl`, `src`, `url`) strictly reject inline base64 `data:` URIs (`!val.matches('^data:.*')`) and enforce `<= 500` chars so Firestore documents never store binary blobs or raw HTML.
 
 ## 2. "Dirty Dozen" Attack Payloads (All MUST Return PERMISSION_DENIED)
 1. **Unauthenticated read of `/users/u1`**: No auth token -> denied.
@@ -25,3 +27,6 @@
 10. **Non-admin curriculum tampering**: Student calls `update /quizzes/q1` -> denied.
 11. **Value poisoning on `/students/{id}` update**: `{ name: 12345 }` or 1000-char string -> denied by `isValidStudentProfile()`.
 12. **Mutating terminal quiz submission**: Student calls `update /quizSubmissions/sub1` to change `grade10` from `5` to `10` -> denied.
+13. **Base64 blob injection on `/galleryItems/{id}` or `/map3dMedia/{id}`**: `src: "data:image/png;base64,..."` -> denied by `isSafeAssetUrl()`.
+14. **Non-admin 3D map scene overwrite**: Student calls `create /map3dScenes/u3-t-03` -> denied by `isAdmin()`.
+

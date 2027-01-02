@@ -36,7 +36,7 @@ export function inferViewRoleFromMeta(
   return 'suelo';
 }
 
-function loadHiddenBundledIds(): Set<string> {
+export function loadHiddenBundledIds(): Set<string> {
   if (typeof window === 'undefined') return new Set();
   try {
     const raw = window.localStorage.getItem(HIDDEN_BUNDLED_IMAGES_KEY);
@@ -48,13 +48,28 @@ function loadHiddenBundledIds(): Set<string> {
   }
 }
 
-function saveHiddenBundledIds(ids: Set<string>): void {
+export function saveHiddenBundledIds(ids: Set<string>): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(HIDDEN_BUNDLED_IMAGES_KEY, JSON.stringify([...ids]));
   } catch {
     // Ignore storage errors gracefully.
   }
+}
+
+export function mergeHiddenBundledIds(ids: string[]): boolean {
+  const current = loadHiddenBundledIds();
+  let changed = false;
+  for (const id of ids) {
+    if (typeof id === 'string' && id && !current.has(id)) {
+      current.add(id);
+      changed = true;
+    }
+  }
+  if (changed) {
+    saveHiddenBundledIds(current);
+  }
+  return changed;
 }
 
 /**

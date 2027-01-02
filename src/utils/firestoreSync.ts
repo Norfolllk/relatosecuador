@@ -30,6 +30,7 @@ import {
   QuizSubmission,
 } from '../types/assessments';
 import { useFirebase } from '../components/FirebaseProvider';
+import { pushLocalTimelineMapToCloud } from './sectionCollectionsSync';
 
 const ID_RE = /^[a-zA-Z0-9_-]+$/;
 const MAX_INLINE_STR = 50_000;
@@ -923,7 +924,14 @@ export function useFirestoreSync({
 
   const pushAllLocalToCloud = useCallback(async () => {
     await pushStateChanges(true);
-  }, [pushStateChanges]);
+    if (canSync && isAdmin && uid) {
+      try {
+        await pushLocalTimelineMapToCloud(uid);
+      } catch {
+        // Error details are already surfaced by handleFirestoreError.
+      }
+    }
+  }, [pushStateChanges, canSync, isAdmin, uid]);
 
   return {
     isCloudConnected: canSync,

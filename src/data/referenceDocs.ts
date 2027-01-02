@@ -147,10 +147,10 @@ export const REFERENCE_DOCS: ReferenceDoc[] = [
     kind: 'app',
     title: 'Mapa 3D interactivo integrado (aplicación)',
     fileName: 'mapa-3d/index.html',
-    url: fromAistudio('mapa-3d/index.html?v=mapa-interactivo-eess-3'),
+    url: '/assets/mapa-3d/index.html?v=mapa-interactivo-eess-3',
     description:
-      'Aplicación 3D que la app incrusta en la pestaña Mapa. Se sirve desde mapa-3d/ con sus propios assets y usa /api/scene3d/analyze para generar escenas.',
-    notes: 'Carpeta: public/assets/aistudio/mapa-3d/',
+      'Aplicación 3D independiente al mismo nivel que mediateca/. Se sirve desde public/assets/mapa-3d/ con su propio manifest.json y usa /api/scene3d/analyze para generar escenas.',
+    notes: 'Carpeta: public/assets/mapa-3d/',
   },
   {
     id: 'app-galeria',
@@ -158,10 +158,10 @@ export const REFERENCE_DOCS: ReferenceDoc[] = [
     kind: 'app',
     title: 'Galería editorial 16:9 — Archivo Origen (aplicación)',
     fileName: 'galeria/index.html',
-    url: fromAistudio('galeria/index.html?v=galeria-eess-1'),
+    url: '/assets/galeria/index.html?v=galeria-eess-1',
     description:
-      'Galería incrustada en la pestaña Galería, con colecciones ilustradas, encuadres, collages y exportación.',
-    notes: 'Carpeta: public/assets/aistudio/galeria/',
+      'Galería editorial independiente al mismo nivel que mediateca/, con su propio manifest.json, colecciones ilustradas, encuadres, collages y exportación.',
+    notes: 'Carpeta: public/assets/galeria/',
   },
   {
     id: 'portal-estudiante',

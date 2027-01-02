@@ -64,6 +64,14 @@ service cloud.firestore {
       return val is list && val.size() <= maxLen && (val.size() == 0 || val[0] is string);
     }
 
+    function isSafeAssetUrl(val, minLen, maxLen) {
+      return isStr(val, minLen, maxLen) && !val.matches('^data:.*');
+    }
+
+    function isOptSafeAssetUrl(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen && !data[key].matches('^data:.*'));
+    }
+
     // --- Validation Blueprints ---
     function isValidUserProfile(data) {
       return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
@@ -338,6 +346,134 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidMap3DSceneConfig(data) {
+      return data.keys().hasAll([
+          'id', 'entryId', 'authorUid', 'published', 'biome', 'lighting',
+          'elevationScale', 'showPhotosIn3D', 'savedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'entryId', 'authorUid', 'published', 'biome', 'lighting',
+          'elevationScale', 'showPhotosIn3D', 'useImageBackdrop', 'backdropImageId',
+          'renderMode', 'archetype', 'viewRoleOverrides', 'generatedFromImages',
+          'generatedFromCount', 'imagePalette', 'savedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.entryId)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && data.biome in ['andes', 'costa', 'amazonia', 'galapagos', 'urbano']
+        && data.lighting in ['dia', 'atardecer', 'noche']
+        && (data.elevationScale is number && data.elevationScale >= 0.2 && data.elevationScale <= 3)
+        && data.showPhotosIn3D is bool
+        && (!( 'useImageBackdrop' in data ) || data.useImageBackdrop is bool)
+        && isOptStr(data, 'backdropImageId', 128)
+        && (!( 'renderMode' in data ) || data.renderMode in ['reconstruido', 'escultorico'])
+        && (!( 'archetype' in data ) || data.archetype in ['auto', 'cerro-narrio', 'wolf-el-junco', 'quijos-cofanes'])
+        && isOptMap(data, 'viewRoleOverrides', 20)
+        && (!( 'generatedFromImages' in data ) || data.generatedFromImages is bool)
+        && isOptNum(data, 'generatedFromCount', 0, 20)
+        && isOptMap(data, 'imagePalette', 15)
+        && (data.savedAt is number && data.savedAt >= 0 && data.savedAt <= 9999999999999)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTimelineMapMeta(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'published', 'sourceType', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'published', 'sourceType', 'mapName', 'mapUrl',
+          'sizeBytes', 'hiddenBundledIds', 'defaultViewMode', 'defaultScope',
+          'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && data.sourceType in ['builtin', 'server-saved', 'config']
+        && isOptStr(data, 'mapName', 200)
+        && isOptSafeAssetUrl(data, 'mapUrl', 500)
+        && isOptNum(data, 'sizeBytes', 0, 104857600)
+        && (!( 'hiddenBundledIds' in data ) || isStrList(data.hiddenBundledIds, 500))
+        && (!( 'defaultViewMode' in data ) || data.defaultViewMode in ['atlas', 'satellite', 'mapa3d'])
+        && (!( 'defaultScope' in data ) || data.defaultScope in ['ecuador', 'mundo'])
+        && isOptStr(data, 'notes', 1000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMap3DMediaItem(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'published', 'storageKey', 'src', 'caption',
+          'credit', 'addedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'published', 'storageKey', 'entryId', 'src',
+          'caption', 'credit', 'role', 'addedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && isStr(data.storageKey, 1, 160)
+        && (!( 'entryId' in data ) || isValidId(data.entryId))
+        && isSafeAssetUrl(data.src, 1, 500)
+        && isStr(data.caption, 0, 300)
+        && isStr(data.credit, 0, 200)
+        && (!( 'role' in data ) || data.role in ['superior', 'isometrica', 'suelo'])
+        && (data.addedAt is number && data.addedAt >= 0 && data.addedAt <= 9999999999999)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'published', 'title', 'caption', 'src', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'published', 'title', 'caption', 'src',
+          'unitId', 'storyId', 'collection', 'credit', 'tags', 'order', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && isStr(data.title, 1, 200)
+        && isStr(data.caption, 0, 500)
+        && isSafeAssetUrl(data.src, 1, 500)
+        && (!( 'unitId' in data ) || data.unitId in ['u3', 'u4', 'u5', 'u6', 'all'])
+        && isOptStr(data, 'storyId', 128)
+        && isOptStr(data, 'collection', 120)
+        && isOptStr(data, 'credit', 200)
+        && (!( 'tags' in data ) || isStrList(data.tags, 20))
+        && isOptNum(data, 'order', 0, 10000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMediatecaItem(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'published', 'n', 'code', 'collection',
+          'scene', 'title', 'file', 'url', 'description', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'published', 'n', 'code', 'collection',
+          'scene', 'title', 'file', 'url', 'description', 'tags', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && (data.n is number && data.n >= 1 && data.n <= 10000)
+        && isStr(data.code, 0, 40)
+        && isStr(data.collection, 0, 160)
+        && isStr(data.scene, 0, 120)
+        && isStr(data.title, 1, 200)
+        && isStr(data.file, 1, 240)
+        && isSafeAssetUrl(data.url, 1, 500)
+        && isStr(data.description, 0, 1500)
+        && (!( 'tags' in data ) || isStrList(data.tags, 20))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection Rules ---
 
     // Private PII user profiles
@@ -585,6 +721,115 @@ service cloud.firestore {
           'hardestConceptFeedback', 'visualEvidenceRef', 'studentsAchieved', 'improvements', 'updatedAt'
         ]);
       allow delete: if isValidId(sessionId) && isAdmin();
+    }
+
+    // Independent 3D map scene configurations per atlas/site entry
+    match /map3dScenes/{entryId} {
+      allow get: if isValidId(entryId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(entryId) && isValidMap3DSceneConfig(incoming())
+        && incoming().id == entryId
+        && incoming().entryId == entryId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(entryId) && isValidMap3DSceneConfig(incoming())
+        && incoming().id == existing().id
+        && incoming().entryId == existing().entryId
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'biome', 'lighting', 'elevationScale', 'showPhotosIn3D',
+          'useImageBackdrop', 'backdropImageId', 'renderMode', 'archetype',
+          'viewRoleOverrides', 'generatedFromImages', 'generatedFromCount',
+          'imagePalette', 'savedAt', 'updatedAt'
+        ]);
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+
+    // Independent timeline/map settings and saved 3D HTML map metadata (no raw HTML blobs)
+    match /timelineMapMeta/{docId} {
+      allow get: if isValidId(docId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(docId) && isValidTimelineMapMeta(incoming())
+        && incoming().id == docId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(docId) && isValidTimelineMapMeta(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'sourceType', 'mapName', 'mapUrl', 'sizeBytes',
+          'hiddenBundledIds', 'defaultViewMode', 'defaultScope', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // Independent non-base64 media URLs/captions linked to 3D map/atlas entries
+    match /map3dMedia/{mediaId} {
+      allow get: if isValidId(mediaId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(mediaId) && isValidMap3DMediaItem(incoming())
+        && incoming().id == mediaId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(mediaId) && isValidMap3DMediaItem(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'storageKey', 'entryId', 'src', 'caption',
+          'credit', 'role', 'addedAt', 'updatedAt'
+        ]);
+      allow delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    // Independent editorial Gallery items metadata and asset URLs
+    match /galleryItems/{itemId} {
+      allow get: if isValidId(itemId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(itemId) && isValidGalleryItem(incoming())
+        && incoming().id == itemId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(itemId) && isValidGalleryItem(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'title', 'caption', 'src', 'unitId', 'storyId',
+          'collection', 'credit', 'tags', 'order', 'updatedAt'
+        ]);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // Independent Mediateca reference illustration catalog metadata
+    match /mediatecaItems/{itemId} {
+      allow get: if isValidId(itemId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(itemId) && isValidMediatecaItem(incoming())
+        && incoming().id == itemId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(itemId) && isValidMediatecaItem(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'n', 'code', 'collection', 'scene', 'title',
+          'file', 'url', 'description', 'tags', 'updatedAt'
+        ]);
+      allow delete: if isValidId(itemId) && isAdmin();
     }
   }
 }

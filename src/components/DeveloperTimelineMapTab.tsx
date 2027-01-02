@@ -10,6 +10,7 @@ import {
   Box,
   Calendar,
   ChevronDown,
+  Cloud,
   Compass,
   ExternalLink,
   FileCode2,
@@ -65,6 +66,7 @@ import {
   getMap3DImageStorageKey,
   getTotalCustomImagesCount,
   loadCustomMap3DImages,
+  loadHiddenBundledIds,
   prepareCustomImagesFromFiles,
   removeCustomImageByKey,
   subscribeMap3DImagesUpdates,
@@ -86,6 +88,7 @@ import {
   notifyMap3DImagesUpdated,
   notifyMap3DUpdated,
 } from '../utils/map3DSource';
+import { useTimelineMapCloudSync } from '../utils/sectionCollectionsSync';
 import { Atlas122Card } from './Atlas122Card';
 import { AtlasEntryScene3DModal } from './AtlasEntryScene3DModal';
 import { EntryCustomImagesPanel } from './EntryCustomImagesPanel';
@@ -304,6 +307,26 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
   const map3DWrapperRef = useRef<HTMLDivElement | null>(null);
   const pendingFocusEntryRef = useRef<BaseAtlasEntry | null>(null);
 
+  const map3DCloud = useTimelineMapCloudSync({
+    onScenesHydrated: (merged) => setScene3DStore({ ...merged }),
+    onMediaHydrated: (merged) => setCustomImagesStore({ ...merged }),
+  });
+
+  const handleSyncMap3DCloud = async () => {
+    const res = await map3DCloud.pushAllLocal();
+    if (customMap3DName && customMap3DUrl && isServerSaved) {
+      await map3DCloud.syncMapMeta({
+        id: 'active_map3d',
+        sourceType: 'server-saved',
+        mapName: customMap3DName,
+        mapUrl: customMap3DUrl,
+      });
+    }
+    setMap3DSaveNotice(
+      `Sincronizado en Firestore: ${res.scenesSynced} escenas 3D, ${res.mediaSynced} refs de imagen.`
+    );
+  };
+
   const handleGenerateSceneFromImages = async (
     entry: BaseAtlasEntry,
     images: CustomMap3DImage[]
@@ -317,6 +340,7 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
     setScene3DStore(result.store);
     setSelectedId(entry.id);
     setActiveScene3DEntry(entry);
+    void map3DCloud.syncScene3D(result.savedConfig);
     if (!result.ok) {
       setCatalogUploadError(result.error ?? 'No se pudo confirmar el guardado de la escena 3D.');
     }
@@ -367,6 +391,15 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
     const nextStore = removeCustomImageByKey(img.storageKey, img.id);
     setCustomImagesStore(nextStore);
     syncImagesToMap3D();
+    if (img.id.startsWith('builtin_')) {
+      void map3DCloud.syncMapMeta({
+        id: 'hidden_bundled_images',
+        sourceType: 'config',
+        hiddenBundledIds: Array.from(loadHiddenBundledIds()),
+      });
+    } else {
+      void map3DCloud.removeMediaItem(img.id);
+    }
     if (catalogPreview?.img.id === img.id && catalogPreview?.img.storageKey === img.storageKey) {
       setCatalogPreview(null);
     }
@@ -984,6 +1017,13 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
       setCustomMap3DName(uploaded.name);
       setIsServerSaved(true);
       setMap3DSaveNotice(`Guardado permanentemente en el servidor: ${uploaded.name}`);
+      void map3DCloud.syncMapMeta({
+        id: 'active_map3d',
+        sourceType: 'server-saved',
+        mapName: uploaded.name,
+        mapUrl: uploaded.url,
+        sizeBytes: file.size,
+      });
       notifyMap3DUpdated();
       clearCustomMap3D().catch(() => {
         // Ignore cleanup errors.
@@ -1030,6 +1070,12 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
     } catch {
       // Ignore network errors while reverting UI.
     }
+    void map3DCloud.syncMapMeta({
+      id: 'active_map3d',
+      sourceType: 'builtin',
+      mapName: 'historia-ecuador-3d.html',
+      mapUrl: INTERACTIVE_3D_MAP_URL,
+    });
     notifyMap3DUpdated();
   };
 
@@ -1129,6 +1175,26 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {map3DCloud.canWrite && (
+              <button
+                type="button"
+                disabled={map3DCloud.isSyncing}
+                onClick={() => void handleSyncMap3DCloud()}
+                title="Sincronizar escenas 3D, metadatos y referencias con Firestore (map3dScenes, timelineMapMeta, map3dMedia)"
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded-xl border cursor-pointer transition-colors disabled:opacity-60 ${
+                  isExpanded
+                    ? 'border-emerald-500/60 bg-emerald-900/50 text-emerald-100 hover:bg-emerald-800/70'
+                    : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                }`}
+              >
+                {map3DCloud.isSyncing ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Cloud className="w-3.5 h-3.5" />
+                )}
+                <span>Nube 3D ({map3DCloud.scenesCount})</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setGlobalGalleryOpen(true)}
@@ -1344,6 +1410,7 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
               ...prev,
               [savedConfig.entryId]: savedConfig,
             }));
+            void map3DCloud.syncScene3D(savedConfig);
           }}
           onClose={() => setActiveScene3DEntry(null)}
         />
@@ -1370,6 +1437,22 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 print:hidden">
+            {map3DCloud.canWrite && (
+              <button
+                type="button"
+                disabled={map3DCloud.isSyncing}
+                onClick={() => void handleSyncMap3DCloud()}
+                title="Sincronizar escenas 3D, metadatos y referencias con Firestore (map3dScenes, timelineMapMeta, map3dMedia)"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer disabled:opacity-60"
+              >
+                {map3DCloud.isSyncing ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Cloud className="w-3.5 h-3.5" />
+                )}
+                <span>Nube 3D ({map3DCloud.scenesCount})</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setGlobalGalleryOpen(true)}
@@ -2534,6 +2617,7 @@ export const DeveloperTimelineMapTab: React.FC<DeveloperTimelineMapTabProps> = (
               ...prev,
               [savedConfig.entryId]: savedConfig,
             }));
+            void map3DCloud.syncScene3D(savedConfig);
           }}
           onClose={() => setActiveScene3DEntry(null)}
         />

@@ -1,7 +1,7 @@
 import { loadCustomMap3D } from './customMap3DStorage';
 
 export const DEFAULT_MAP_3D_URL =
-  '/assets/aistudio/mapa-3d/index.html?v=mapa-interactivo-eess-3';
+  '/assets/mapa-3d/index.html?v=mapa-interactivo-eess-3';
 
 export const MAP_3D_UPDATED_EVENT = 'ecuador-map3d-updated';
 export const MAP_3D_IMAGES_UPDATED_EVENT = 'ecuador-map3d-images-updated';

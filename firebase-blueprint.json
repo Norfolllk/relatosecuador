@@ -360,6 +360,164 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "Map3DSceneConfig": {
+      "title": "Map3DSceneConfig",
+      "description": "Independent 3D scene configuration per atlas/site entry (biome, lighting, relief scale, render mode, palette, and role overrides).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "biome": { "type": "string", "enum": ["andes", "costa", "amazonia", "galapagos", "urbano"] },
+        "lighting": { "type": "string", "enum": ["dia", "atardecer", "noche"] },
+        "elevationScale": { "type": "number" },
+        "showPhotosIn3D": { "type": "boolean" },
+        "useImageBackdrop": { "type": "boolean" },
+        "backdropImageId": { "type": "string", "maxLength": 128 },
+        "renderMode": { "type": "string", "enum": ["reconstruido", "escultorico"] },
+        "archetype": { "type": "string", "enum": ["auto", "cerro-narrio", "wolf-el-junco", "quijos-cofanes"] },
+        "viewRoleOverrides": { "type": "object", "description": "Bounded map (max 20) of imageId -> view role." },
+        "generatedFromImages": { "type": "boolean" },
+        "generatedFromCount": { "type": "number" },
+        "imagePalette": { "type": "object", "description": "Bounded map (max 15) of hex palette colors extracted from reference views." },
+        "savedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "entryId",
+        "authorUid",
+        "published",
+        "biome",
+        "lighting",
+        "elevationScale",
+        "showPhotosIn3D",
+        "savedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TimelineMapMeta": {
+      "title": "TimelineMapMeta",
+      "description": "Independent metadata and global settings for the Timeline, Map, and saved 3D HTML map (no raw HTML blobs).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "sourceType": { "type": "string", "enum": ["builtin", "server-saved", "config"] },
+        "mapName": { "type": "string", "maxLength": 200 },
+        "mapUrl": { "type": "string", "maxLength": 500 },
+        "sizeBytes": { "type": "number" },
+        "hiddenBundledIds": { "type": "array", "description": "Bounded list (max 500) of hidden bundled atlas image IDs." },
+        "defaultViewMode": { "type": "string", "enum": ["atlas", "satellite", "mapa3d"] },
+        "defaultScope": { "type": "string", "enum": ["ecuador", "mundo"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "published", "sourceType", "createdAt", "updatedAt"]
+    },
+    "Map3DMediaItem": {
+      "title": "Map3DMediaItem",
+      "description": "Independent non-base64 image URL/metadata linked to a 3D map site or atlas entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "storageKey": { "type": "string", "maxLength": 160 },
+        "entryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "src": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "credit": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["superior", "isometrica", "suelo"] },
+        "addedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "published",
+        "storageKey",
+        "src",
+        "caption",
+        "credit",
+        "addedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Independent editorial Gallery item metadata and image path/URL (no base64 blobs).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 200 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "src": { "type": "string", "maxLength": 500 },
+        "unitId": { "type": "string", "enum": ["u3", "u4", "u5", "u6", "all"] },
+        "storyId": { "type": "string", "maxLength": 128 },
+        "collection": { "type": "string", "maxLength": 120 },
+        "credit": { "type": "string", "maxLength": 200 },
+        "tags": { "type": "array", "description": "Bounded list (max 20) of gallery tag strings." },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "published",
+        "title",
+        "caption",
+        "src",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediatecaItem": {
+      "title": "MediatecaItem",
+      "description": "Independent Mediateca reference illustration catalog metadata synced with manifest.json.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "n": { "type": "number" },
+        "code": { "type": "string", "maxLength": 40 },
+        "collection": { "type": "string", "maxLength": 160 },
+        "scene": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 200 },
+        "file": { "type": "string", "maxLength": 240 },
+        "url": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "tags": { "type": "array", "description": "Bounded list (max 20) of mediateca tags." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "published",
+        "n",
+        "code",
+        "collection",
+        "scene",
+        "title",
+        "file",
+        "url",
+        "description",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -410,6 +568,26 @@
     "/ludicSessions/{sessionId}": {
       "schema": { "$ref": "LudicSessionRecord" },
       "description": "Teacher ERCA ludic activity session records (admin only)."
+    },
+    "/map3dScenes/{entryId}": {
+      "schema": { "$ref": "Map3DSceneConfig" },
+      "description": "Independent 3D map scene configurations per atlas/site entry."
+    },
+    "/timelineMapMeta/{docId}": {
+      "schema": { "$ref": "TimelineMapMeta" },
+      "description": "Independent timeline/map settings and saved 3D HTML map metadata (no raw HTML blobs)."
+    },
+    "/map3dMedia/{mediaId}": {
+      "schema": { "$ref": "Map3DMediaItem" },
+      "description": "Independent non-base64 image URLs and metadata for 3D map/atlas entries."
+    },
+    "/galleryItems/{itemId}": {
+      "schema": { "$ref": "GalleryItem" },
+      "description": "Independent editorial Gallery catalog metadata and asset URLs."
+    },
+    "/mediatecaItems/{itemId}": {
+      "schema": { "$ref": "MediatecaItem" },
+      "description": "Independent Mediateca reference illustration catalog metadata."
     }
   }
 }
