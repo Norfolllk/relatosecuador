@@ -6,6 +6,7 @@ import {
   Image as ImageIcon,
   Leaf,
   MapPin,
+  Network,
   Star,
   Users,
 } from 'lucide-react';
@@ -17,13 +18,15 @@ import {
   BaseAtlasEntry,
   BaseAtlasKind,
 } from '../data/timelineAtlasBaseData';
+import { getTimelineUniqueImage } from '../data/timelineUniqueImages';
 import {
   CustomMap3DImageStore,
   getEntryCustomImagesWithSource,
 } from '../utils/atlasCustomImages';
 import { UnitId } from '../types/curriculum';
+import { TimelineConnectionsView } from './TimelineConnectionsView';
 
-export type TimelineMode = 'unidad' | 'fecha';
+export type TimelineMode = 'unidad' | 'fecha' | 'conexiones';
 
 export const TL_COLORS = [
   '#FFC907',
@@ -228,6 +231,7 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
   const lastTrackKeyRef = useRef<string>('');
 
   const porFecha = mode === 'fecha';
+  const enConexiones = mode === 'conexiones';
 
   const groups = useMemo<TimelineGroup[]>(() => {
     const raw = porFecha
@@ -312,6 +316,9 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
 
   const handleModeChange = (nextMode: TimelineMode) => {
     setMode(nextMode);
+    if (nextMode === 'conexiones') {
+      setShowAll(false);
+    }
     if (nextMode === 'unidad' && activeEntry) {
       const units = activeEntry.units && activeEntry.units.length > 0 ? activeEntry.units : [activeEntry.unitId];
       if (!units.includes(selectedUnitGroup)) {
@@ -387,19 +394,23 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
     onSelectEntry(item, true);
   };
 
-  const titleText = showAll
-    ? porFecha
-      ? 'Todos los hechos por fecha'
-      : 'Todos los hechos por unidad'
-    : porFecha
-      ? 'Línea de tiempo por fecha'
-      : 'Línea de tiempo por unidad';
+  const titleText = enConexiones
+    ? 'Conexiones entre temas y tarjetas'
+    : showAll
+      ? porFecha
+        ? 'Todos los hechos por fecha'
+        : 'Todos los hechos por unidad'
+      : porFecha
+        ? 'Línea de tiempo por fecha'
+        : 'Línea de tiempo por unidad';
 
-  const subtitleText = showAll
-    ? `${entries.length} elementos. Toca uno para verlo en el mapa.`
-    : porFecha
-      ? 'Del hecho más antiguo al más reciente. Toca una época para saltar a ella.'
-      : 'Elige una unidad. Los hechos siguen el orden de los capítulos.';
+  const subtitleText = enConexiones
+    ? 'Explora cómo se interrelacionan capítulos y tarjetas con explicaciones, vínculos e imágenes únicas.'
+    : showAll
+      ? `${entries.length} elementos. Toca uno para verlo en el mapa.`
+      : porFecha
+        ? 'Del hecho más antiguo al más reciente. Toca una época para saltar a ella.'
+        : 'Elige una unidad. Los hechos siguen el orden de los capítulos.';
 
   return (
     <section
@@ -445,22 +456,37 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
             >
               Por fecha
             </button>
+            <button
+              type="button"
+              aria-pressed={mode === 'conexiones'}
+              onClick={() => handleModeChange('conexiones')}
+              className={`inline-flex items-center gap-1.5 border-0 rounded-full px-4 py-1.5 text-[12px] font-bold cursor-pointer transition-colors ${
+                mode === 'conexiones'
+                  ? 'bg-white text-[#1F2547]'
+                  : 'bg-transparent text-[#B8BEDD] hover:text-white'
+              }`}
+            >
+              <Network className="w-3.5 h-3.5" />
+              <span>Conexiones</span>
+            </button>
           </div>
 
-          <button
-            type="button"
-            aria-pressed={showAll}
-            onClick={handleToggleAll}
-            className={`border-2 border-white rounded-full px-4 py-1.5 text-[12px] font-bold cursor-pointer transition-colors ${
-              showAll
-                ? 'bg-white text-[#1F2547]'
-                : 'bg-transparent text-white hover:bg-white hover:text-[#1F2547]'
-            }`}
-          >
-            {showAll ? 'Volver a la línea' : 'Ver todo'}
-          </button>
+          {!enConexiones && (
+            <button
+              type="button"
+              aria-pressed={showAll}
+              onClick={handleToggleAll}
+              className={`border-2 border-white rounded-full px-4 py-1.5 text-[12px] font-bold cursor-pointer transition-colors ${
+                showAll
+                  ? 'bg-white text-[#1F2547]'
+                  : 'bg-transparent text-white hover:bg-white hover:text-[#1F2547]'
+              }`}
+            >
+              {showAll ? 'Volver a la línea' : 'Ver todo'}
+            </button>
+          )}
 
-          {!showAll && (
+          {!enConexiones && !showAll && (
             <div className="flex items-center gap-2 text-[12px] text-[#B8BEDD]">
               <button
                 type="button"
@@ -489,7 +515,7 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
       </div>
 
       {/* Horizontal jump-node strip (eras or units) */}
-      {!showAll && groups.length > 0 && (
+      {!enConexiones && !showAll && groups.length > 0 && (
         <div className="flex overflow-x-auto px-3 pt-4 pb-2">
           {groups.map((g) => {
             const isOn = activeGroup?.id === g.id;
@@ -562,8 +588,14 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
         })}
       </div>
 
-      {/* Empty state */}
-      {!activeGroup ? (
+      {/* Connections view or Empty state or Timeline track */}
+      {enConexiones ? (
+        <TimelineConnectionsView
+          entries={entries}
+          activeEntry={activeEntry}
+          onSelectEntry={onSelectEntry}
+        />
+      ) : !activeGroup ? (
         <p className="px-[18px] py-6 text-[13px] text-[#B8BEDD] text-center">
           No hay elementos con ese filtro.
         </p>
@@ -631,9 +663,19 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                         <span className="text-[13px] font-bold leading-snug line-clamp-3">
                           {item.name}
                         </span>
-                        <span className="text-[11px] text-[#E3E6F7] leading-snug line-clamp-4">
+                        <span className="text-[11px] text-[#E3E6F7] leading-snug line-clamp-3">
                           {item.summary}
                         </span>
+                        {getTimelineUniqueImage(item.id) && (
+                          <div className="w-full h-[96px] rounded-[10px] overflow-hidden border border-white/20 bg-[#161B38] shrink-0">
+                            <img
+                              src={getTimelineUniqueImage(item.id)!}
+                              alt={item.name}
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        )}
                         <span className="text-[10.5px] text-[#B8BEDD] leading-tight line-clamp-2">
                           {item.geo.regionLabel}
                         </span>
@@ -666,13 +708,13 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
         >
           {/* Desktop alternating horizontal track */}
           <div
-            className="hidden sm:block relative h-[755px] min-w-full"
+            className="hidden sm:block relative h-[846px] min-w-full"
             style={{ width: `${tlItems.length * 125 + 170}px` }}
           >
             {/* Central thick dotted axis */}
             <div
               aria-hidden="true"
-              className="absolute left-2.5 right-2.5 top-[368px] h-[14px] rounded-full bg-[#3D4A8F]"
+              className="absolute left-2.5 right-2.5 top-[412px] h-[14px] rounded-full bg-[#3D4A8F]"
             >
               <div className="absolute left-2 right-2 top-[5px] border-t-4 border-dotted border-[#7C89D6]" />
             </div>
@@ -684,13 +726,14 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
               const dateLabel = item.period.split('(')[0].trim();
               const eraLabel = BASE_ATLAS_ERAS[getAtlasEraIndex(item.geo.era)]?.label ?? '';
               const ux = getAtlasEntryUxLabel(item);
+              const uniqueImg = getTimelineUniqueImage(item.id);
               const photos = customImagesStore
                 ? getEntryCustomImagesWithSource(customImagesStore, item)
                 : [];
               return (
                 <div
                   key={`${porFecha ? 'fecha' : activeGroup.id}-${item.id}`}
-                  className="absolute top-0 w-0 h-[755px]"
+                  className="absolute top-0 w-0 h-[846px]"
                   style={{ left: `${45 + i * 125}px` }}
                 >
                   {/* Stem */}
@@ -699,8 +742,8 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                     className="absolute -left-[2px] w-[4px] rounded"
                     style={{
                       backgroundColor: color,
-                      top: isUp ? '40px' : '393px',
-                      height: '317px',
+                      top: isUp ? '40px' : '437px',
+                      height: '361px',
                     }}
                   />
                   {/* Triangle tip */}
@@ -708,7 +751,7 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                     aria-hidden="true"
                     className="absolute -left-[8px] w-0 h-0 border-l-[8px] border-r-[8px] border-l-transparent border-r-transparent"
                     style={{
-                      top: isUp ? '28px' : '709px',
+                      top: isUp ? '28px' : '797px',
                       borderBottom: isUp ? `13px solid ${color}` : undefined,
                       borderTop: !isUp ? `13px solid ${color}` : undefined,
                     }}
@@ -719,7 +762,7 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                     className="absolute -left-[16px] w-[32px] h-[32px] rounded-full border-[3px] border-white grid place-items-center text-[11px] font-extrabold text-[#1F2547]"
                     style={{
                       backgroundColor: color,
-                      top: isUp ? '0px' : '720px',
+                      top: isUp ? '0px' : '808px',
                     }}
                   >
                     {String(i + 1).padStart(2, '0')}
@@ -730,7 +773,7 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                     tabIndex={-1}
                     aria-hidden="true"
                     onClick={() => handleSelectCard(item)}
-                    className="absolute -left-[18px] top-[357px] w-[36px] h-[36px] rounded-full border-[5px] bg-[#1F2547] cursor-pointer p-0 transition-transform hover:scale-110"
+                    className="absolute -left-[18px] top-[401px] w-[36px] h-[36px] rounded-full border-[5px] bg-[#1F2547] cursor-pointer p-0 transition-transform hover:scale-110"
                     style={{
                       borderColor: color,
                       transform: sel ? 'scale(1.25)' : undefined,
@@ -744,10 +787,10 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                     type="button"
                     aria-pressed={sel}
                     onClick={() => handleSelectCard(item)}
-                    className={`absolute left-[16px] w-[214px] h-[310px] text-left rounded-[14px] p-2 text-white cursor-pointer flex flex-col gap-1.5 overflow-hidden border-2 transition-all ${
+                    className={`absolute left-[16px] w-[214px] h-[354px] text-left rounded-[14px] p-2 text-white cursor-pointer flex flex-col gap-1.5 overflow-hidden border-2 transition-all ${
                       isUp
                         ? 'top-[38px] hover:-translate-y-1'
-                        : 'top-[398px] hover:translate-y-1'
+                        : 'top-[442px] hover:translate-y-1'
                     }`}
                     style={{
                       backgroundColor: hexToRgba(color, sel ? 0.24 : 0.09),
@@ -783,12 +826,25 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                     >
                       {dateLabel}
                     </span>
-                    <span className="text-[13px] font-bold leading-snug line-clamp-3 shrink-0">
+                    <span className="text-[13px] font-bold leading-snug line-clamp-2 shrink-0">
                       {item.name}
                     </span>
-                    <span className="text-[11px] text-[#E3E6F7] leading-snug line-clamp-6 shrink-0">
+                    <span className="text-[11px] text-[#E3E6F7] leading-snug line-clamp-3 shrink-0">
                       {item.summary}
                     </span>
+                    {uniqueImg && (
+                      <div
+                        className="w-full h-[108px] rounded-[10px] overflow-hidden border bg-[#161B38] shrink-0"
+                        style={{ borderColor: hexToRgba(color, 0.55) }}
+                      >
+                        <img
+                          src={uniqueImg}
+                          alt={item.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    )}
                     <span className="text-[10.5px] text-[#B8BEDD] leading-tight line-clamp-2 shrink-0">
                       {item.geo.regionLabel}
                       {!porFecha && eraLabel ? ` · ${eraLabel}` : ''}
@@ -851,6 +907,19 @@ export const VisualTimelineByEra: React.FC<VisualTimelineByEraProps> = ({
                     </span>
                     <span className="text-[13px] font-bold leading-snug">{item.name}</span>
                     <span className="text-[11px] text-[#E3E6F7] leading-snug">{item.summary}</span>
+                    {getTimelineUniqueImage(item.id) && (
+                      <div
+                        className="w-full h-[112px] rounded-[10px] overflow-hidden border bg-[#161B38]"
+                        style={{ borderColor: hexToRgba(color, 0.55) }}
+                      >
+                        <img
+                          src={getTimelineUniqueImage(item.id)!}
+                          alt={item.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    )}
                     <span className="text-[10.5px] text-[#B8BEDD]">
                       {item.geo.regionLabel}
                       {!porFecha && eraLabel ? ` · ${eraLabel}` : ''}

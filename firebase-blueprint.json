@@ -1,0 +1,415 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account profile isolating email PII from classroom records.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["estudiante", "profesor", "desarrollador"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Trusted administrator UID allowlist entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "note": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Classroom student progress record synced in real time across student, teacher, and developer views (no email/phone PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "parallel": { "type": "string", "maxLength": 40 },
+        "schedule": { "type": "string", "maxLength": 40 },
+        "avatarCharacter": { "type": "string", "maxLength": 60 },
+        "completedStoryIds": { "type": "array", "description": "Bounded list (max 200) of completed story IDs." },
+        "scenesReadIds": { "type": "array", "description": "Bounded list (max 500) of read scene IDs." },
+        "quizAttempts": { "type": "array", "description": "Bounded list (max 500) of inline scene quiz attempts." },
+        "gameResults": { "type": "array", "description": "Bounded list (max 500) of game score records." },
+        "history": { "type": "array", "description": "Bounded list (max 500) of chronological progress events." },
+        "relicFragments": { "type": "object", "description": "Map of storyId -> fragment indices array." },
+        "unlockedRelics": { "type": "array", "description": "Bounded list (max 100) of unlocked relic IDs." },
+        "surveys": { "type": "array", "description": "Bounded list (max 100) of mini student feedback surveys." },
+        "studySheets": { "type": "array", "description": "Bounded list (max 100) of unit study reflection notes." },
+        "lastActiveAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "name",
+        "parallel",
+        "avatarCharacter",
+        "completedStoryIds",
+        "scenesReadIds",
+        "quizAttempts",
+        "gameResults",
+        "history",
+        "lastActiveAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoryOverride": {
+      "title": "StoryOverride",
+      "description": "Developer/Teacher overrides for a topic story and its scenes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "scenes": { "type": "object", "description": "Map of sceneId -> scene override fields." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "published", "createdAt", "updatedAt"]
+    },
+    "CustomGame": {
+      "title": "CustomGame",
+      "description": "Interactive trivia, matching, or sequencing game created by teacher or developer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "kind": { "type": "string", "enum": ["trivia", "emparejar", "secuencia"] },
+        "unitId": { "type": "string", "enum": ["u3", "u4", "u5", "u6", "all"] },
+        "guideCharacter": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "enum": ["sistema", "desarrollador", "profesor"] },
+        "triviaItems": { "type": "array" },
+        "matchPairs": { "type": "array" },
+        "sequenceSteps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "published",
+        "title",
+        "description",
+        "kind",
+        "unitId",
+        "guideCharacter",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContentSetting": {
+      "title": "ContentSetting",
+      "description": "Shared lightweight media/glossary/video override map.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "entries": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "published", "entries", "createdAt", "updatedAt"]
+    },
+    "AcademicQuiz": {
+      "title": "AcademicQuiz",
+      "description": "Academic assessment quiz (pretest, postest, unit closing, or custom).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "category": { "type": "string", "enum": ["pretest", "postest", "unidad", "custom"] },
+        "unitId": { "type": "string", "enum": ["u3", "u4", "u5", "u6", "all"] },
+        "active": { "type": "boolean" },
+        "sourceRef": { "type": "string", "maxLength": 200 },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "published",
+        "title",
+        "subtitle",
+        "description",
+        "category",
+        "unitId",
+        "active",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ArcsItem": {
+      "title": "ArcsItem",
+      "description": "ARCS motivation survey item (Anexo G).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "published": { "type": "boolean" },
+        "number": { "type": "number" },
+        "dimension": { "type": "string", "enum": ["atencion", "relevancia", "confianza", "satisfaccion"] },
+        "prompt": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "published", "number", "dimension", "prompt", "active", "createdAt", "updatedAt"]
+    },
+    "QuizSubmission": {
+      "title": "QuizSubmission",
+      "description": "Completed student quiz submission with score, grade10, DAR/AAR/PAAR/NAAR level, and per-eje breakdown.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizTitle": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["pretest", "postest", "unidad", "custom"] },
+        "unitId": { "type": "string", "enum": ["u3", "u4", "u5", "u6", "all"] },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "parallel": { "type": "string", "maxLength": 40 },
+        "score": { "type": "number" },
+        "total": { "type": "number" },
+        "grade10": { "type": "number" },
+        "level": { "type": "string", "enum": ["DAR", "AAR", "PAAR", "NAAR"] },
+        "ejeScores": { "type": "object" },
+        "answers": { "type": "array" },
+        "durationSec": { "type": "number" },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "quizId",
+        "quizTitle",
+        "category",
+        "unitId",
+        "studentId",
+        "studentName",
+        "parallel",
+        "score",
+        "total",
+        "grade10",
+        "level",
+        "ejeScores",
+        "answers",
+        "completedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ArcsSubmission": {
+      "title": "ArcsSubmission",
+      "description": "Completed student ARCS motivation survey response.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "parallel": { "type": "string", "maxLength": 40 },
+        "phase": { "type": "string", "enum": ["pretest", "postest"] },
+        "unitId": { "type": "string", "enum": ["u3", "u4", "u5", "u6", "all"] },
+        "responses": { "type": "object" },
+        "dimensionTotals": { "type": "object" },
+        "dimensionAvgs": { "type": "object" },
+        "totalScore": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "globalAvg": { "type": "number" },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "studentId",
+        "studentName",
+        "parallel",
+        "phase",
+        "unitId",
+        "responses",
+        "dimensionTotals",
+        "dimensionAvgs",
+        "totalScore",
+        "maxScore",
+        "globalAvg",
+        "completedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ObservationRecord": {
+      "title": "ObservationRecord",
+      "description": "Teacher classroom observation record (Anexo F).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "dateWeek": { "type": "string", "maxLength": 80 },
+        "activityTitle": { "type": "string", "maxLength": 200 },
+        "platformUsed": { "type": "string", "maxLength": 120 },
+        "studentsPresent": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "indicators": { "type": "array" },
+        "disruptiveCount": { "type": "number" },
+        "technicalIncidents": { "type": "string", "maxLength": 1000 },
+        "usedOfflineContingency": { "type": "boolean" },
+        "generalNotes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "teacherName",
+        "dateWeek",
+        "activityTitle",
+        "platformUsed",
+        "studentsPresent",
+        "durationMin",
+        "indicators",
+        "disruptiveCount",
+        "technicalIncidents",
+        "usedOfflineContingency",
+        "generalNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LudicSessionRecord": {
+      "title": "LudicSessionRecord",
+      "description": "Teacher ludic activity session record (ERCA methodology).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityTitle": { "type": "string", "maxLength": 200 },
+        "weekDate": { "type": "string", "maxLength": 80 },
+        "dcd": { "type": "string", "maxLength": 500 },
+        "platformUrl": { "type": "string", "maxLength": 300 },
+        "durationMin": { "type": "number" },
+        "phaseExperience": { "type": "string", "maxLength": 1000 },
+        "phaseReflection": { "type": "string", "maxLength": 1000 },
+        "phaseConceptualization": { "type": "string", "maxLength": 1000 },
+        "phaseApplication": { "type": "string", "maxLength": 1000 },
+        "mediation": { "type": "string", "maxLength": 1000 },
+        "offlineContingency": { "type": "string", "maxLength": 1000 },
+        "firstAttemptHitsPct": { "type": "string", "maxLength": 40 },
+        "avgAttempts": { "type": "string", "maxLength": 40 },
+        "avgResponseSec": { "type": "string", "maxLength": 40 },
+        "hardestConceptFeedback": { "type": "string", "maxLength": 1000 },
+        "visualEvidenceRef": { "type": "string", "maxLength": 500 },
+        "studentsAchieved": { "type": "number" },
+        "improvements": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "activityTitle",
+        "weekDate",
+        "dcd",
+        "platformUrl",
+        "durationMin",
+        "phaseExperience",
+        "phaseReflection",
+        "phaseConceptualization",
+        "phaseApplication",
+        "mediation",
+        "offlineContingency",
+        "firstAttemptHitsPct",
+        "avgAttempts",
+        "avgResponseSec",
+        "hardestConceptFeedback",
+        "visualEvidenceRef",
+        "studentsAchieved",
+        "improvements",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user account profiles containing email PII, accessible only by owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "AdminEntry" },
+      "description": "Trusted administrator UID allowlist."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "StudentProfile" },
+      "description": "Classroom student profiles and learning progress synced in real time."
+    },
+    "/storyOverrides/{storyId}": {
+      "schema": { "$ref": "StoryOverride" },
+      "description": "Story and scene edits created by teacher/developer and reflected immediately to students."
+    },
+    "/customGames/{gameId}": {
+      "schema": { "$ref": "CustomGame" },
+      "description": "Custom trivia, matching, and sequence games."
+    },
+    "/contentSettings/{settingId}": {
+      "schema": { "$ref": "ContentSetting" },
+      "description": "Shared lightweight glossary image URL and scene video configuration overrides."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "AcademicQuiz" },
+      "description": "Academic quizzes (pretest, postest, unit closing, custom)."
+    },
+    "/arcsItems/{itemId}": {
+      "schema": { "$ref": "ArcsItem" },
+      "description": "ARCS motivation survey items."
+    },
+    "/quizSubmissions/{submissionId}": {
+      "schema": { "$ref": "QuizSubmission" },
+      "description": "Student quiz attempts and grades."
+    },
+    "/arcsSubmissions/{submissionId}": {
+      "schema": { "$ref": "ArcsSubmission" },
+      "description": "Student ARCS motivation survey submissions."
+    },
+    "/observations/{obsId}": {
+      "schema": { "$ref": "ObservationRecord" },
+      "description": "Teacher observation records (admin only)."
+    },
+    "/ludicSessions/{sessionId}": {
+      "schema": { "$ref": "LudicSessionRecord" },
+      "description": "Teacher ERCA ludic activity session records (admin only)."
+    }
+  }
+}

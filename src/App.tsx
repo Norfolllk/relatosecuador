@@ -83,6 +83,8 @@ import {
   loadAssessmentState,
   saveAssessmentState,
 } from './utils/assessmentStore';
+import { CloudSyncButton } from './components/CloudSyncButton';
+import { useFirestoreSync } from './utils/firestoreSync';
 
 type StudentTab = 'atlas' | 'atlas-timeline' | 'games' | 'assessments' | 'characters' | 'progress';
 
@@ -125,6 +127,13 @@ export default function App() {
   const [assessmentTargetQuizId, setAssessmentTargetQuizId] = useState<string | null>(null);
   const [assessmentTargetUnit, setAssessmentTargetUnit] = useState<UnitId | 'all'>('all');
   const [catalogOpen, setCatalogOpen] = useState(false);
+
+  const cloudSync = useFirestoreSync({
+    studio,
+    assessments,
+    setStudio,
+    setAssessments,
+  });
 
   useEffect(() => {
     hydrateImageOverrides();
@@ -1155,6 +1164,13 @@ export default function App() {
                 Exportar guion (.md)
               </button>
             )}
+            <CloudSyncButton
+              isCloudConnected={cloudSync.isCloudConnected}
+              isSyncing={cloudSync.isSyncing}
+              lastSyncedAt={cloudSync.lastSyncedAt}
+              syncError={cloudSync.syncError}
+              onSyncNow={cloudSync.pushAllLocalToCloud}
+            />
           </div>
         </div>
 

@@ -1,0 +1,590 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net — deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'alexander.garofalo.ag@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptNum(data, key, minVal, maxVal) {
+      return !(key in data) || ((data[key] is number) && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isOptList(data, key, maxLen) {
+      return !(key in data) || (data[key] is list && data[key].size() <= maxLen);
+    }
+
+    function isOptMap(data, key, maxLen) {
+      return !(key in data) || (data[key] is map && data[key].size() <= maxLen);
+    }
+
+    function isStrList(val, maxLen) {
+      return val is list && val.size() <= maxLen && (val.size() == 0 || val[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isStr(data.displayName, 1, 120)
+        && isStr(data.email, 3, 200)
+        && data.role in ['estudiante', 'profesor', 'desarrollador']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminEntry(data) {
+      return data.keys().hasAll(['uid', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'note', 'createdAt'])
+        && isValidId(data.uid)
+        && isOptStr(data, 'note', 200)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStudentProfile(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'name', 'parallel', 'avatarCharacter',
+          'completedStoryIds', 'scenesReadIds', 'quizAttempts',
+          'gameResults', 'history', 'lastActiveAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'parallel', 'schedule', 'avatarCharacter',
+          'completedStoryIds', 'scenesReadIds', 'quizAttempts',
+          'gameResults', 'history', 'relicFragments', 'unlockedRelics',
+          'surveys', 'studySheets', 'lastActiveAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && isStr(data.name, 1, 120)
+        && isStr(data.parallel, 1, 40)
+        && isOptStr(data, 'schedule', 40)
+        && isStr(data.avatarCharacter, 1, 60)
+        && isStrList(data.completedStoryIds, 200)
+        && isStrList(data.scenesReadIds, 500)
+        && (data.quizAttempts is list && data.quizAttempts.size() <= 500)
+        && (data.gameResults is list && data.gameResults.size() <= 500)
+        && (data.history is list && data.history.size() <= 500)
+        && isOptMap(data, 'relicFragments', 100)
+        && (!( 'unlockedRelics' in data ) || isStrList(data.unlockedRelics, 100))
+        && isOptList(data, 'surveys', 100)
+        && isOptList(data, 'studySheets', 100)
+        && isStr(data.lastActiveAt, 1, 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStoryOverride(data) {
+      return data.keys().hasAll(['id', 'authorUid', 'published', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'authorUid', 'published', 'title', 'subtitle', 'summary', 'coverImage', 'scenes', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && isOptStr(data, 'title', 200)
+        && isOptStr(data, 'subtitle', 300)
+        && isOptStr(data, 'summary', 1000)
+        && isOptStr(data, 'coverImage', 500)
+        && isOptMap(data, 'scenes', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomGame(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'published', 'title', 'description',
+          'kind', 'unitId', 'guideCharacter', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'published', 'title', 'description',
+          'kind', 'unitId', 'guideCharacter', 'createdBy',
+          'triviaItems', 'matchPairs', 'sequenceSteps', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && isStr(data.title, 1, 200)
+        && isStr(data.description, 0, 1000)
+        && data.kind in ['trivia', 'emparejar', 'secuencia']
+        && data.unitId in ['u3', 'u4', 'u5', 'u6', 'all']
+        && isStr(data.guideCharacter, 1, 60)
+        && data.createdBy in ['sistema', 'desarrollador', 'profesor']
+        && isOptList(data, 'triviaItems', 50)
+        && isOptList(data, 'matchPairs', 50)
+        && isOptList(data, 'sequenceSteps', 50)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidContentSetting(data) {
+      return data.keys().hasAll(['id', 'authorUid', 'published', 'entries', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'authorUid', 'published', 'entries', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && (data.entries is map && data.entries.size() <= 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAcademicQuiz(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'published', 'title', 'subtitle', 'description',
+          'category', 'unitId', 'active', 'questions', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'published', 'title', 'subtitle', 'description',
+          'category', 'unitId', 'active', 'sourceRef', 'questions', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && isStr(data.title, 1, 200)
+        && isStr(data.subtitle, 0, 300)
+        && isStr(data.description, 0, 1500)
+        && data.category in ['pretest', 'postest', 'unidad', 'custom']
+        && data.unitId in ['u3', 'u4', 'u5', 'u6', 'all']
+        && data.active is bool
+        && isOptStr(data, 'sourceRef', 200)
+        && (data.questions is list && data.questions.size() <= 60)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidArcsItem(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'published', 'number', 'dimension', 'prompt', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'published', 'number', 'dimension', 'prompt', 'active', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && data.published is bool
+        && (data.number is number && data.number >= 1 && data.number <= 100)
+        && data.dimension in ['atencion', 'relevancia', 'confianza', 'satisfaccion']
+        && isStr(data.prompt, 1, 500)
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuizSubmission(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'quizId', 'quizTitle', 'category', 'unitId',
+          'studentId', 'studentName', 'parallel', 'score', 'total', 'grade10',
+          'level', 'ejeScores', 'answers', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'quizId', 'quizTitle', 'category', 'unitId',
+          'studentId', 'studentName', 'parallel', 'score', 'total', 'grade10',
+          'level', 'ejeScores', 'answers', 'durationSec', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && isValidId(data.quizId)
+        && isStr(data.quizTitle, 1, 200)
+        && data.category in ['pretest', 'postest', 'unidad', 'custom']
+        && data.unitId in ['u3', 'u4', 'u5', 'u6', 'all']
+        && isValidId(data.studentId)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.parallel, 1, 40)
+        && (data.score is number && data.score >= 0 && data.score <= 200)
+        && (data.total is number && data.total >= 1 && data.total <= 200)
+        && (data.grade10 is number && data.grade10 >= 0 && data.grade10 <= 10)
+        && data.level in ['DAR', 'AAR', 'PAAR', 'NAAR']
+        && (data.ejeScores is map && data.ejeScores.size() <= 10)
+        && (data.answers is list && data.answers.size() <= 200)
+        && isOptNum(data, 'durationSec', 0, 86400)
+        && isStr(data.completedAt, 1, 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidArcsSubmission(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'studentId', 'studentName', 'parallel', 'phase', 'unitId',
+          'responses', 'dimensionTotals', 'dimensionAvgs', 'totalScore', 'maxScore',
+          'globalAvg', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'studentId', 'studentName', 'parallel', 'phase', 'unitId',
+          'responses', 'dimensionTotals', 'dimensionAvgs', 'totalScore', 'maxScore',
+          'globalAvg', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && isValidId(data.studentId)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.parallel, 1, 40)
+        && data.phase in ['pretest', 'postest']
+        && data.unitId in ['u3', 'u4', 'u5', 'u6', 'all']
+        && (data.responses is map && data.responses.size() <= 100)
+        && (data.dimensionTotals is map && data.dimensionTotals.size() <= 10)
+        && (data.dimensionAvgs is map && data.dimensionAvgs.size() <= 10)
+        && (data.totalScore is number && data.totalScore >= 0 && data.totalScore <= 300)
+        && (data.maxScore is number && data.maxScore >= 1 && data.maxScore <= 300)
+        && (data.globalAvg is number && data.globalAvg >= 0 && data.globalAvg <= 5)
+        && isStr(data.completedAt, 1, 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidObservationRecord(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'teacherName', 'dateWeek', 'activityTitle', 'platformUsed',
+          'studentsPresent', 'durationMin', 'indicators', 'disruptiveCount',
+          'technicalIncidents', 'usedOfflineContingency', 'generalNotes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'teacherName', 'dateWeek', 'activityTitle', 'platformUsed',
+          'studentsPresent', 'durationMin', 'indicators', 'disruptiveCount',
+          'technicalIncidents', 'usedOfflineContingency', 'generalNotes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && isStr(data.teacherName, 1, 120)
+        && isStr(data.dateWeek, 1, 80)
+        && isStr(data.activityTitle, 1, 200)
+        && isStr(data.platformUsed, 1, 120)
+        && (data.studentsPresent is number && data.studentsPresent >= 0 && data.studentsPresent <= 500)
+        && (data.durationMin is number && data.durationMin >= 0 && data.durationMin <= 600)
+        && (data.indicators is list && data.indicators.size() <= 50)
+        && (data.disruptiveCount is number && data.disruptiveCount >= 0 && data.disruptiveCount <= 500)
+        && isStr(data.technicalIncidents, 0, 1000)
+        && data.usedOfflineContingency is bool
+        && isStr(data.generalNotes, 0, 2000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLudicSessionRecord(data) {
+      return data.keys().hasAll([
+          'id', 'authorUid', 'activityTitle', 'weekDate', 'dcd', 'platformUrl', 'durationMin',
+          'phaseExperience', 'phaseReflection', 'phaseConceptualization', 'phaseApplication',
+          'mediation', 'offlineContingency', 'firstAttemptHitsPct', 'avgAttempts', 'avgResponseSec',
+          'hardestConceptFeedback', 'visualEvidenceRef', 'studentsAchieved', 'improvements',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorUid', 'activityTitle', 'weekDate', 'dcd', 'platformUrl', 'durationMin',
+          'phaseExperience', 'phaseReflection', 'phaseConceptualization', 'phaseApplication',
+          'mediation', 'offlineContingency', 'firstAttemptHitsPct', 'avgAttempts', 'avgResponseSec',
+          'hardestConceptFeedback', 'visualEvidenceRef', 'studentsAchieved', 'improvements',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.authorUid)
+        && isStr(data.activityTitle, 1, 200)
+        && isStr(data.weekDate, 1, 80)
+        && isStr(data.dcd, 0, 500)
+        && isStr(data.platformUrl, 0, 300)
+        && (data.durationMin is number && data.durationMin >= 0 && data.durationMin <= 600)
+        && isStr(data.phaseExperience, 0, 1000)
+        && isStr(data.phaseReflection, 0, 1000)
+        && isStr(data.phaseConceptualization, 0, 1000)
+        && isStr(data.phaseApplication, 0, 1000)
+        && isStr(data.mediation, 0, 1000)
+        && isStr(data.offlineContingency, 0, 1000)
+        && isStr(data.firstAttemptHitsPct, 0, 40)
+        && isStr(data.avgAttempts, 0, 40)
+        && isStr(data.avgResponseSec, 0, 40)
+        && isStr(data.hardestConceptFeedback, 0, 1000)
+        && isStr(data.visualEvidenceRef, 0, 500)
+        && (data.studentsAchieved is number && data.studentsAchieved >= 0 && data.studentsAchieved <= 500)
+        && isStr(data.improvements, 0, 1000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Private PII user profiles
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedEmail() && isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().role == 'estudiante' || isAdmin());
+      allow update: if isVerifiedEmail() && isValidId(userId) && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'role', 'updatedAt'])) ||
+          (isOwner(userId) && incoming().role == existing().role && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Trusted admins registry
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) && isValidAdminEntry(incoming()) && incoming().uid == userId && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Classroom student progress records
+    match /students/{studentId} {
+      allow get: if isValidId(studentId) && isVerifiedEmail() && (isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isVerifiedEmail() && isValidId(studentId) && isValidStudentProfile(incoming())
+        && incoming().id == studentId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedEmail() && isValidId(studentId) && isValidStudentProfile(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'parallel', 'schedule', 'avatarCharacter',
+            'completedStoryIds', 'scenesReadIds', 'quizAttempts',
+            'gameResults', 'history', 'relicFragments', 'unlockedRelics',
+            'surveys', 'studySheets', 'lastActiveAt', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(studentId) && isAdmin();
+    }
+
+    // Shared curriculum story overrides
+    match /storyOverrides/{storyId} {
+      allow get: if isValidId(storyId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(storyId) && isValidStoryOverride(incoming())
+        && incoming().id == storyId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(storyId) && isValidStoryOverride(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'title', 'subtitle', 'summary', 'coverImage', 'scenes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(storyId) && isAdmin();
+    }
+
+    // Shared custom games
+    match /customGames/{gameId} {
+      allow get: if isValidId(gameId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(gameId) && isValidCustomGame(incoming())
+        && incoming().id == gameId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(gameId) && isValidCustomGame(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'title', 'description', 'kind', 'unitId', 'guideCharacter',
+          'createdBy', 'triviaItems', 'matchPairs', 'sequenceSteps', 'updatedAt'
+        ]);
+      allow delete: if isValidId(gameId) && isAdmin();
+    }
+
+    // Shared lightweight content settings (glossary URL overrides, scene video configs)
+    match /contentSettings/{settingId} {
+      allow get: if isValidId(settingId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(settingId) && isValidContentSetting(incoming())
+        && incoming().id == settingId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(settingId) && isValidContentSetting(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['published', 'entries', 'updatedAt']);
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // Academic quizzes
+    match /quizzes/{quizId} {
+      allow get: if isValidId(quizId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(quizId) && isValidAcademicQuiz(incoming())
+        && incoming().id == quizId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(quizId) && isValidAcademicQuiz(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'title', 'subtitle', 'description', 'category',
+          'unitId', 'active', 'sourceRef', 'questions', 'updatedAt'
+        ]);
+      allow delete: if isValidId(quizId) && isAdmin();
+    }
+
+    // ARCS motivation survey items
+    match /arcsItems/{itemId} {
+      allow get: if isValidId(itemId) && isVerifiedEmail() && (isAdmin() || existing().published == true);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.published == true);
+      allow create: if isAdmin() && isValidId(itemId) && isValidArcsItem(incoming())
+        && incoming().id == itemId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(itemId) && isValidArcsItem(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'published', 'number', 'dimension', 'prompt', 'active', 'updatedAt'
+        ]);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // Quiz submissions (immutable for students after creation)
+    match /quizSubmissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isVerifiedEmail() && (isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isVerifiedEmail() && isValidId(submissionId) && isValidQuizSubmission(incoming())
+        && incoming().id == submissionId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && exists(/databases/$(database)/documents/students/$(incoming().studentId))) ||
+          (incoming().ownerUid == request.auth.uid && get(/databases/$(database)/documents/students/$(incoming().studentId)).data.ownerUid == request.auth.uid)
+        );
+      allow update: if isAdmin() && isValidId(submissionId) && isValidQuizSubmission(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'quizTitle', 'score', 'total', 'grade10', 'level', 'ejeScores', 'answers', 'durationSec', 'updatedAt'
+        ]);
+      allow delete: if isValidId(submissionId) && isAdmin();
+    }
+
+    // ARCS survey submissions (immutable for students after creation)
+    match /arcsSubmissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isVerifiedEmail() && (isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isVerifiedEmail() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isVerifiedEmail() && isValidId(submissionId) && isValidArcsSubmission(incoming())
+        && incoming().id == submissionId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && exists(/databases/$(database)/documents/students/$(incoming().studentId))) ||
+          (incoming().ownerUid == request.auth.uid && get(/databases/$(database)/documents/students/$(incoming().studentId)).data.ownerUid == request.auth.uid)
+        );
+      allow update: if isAdmin() && isValidId(submissionId) && isValidArcsSubmission(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'responses', 'dimensionTotals', 'dimensionAvgs', 'totalScore', 'maxScore', 'globalAvg', 'updatedAt'
+        ]);
+      allow delete: if isValidId(submissionId) && isAdmin();
+    }
+
+    // Teacher observation records (admin only)
+    match /observations/{obsId} {
+      allow get: if isValidId(obsId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(obsId) && isValidObservationRecord(incoming())
+        && incoming().id == obsId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(obsId) && isValidObservationRecord(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'teacherName', 'dateWeek', 'activityTitle', 'platformUsed', 'studentsPresent',
+          'durationMin', 'indicators', 'disruptiveCount', 'technicalIncidents',
+          'usedOfflineContingency', 'generalNotes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(obsId) && isAdmin();
+    }
+
+    // Teacher ERCA ludic session records (admin only)
+    match /ludicSessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(sessionId) && isValidLudicSessionRecord(incoming())
+        && incoming().id == sessionId
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(sessionId) && isValidLudicSessionRecord(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'activityTitle', 'weekDate', 'dcd', 'platformUrl', 'durationMin',
+          'phaseExperience', 'phaseReflection', 'phaseConceptualization', 'phaseApplication',
+          'mediation', 'offlineContingency', 'firstAttemptHitsPct', 'avgAttempts', 'avgResponseSec',
+          'hardestConceptFeedback', 'visualEvidenceRef', 'studentsAchieved', 'improvements', 'updatedAt'
+        ]);
+      allow delete: if isValidId(sessionId) && isAdmin();
+    }
+  }
+}
