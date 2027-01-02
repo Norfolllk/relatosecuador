@@ -1,0 +1,3687 @@
+{
+  "id": "galeria",
+  "title": "Galería editorial 16:9 · Archivo Origen",
+  "description": "Galería editorial luminosa con colecciones visuales horizontales 16:9 en acuarela y tinta sepia. Independiente y al mismo nivel que mediateca/ y mapa-3d/.",
+  "entryUrl": "/assets/galeria/index.html",
+  "apiEndpoint": "/api/galeria/manifest",
+  "firestoreCollections": [
+    "galleryItems"
+  ],
+  "bundles": [
+    {
+      "file": "index-BqvcfLo2.css",
+      "url": "/assets/galeria/assets/index-BqvcfLo2.css",
+      "type": "stylesheet"
+    },
+    {
+      "file": "index-zJDYsP1z.js",
+      "url": "/assets/galeria/assets/index-zJDYsP1z.js",
+      "type": "module"
+    }
+  ],
+  "collections": [
+    {
+      "name": "h",
+      "count": 6
+    },
+    {
+      "name": "reel",
+      "count": 6
+    },
+    {
+      "name": "s101",
+      "count": 6
+    },
+    {
+      "name": "s102",
+      "count": 6
+    },
+    {
+      "name": "s103",
+      "count": 6
+    },
+    {
+      "name": "s104",
+      "count": 6
+    },
+    {
+      "name": "s105",
+      "count": 7
+    },
+    {
+      "name": "s106",
+      "count": 6
+    },
+    {
+      "name": "s107",
+      "count": 7
+    },
+    {
+      "name": "s108",
+      "count": 6
+    },
+    {
+      "name": "s109",
+      "count": 6
+    },
+    {
+      "name": "s11",
+      "count": 3
+    },
+    {
+      "name": "s110",
+      "count": 5
+    },
+    {
+      "name": "s12",
+      "count": 3
+    },
+    {
+      "name": "s13",
+      "count": 3
+    },
+    {
+      "name": "s14",
+      "count": 3
+    },
+    {
+      "name": "s15",
+      "count": 3
+    },
+    {
+      "name": "s21",
+      "count": 4
+    },
+    {
+      "name": "s22",
+      "count": 4
+    },
+    {
+      "name": "s23",
+      "count": 4
+    },
+    {
+      "name": "s24",
+      "count": 4
+    },
+    {
+      "name": "s25",
+      "count": 4
+    },
+    {
+      "name": "s31",
+      "count": 4
+    },
+    {
+      "name": "s32",
+      "count": 4
+    },
+    {
+      "name": "s33",
+      "count": 4
+    },
+    {
+      "name": "s34",
+      "count": 4
+    },
+    {
+      "name": "s35",
+      "count": 4
+    },
+    {
+      "name": "s51",
+      "count": 4
+    },
+    {
+      "name": "s52",
+      "count": 4
+    },
+    {
+      "name": "s53",
+      "count": 4
+    },
+    {
+      "name": "s61",
+      "count": 4
+    },
+    {
+      "name": "s62",
+      "count": 4
+    },
+    {
+      "name": "s63",
+      "count": 4
+    },
+    {
+      "name": "s71",
+      "count": 3
+    },
+    {
+      "name": "s710",
+      "count": 3
+    },
+    {
+      "name": "s711",
+      "count": 3
+    },
+    {
+      "name": "s712",
+      "count": 3
+    },
+    {
+      "name": "s72",
+      "count": 3
+    },
+    {
+      "name": "s73",
+      "count": 3
+    },
+    {
+      "name": "s74",
+      "count": 3
+    },
+    {
+      "name": "s75",
+      "count": 3
+    },
+    {
+      "name": "s76",
+      "count": 3
+    },
+    {
+      "name": "s77",
+      "count": 3
+    },
+    {
+      "name": "s78",
+      "count": 3
+    },
+    {
+      "name": "s79",
+      "count": 3
+    },
+    {
+      "name": "s80",
+      "count": 3
+    },
+    {
+      "name": "s81",
+      "count": 3
+    },
+    {
+      "name": "s82",
+      "count": 3
+    },
+    {
+      "name": "s83",
+      "count": 3
+    },
+    {
+      "name": "s84",
+      "count": 3
+    },
+    {
+      "name": "s85",
+      "count": 3
+    },
+    {
+      "name": "s86",
+      "count": 3
+    },
+    {
+      "name": "s87",
+      "count": 3
+    },
+    {
+      "name": "s88",
+      "count": 3
+    },
+    {
+      "name": "s89",
+      "count": 3
+    },
+    {
+      "name": "s90",
+      "count": 3
+    },
+    {
+      "name": "s91",
+      "count": 3
+    },
+    {
+      "name": "s92",
+      "count": 3
+    },
+    {
+      "name": "s93",
+      "count": 3
+    },
+    {
+      "name": "s94",
+      "count": 3
+    },
+    {
+      "name": "s95",
+      "count": 3
+    },
+    {
+      "name": "s96",
+      "count": 3
+    },
+    {
+      "name": "s97",
+      "count": 3
+    },
+    {
+      "name": "s98",
+      "count": 3
+    },
+    {
+      "name": "s99",
+      "count": 3
+    },
+    {
+      "name": "v10",
+      "count": 138
+    },
+    {
+      "name": "v11",
+      "count": 18
+    },
+    {
+      "name": "v12",
+      "count": 80
+    }
+  ],
+  "total": 484,
+  "items": [
+    {
+      "n": 1,
+      "collection": "h",
+      "file": "h_1_1_nomadas_campamento_1798119231055.jpg",
+      "url": "/assets/galeria/src/assets/images/h_1_1_nomadas_campamento_1798119231055.jpg",
+      "title": "H 1 1 nomadas campamento"
+    },
+    {
+      "n": 2,
+      "collection": "h",
+      "file": "h_1_2_mujeres_semillas_1798119230128.jpg",
+      "url": "/assets/galeria/src/assets/images/h_1_2_mujeres_semillas_1798119230128.jpg",
+      "title": "H 1 2 mujeres semillas"
+    },
+    {
+      "n": 3,
+      "collection": "h",
+      "file": "h_1_3_maiz_ceramica_1798119229771.jpg",
+      "url": "/assets/galeria/src/assets/images/h_1_3_maiz_ceramica_1798119229771.jpg",
+      "title": "H 1 3 maiz ceramica"
+    },
+    {
+      "n": 4,
+      "collection": "h",
+      "file": "h_1_4_conuco_selva_1798119230503.jpg",
+      "url": "/assets/galeria/src/assets/images/h_1_4_conuco_selva_1798119230503.jpg",
+      "title": "H 1 4 conuco selva"
+    },
+    {
+      "n": 5,
+      "collection": "h",
+      "file": "h_1_5_camellones_guayas_1798119230980.jpg",
+      "url": "/assets/galeria/src/assets/images/h_1_5_camellones_guayas_1798119230980.jpg",
+      "title": "H 1 5 camellones guayas"
+    },
+    {
+      "n": 6,
+      "collection": "h",
+      "file": "h_1_5_terrazas_andinas_1798119231089.jpg",
+      "url": "/assets/galeria/src/assets/images/h_1_5_terrazas_andinas_1798119231089.jpg",
+      "title": "H 1 5 terrazas andinas"
+    },
+    {
+      "n": 7,
+      "collection": "reel",
+      "file": "reel_berries_gathering_1798118751589.jpg",
+      "url": "/assets/galeria/src/assets/images/reel_berries_gathering_1798118751589.jpg",
+      "title": "Reel berries gathering"
+    },
+    {
+      "n": 8,
+      "collection": "reel",
+      "file": "reel_forest_canopy_trail_1798118753810.jpg",
+      "url": "/assets/galeria/src/assets/images/reel_forest_canopy_trail_1798118753810.jpg",
+      "title": "Reel forest canopy trail"
+    },
+    {
+      "n": 9,
+      "collection": "reel",
+      "file": "reel_hearth_campfire_1798118749879.jpg",
+      "url": "/assets/galeria/src/assets/images/reel_hearth_campfire_1798118749879.jpg",
+      "title": "Reel hearth campfire"
+    },
+    {
+      "n": 10,
+      "collection": "reel",
+      "file": "reel_mountain_lookout_1798118751078.jpg",
+      "url": "/assets/galeria/src/assets/images/reel_mountain_lookout_1798118751078.jpg",
+      "title": "Reel mountain lookout"
+    },
+    {
+      "n": 11,
+      "collection": "reel",
+      "file": "reel_river_crossing_1798118750800.jpg",
+      "url": "/assets/galeria/src/assets/images/reel_river_crossing_1798118750800.jpg",
+      "title": "Reel river crossing"
+    },
+    {
+      "n": 12,
+      "collection": "reel",
+      "file": "reel_stone_tools_craft_1798118752810.jpg",
+      "url": "/assets/galeria/src/assets/images/reel_stone_tools_craft_1798118752810.jpg",
+      "title": "Reel stone tools craft"
+    },
+    {
+      "n": 13,
+      "collection": "s101",
+      "file": "s101_aldeas_estables_1798344884174.jpg",
+      "url": "/assets/galeria/src/assets/images/s101_aldeas_estables_1798344884174.jpg",
+      "title": "S101 aldeas estables"
+    },
+    {
+      "n": 14,
+      "collection": "s101",
+      "file": "s101_bandas_nomadas_1798344880737.jpg",
+      "url": "/assets/galeria/src/assets/images/s101_bandas_nomadas_1798344880737.jpg",
+      "title": "S101 bandas nomadas"
+    },
+    {
+      "n": 15,
+      "collection": "s101",
+      "file": "s101_cestas_barro_1798344884608.jpg",
+      "url": "/assets/galeria/src/assets/images/s101_cestas_barro_1798344884608.jpg",
+      "title": "S101 cestas barro"
+    },
+    {
+      "n": 16,
+      "collection": "s101",
+      "file": "s101_maiz_ceramica_1798344883906.jpg",
+      "url": "/assets/galeria/src/assets/images/s101_maiz_ceramica_1798344883906.jpg",
+      "title": "S101 maiz ceramica"
+    },
+    {
+      "n": 17,
+      "collection": "s101",
+      "file": "s101_observacion_semillas_1798344881272.jpg",
+      "url": "/assets/galeria/src/assets/images/s101_observacion_semillas_1798344881272.jpg",
+      "title": "S101 observacion semillas"
+    },
+    {
+      "n": 18,
+      "collection": "s101",
+      "file": "s101_semisedentarismo_1798344881801.jpg",
+      "url": "/assets/galeria/src/assets/images/s101_semisedentarismo_1798344881801.jpg",
+      "title": "S101 semisedentarismo"
+    },
+    {
+      "n": 19,
+      "collection": "s102",
+      "file": "s102_domesticacion_trueque_1798345101304.jpg",
+      "url": "/assets/galeria/src/assets/images/s102_domesticacion_trueque_1798345101304.jpg",
+      "title": "S102 domesticacion trueque"
+    },
+    {
+      "n": 20,
+      "collection": "s102",
+      "file": "s102_fibras_telas_1798345102992.jpg",
+      "url": "/assets/galeria/src/assets/images/s102_fibras_telas_1798345102992.jpg",
+      "title": "S102 fibras telas"
+    },
+    {
+      "n": 21,
+      "collection": "s102",
+      "file": "s102_hogar_figurilla_1798345099740.jpg",
+      "url": "/assets/galeria/src/assets/images/s102_hogar_figurilla_1798345099740.jpg",
+      "title": "S102 hogar figurilla"
+    },
+    {
+      "n": 22,
+      "collection": "s102",
+      "file": "s102_horno_brunido_1798345099019.jpg",
+      "url": "/assets/galeria/src/assets/images/s102_horno_brunido_1798345099019.jpg",
+      "title": "S102 horno brunido"
+    },
+    {
+      "n": 23,
+      "collection": "s102",
+      "file": "s102_maiz_metate_silo_1798345098071.jpg",
+      "url": "/assets/galeria/src/assets/images/s102_maiz_metate_silo_1798345098071.jpg",
+      "title": "S102 maiz metate silo"
+    },
+    {
+      "n": 24,
+      "collection": "s102",
+      "file": "s102_spondylus_trueque_1798345103323.jpg",
+      "url": "/assets/galeria/src/assets/images/s102_spondylus_trueque_1798345103323.jpg",
+      "title": "S102 spondylus trueque"
+    },
+    {
+      "n": 25,
+      "collection": "s103",
+      "file": "s103_camellones_terrazas_1798345297129.jpg",
+      "url": "/assets/galeria/src/assets/images/s103_camellones_terrazas_1798345297129.jpg",
+      "title": "S103 camellones terrazas"
+    },
+    {
+      "n": 26,
+      "collection": "s103",
+      "file": "s103_conuco_milpa_1798345294415.jpg",
+      "url": "/assets/galeria/src/assets/images/s103_conuco_milpa_1798345294415.jpg",
+      "title": "S103 conuco milpa"
+    },
+    {
+      "n": 27,
+      "collection": "s103",
+      "file": "s103_oficios_chaman_1798345294251.jpg",
+      "url": "/assets/galeria/src/assets/images/s103_oficios_chaman_1798345294251.jpg",
+      "title": "S103 oficios chaman"
+    },
+    {
+      "n": 28,
+      "collection": "s103",
+      "file": "s103_quito_la_victoria_1798345297874.jpg",
+      "url": "/assets/galeria/src/assets/images/s103_quito_la_victoria_1798345297874.jpg",
+      "title": "S103 quito la victoria"
+    },
+    {
+      "n": 29,
+      "collection": "s103",
+      "file": "s103_regalos_malentendidos_1798345298882.jpg",
+      "url": "/assets/galeria/src/assets/images/s103_regalos_malentendidos_1798345298882.jpg",
+      "title": "S103 regalos malentendidos"
+    },
+    {
+      "n": 30,
+      "collection": "s103",
+      "file": "s103_yahuarcocha_resistencia_1798345298122.jpg",
+      "url": "/assets/galeria/src/assets/images/s103_yahuarcocha_resistencia_1798345298122.jpg",
+      "title": "S103 yahuarcocha resistencia"
+    },
+    {
+      "n": 31,
+      "collection": "s104",
+      "file": "s104_aconcagua_ofrenda_1798345561295.jpg",
+      "url": "/assets/galeria/src/assets/images/s104_aconcagua_ofrenda_1798345561295.jpg",
+      "title": "S104 aconcagua ofrenda"
+    },
+    {
+      "n": 32,
+      "collection": "s104",
+      "file": "s104_atahualpa_huascar_1798345563163.jpg",
+      "url": "/assets/galeria/src/assets/images/s104_atahualpa_huascar_1798345563163.jpg",
+      "title": "S104 atahualpa huascar"
+    },
+    {
+      "n": 33,
+      "collection": "s104",
+      "file": "s104_bloques_petroleros_1798345565151.jpg",
+      "url": "/assets/galeria/src/assets/images/s104_bloques_petroleros_1798345565151.jpg",
+      "title": "S104 bloques petroleros"
+    },
+    {
+      "n": 34,
+      "collection": "s104",
+      "file": "s104_lucy_fosil_1798345564795.jpg",
+      "url": "/assets/galeria/src/assets/images/s104_lucy_fosil_1798345564795.jpg",
+      "title": "S104 lucy fosil"
+    },
+    {
+      "n": 35,
+      "collection": "s104",
+      "file": "s104_sistema_mitmaj_1798345561568.jpg",
+      "url": "/assets/galeria/src/assets/images/s104_sistema_mitmaj_1798345561568.jpg",
+      "title": "S104 sistema mitmaj"
+    },
+    {
+      "n": 36,
+      "collection": "s104",
+      "file": "s104_udo_oberem_1798345563993.jpg",
+      "url": "/assets/galeria/src/assets/images/s104_udo_oberem_1798345563993.jpg",
+      "title": "S104 udo oberem"
+    },
+    {
+      "n": 37,
+      "collection": "s105",
+      "file": "s105_kioto_manglar_1798345761366.jpg",
+      "url": "/assets/galeria/src/assets/images/s105_kioto_manglar_1798345761366.jpg",
+      "title": "S105 kioto manglar"
+    },
+    {
+      "n": 38,
+      "collection": "s105",
+      "file": "s105_kioto_manglar_clean_1798405214636.jpg",
+      "url": "/assets/galeria/src/assets/images/s105_kioto_manglar_clean_1798405214636.jpg",
+      "title": "S105 kioto manglar clean"
+    },
+    {
+      "n": 39,
+      "collection": "s105",
+      "file": "s105_ley_galapagos_1798345761934.jpg",
+      "url": "/assets/galeria/src/assets/images/s105_ley_galapagos_1798345761934.jpg",
+      "title": "S105 ley galapagos"
+    },
+    {
+      "n": 40,
+      "collection": "s105",
+      "file": "s105_movilidad_remesas_1798345763270.jpg",
+      "url": "/assets/galeria/src/assets/images/s105_movilidad_remesas_1798345763270.jpg",
+      "title": "S105 movilidad remesas"
+    },
+    {
+      "n": 41,
+      "collection": "s105",
+      "file": "s105_region_amazonica_1798345765241.jpg",
+      "url": "/assets/galeria/src/assets/images/s105_region_amazonica_1798345765241.jpg",
+      "title": "S105 region amazonica"
+    },
+    {
+      "n": 42,
+      "collection": "s105",
+      "file": "s105_retroceso_glaciar_1798345768028.jpg",
+      "url": "/assets/galeria/src/assets/images/s105_retroceso_glaciar_1798345768028.jpg",
+      "title": "S105 retroceso glaciar"
+    },
+    {
+      "n": 43,
+      "collection": "s105",
+      "file": "s105_verano_incendios_1798345764961.jpg",
+      "url": "/assets/galeria/src/assets/images/s105_verano_incendios_1798345764961.jpg",
+      "title": "S105 verano incendios"
+    },
+    {
+      "n": 44,
+      "collection": "s106",
+      "file": "s106_chacra_amazonica_1798345949755.jpg",
+      "url": "/assets/galeria/src/assets/images/s106_chacra_amazonica_1798345949755.jpg",
+      "title": "S106 chacra amazonica"
+    },
+    {
+      "n": 45,
+      "collection": "s106",
+      "file": "s106_estacion_darwin_1798345946735.jpg",
+      "url": "/assets/galeria/src/assets/images/s106_estacion_darwin_1798345946735.jpg",
+      "title": "S106 estacion darwin"
+    },
+    {
+      "n": 46,
+      "collection": "s106",
+      "file": "s106_rios_amazonicos_1798345946353.jpg",
+      "url": "/assets/galeria/src/assets/images/s106_rios_amazonicos_1798345946353.jpg",
+      "title": "S106 rios amazonicos"
+    },
+    {
+      "n": 47,
+      "collection": "s106",
+      "file": "s106_turismo_galapagos_1798345948938.jpg",
+      "url": "/assets/galeria/src/assets/images/s106_turismo_galapagos_1798345948938.jpg",
+      "title": "S106 turismo galapagos"
+    },
+    {
+      "n": 48,
+      "collection": "s106",
+      "file": "s106_vertientes_ecuador_1798345948455.jpg",
+      "url": "/assets/galeria/src/assets/images/s106_vertientes_ecuador_1798345948455.jpg",
+      "title": "S106 vertientes ecuador"
+    },
+    {
+      "n": 49,
+      "collection": "s106",
+      "file": "s106_wolf_el_junco_1798345946473.jpg",
+      "url": "/assets/galeria/src/assets/images/s106_wolf_el_junco_1798345946473.jpg",
+      "title": "S106 wolf el junco"
+    },
+    {
+      "n": 50,
+      "collection": "s107",
+      "file": "s107_derrame_deforestacion_amazonia_1798388646177.jpg",
+      "url": "/assets/galeria/src/assets/images/s107_derrame_deforestacion_amazonia_1798388646177.jpg",
+      "title": "S107 derrame deforestacion amazonia"
+    },
+    {
+      "n": 51,
+      "collection": "s107",
+      "file": "s107_galapagos_sobrecarga_1798388647525.jpg",
+      "url": "/assets/galeria/src/assets/images/s107_galapagos_sobrecarga_1798388647525.jpg",
+      "title": "S107 galapagos sobrecarga"
+    },
+    {
+      "n": 52,
+      "collection": "s107",
+      "file": "s107_pesca_artesanal_1798346116053.jpg",
+      "url": "/assets/galeria/src/assets/images/s107_pesca_artesanal_1798346116053.jpg",
+      "title": "S107 pesca artesanal"
+    },
+    {
+      "n": 53,
+      "collection": "s107",
+      "file": "s107_plan_ceniza_volcanica_1798346118029.jpg",
+      "url": "/assets/galeria/src/assets/images/s107_plan_ceniza_volcanica_1798346118029.jpg",
+      "title": "S107 plan ceniza volcanica"
+    },
+    {
+      "n": 54,
+      "collection": "s107",
+      "file": "s107_snap_areas_clean_1798405213487.jpg",
+      "url": "/assets/galeria/src/assets/images/s107_snap_areas_clean_1798405213487.jpg",
+      "title": "S107 snap areas clean"
+    },
+    {
+      "n": 55,
+      "collection": "s107",
+      "file": "s107_snap_areas_protegidas_1798346116101.jpg",
+      "url": "/assets/galeria/src/assets/images/s107_snap_areas_protegidas_1798346116101.jpg",
+      "title": "S107 snap areas protegidas"
+    },
+    {
+      "n": 56,
+      "collection": "s107",
+      "file": "s107_tala_crecimiento_urbano_1798388646426.jpg",
+      "url": "/assets/galeria/src/assets/images/s107_tala_crecimiento_urbano_1798388646426.jpg",
+      "title": "S107 tala crecimiento urbano"
+    },
+    {
+      "n": 57,
+      "collection": "s108",
+      "file": "s108_clima_aguas_inundacion_1798388802993.jpg",
+      "url": "/assets/galeria/src/assets/images/s108_clima_aguas_inundacion_1798388802993.jpg",
+      "title": "S108 clima aguas inundacion"
+    },
+    {
+      "n": 58,
+      "collection": "s108",
+      "file": "s108_fiestas_provincias_1798388649846.jpg",
+      "url": "/assets/galeria/src/assets/images/s108_fiestas_provincias_1798388649846.jpg",
+      "title": "S108 fiestas provincias"
+    },
+    {
+      "n": 59,
+      "collection": "s108",
+      "file": "s108_habitos_cotidianos_nrdc_1798388805728.jpg",
+      "url": "/assets/galeria/src/assets/images/s108_habitos_cotidianos_nrdc_1798388805728.jpg",
+      "title": "S108 habitos cotidianos nrdc"
+    },
+    {
+      "n": 60,
+      "collection": "s108",
+      "file": "s108_impacto_cuatro_cuadros_1798388805336.jpg",
+      "url": "/assets/galeria/src/assets/images/s108_impacto_cuatro_cuadros_1798388805336.jpg",
+      "title": "S108 impacto cuatro cuadros"
+    },
+    {
+      "n": 61,
+      "collection": "s108",
+      "file": "s108_origenes_diversos_1798388649148.jpg",
+      "url": "/assets/galeria/src/assets/images/s108_origenes_diversos_1798388649148.jpg",
+      "title": "S108 origenes diversos"
+    },
+    {
+      "n": 62,
+      "collection": "s108",
+      "file": "s108_poblacion_regiones_1798388649508.jpg",
+      "url": "/assets/galeria/src/assets/images/s108_poblacion_regiones_1798388649508.jpg",
+      "title": "S108 poblacion regiones"
+    },
+    {
+      "n": 63,
+      "collection": "s109",
+      "file": "s109_fragilidad_cuatro_regiones_1798389285078.jpg",
+      "url": "/assets/galeria/src/assets/images/s109_fragilidad_cuatro_regiones_1798389285078.jpg",
+      "title": "S109 fragilidad cuatro regiones"
+    },
+    {
+      "n": 64,
+      "collection": "s109",
+      "file": "s109_interculturalidad_ronda_1798388805807.jpg",
+      "url": "/assets/galeria/src/assets/images/s109_interculturalidad_ronda_1798388805807.jpg",
+      "title": "S109 interculturalidad ronda"
+    },
+    {
+      "n": 65,
+      "collection": "s109",
+      "file": "s109_lluvias_desfasadas_1798388806997.jpg",
+      "url": "/assets/galeria/src/assets/images/s109_lluvias_desfasadas_1798388806997.jpg",
+      "title": "S109 lluvias desfasadas"
+    },
+    {
+      "n": 66,
+      "collection": "s109",
+      "file": "s109_pisos_climaticos_el_nino_1798388806492.jpg",
+      "url": "/assets/galeria/src/assets/images/s109_pisos_climaticos_el_nino_1798388806492.jpg",
+      "title": "S109 pisos climaticos el nino"
+    },
+    {
+      "n": 67,
+      "collection": "s109",
+      "file": "s109_prevencion_volcanica_mochila_1798389283245.jpg",
+      "url": "/assets/galeria/src/assets/images/s109_prevencion_volcanica_mochila_1798389283245.jpg",
+      "title": "S109 prevencion volcanica mochila"
+    },
+    {
+      "n": 68,
+      "collection": "s109",
+      "file": "s109_seis_reglas_visitante_1798389288433.jpg",
+      "url": "/assets/galeria/src/assets/images/s109_seis_reglas_visitante_1798389288433.jpg",
+      "title": "S109 seis reglas visitante"
+    },
+    {
+      "n": 69,
+      "collection": "s110",
+      "file": "s110_censo_nacional_inec_1798389287406.jpg",
+      "url": "/assets/galeria/src/assets/images/s110_censo_nacional_inec_1798389287406.jpg",
+      "title": "S110 censo nacional inec"
+    },
+    {
+      "n": 70,
+      "collection": "s110",
+      "file": "s110_diversidad_sabores_fiestas_1798389287950.jpg",
+      "url": "/assets/galeria/src/assets/images/s110_diversidad_sabores_fiestas_1798389287950.jpg",
+      "title": "S110 diversidad sabores fiestas"
+    },
+    {
+      "n": 71,
+      "collection": "s110",
+      "file": "s110_invernadero_vs_calentamiento_1798389288447.jpg",
+      "url": "/assets/galeria/src/assets/images/s110_invernadero_vs_calentamiento_1798389288447.jpg",
+      "title": "S110 invernadero vs calentamiento"
+    },
+    {
+      "n": 72,
+      "collection": "s110",
+      "file": "s110_reciclaje_escolar_telas_1798405212052.jpg",
+      "url": "/assets/galeria/src/assets/images/s110_reciclaje_escolar_telas_1798405212052.jpg",
+      "title": "S110 reciclaje escolar telas"
+    },
+    {
+      "n": 73,
+      "collection": "s110",
+      "file": "s110_riesgos_salud_reciclaje_1798405212753.jpg",
+      "url": "/assets/galeria/src/assets/images/s110_riesgos_salud_reciclaje_1798405212753.jpg",
+      "title": "S110 riesgos salud reciclaje"
+    },
+    {
+      "n": 74,
+      "collection": "s11",
+      "file": "s11_camino_valle_1798120149834.jpg",
+      "url": "/assets/galeria/src/assets/images/s11_camino_valle_1798120149834.jpg",
+      "title": "S11 camino valle"
+    },
+    {
+      "n": 75,
+      "collection": "s11",
+      "file": "s11_caza_pesca_1798120149013.jpg",
+      "url": "/assets/galeria/src/assets/images/s11_caza_pesca_1798120149013.jpg",
+      "title": "S11 caza pesca"
+    },
+    {
+      "n": 76,
+      "collection": "s11",
+      "file": "s11_consejo_v2_1798120183615.jpg",
+      "url": "/assets/galeria/src/assets/images/s11_consejo_v2_1798120183615.jpg",
+      "title": "S11 consejo v2"
+    },
+    {
+      "n": 77,
+      "collection": "s12",
+      "file": "s12_brote_asombro_1798120151739.jpg",
+      "url": "/assets/galeria/src/assets/images/s12_brote_asombro_1798120151739.jpg",
+      "title": "S12 brote asombro"
+    },
+    {
+      "n": 78,
+      "collection": "s12",
+      "file": "s12_corral_animales_1798120153424.jpg",
+      "url": "/assets/galeria/src/assets/images/s12_corral_animales_1798120153424.jpg",
+      "title": "S12 corral animales"
+    },
+    {
+      "n": 79,
+      "collection": "s12",
+      "file": "s12_huerto_cosecha_1798120151213.jpg",
+      "url": "/assets/galeria/src/assets/images/s12_huerto_cosecha_1798120151213.jpg",
+      "title": "S12 huerto cosecha"
+    },
+    {
+      "n": 80,
+      "collection": "s13",
+      "file": "s13_mazorcas_v2_1798120222198.jpg",
+      "url": "/assets/galeria/src/assets/images/s13_mazorcas_v2_1798120222198.jpg",
+      "title": "S13 mazorcas v2"
+    },
+    {
+      "n": 81,
+      "collection": "s13",
+      "file": "s13_plantas_pradera_1798120184347.jpg",
+      "url": "/assets/galeria/src/assets/images/s13_plantas_pradera_1798120184347.jpg",
+      "title": "S13 plantas pradera"
+    },
+    {
+      "n": 82,
+      "collection": "s13",
+      "file": "s13_plaza_trueque_1798120193631.jpg",
+      "url": "/assets/galeria/src/assets/images/s13_plaza_trueque_1798120193631.jpg",
+      "title": "S13 plaza trueque"
+    },
+    {
+      "n": 83,
+      "collection": "s14",
+      "file": "s14_hojarasca_suelo_1798120189084.jpg",
+      "url": "/assets/galeria/src/assets/images/s14_hojarasca_suelo_1798120189084.jpg",
+      "title": "S14 hojarasca suelo"
+    },
+    {
+      "n": 84,
+      "collection": "s14",
+      "file": "s14_milpa_valle_1798120189040.jpg",
+      "url": "/assets/galeria/src/assets/images/s14_milpa_valle_1798120189040.jpg",
+      "title": "S14 milpa valle"
+    },
+    {
+      "n": 85,
+      "collection": "s14",
+      "file": "s14_rotacion_parcelas_1798120190577.jpg",
+      "url": "/assets/galeria/src/assets/images/s14_rotacion_parcelas_1798120190577.jpg",
+      "title": "S14 rotacion parcelas"
+    },
+    {
+      "n": 86,
+      "collection": "s15",
+      "file": "s15_camellones_canales_1798120221775.jpg",
+      "url": "/assets/galeria/src/assets/images/s15_camellones_canales_1798120221775.jpg",
+      "title": "S15 camellones canales"
+    },
+    {
+      "n": 87,
+      "collection": "s15",
+      "file": "s15_excavacion_guayas_1798120221715.jpg",
+      "url": "/assets/galeria/src/assets/images/s15_excavacion_guayas_1798120221715.jpg",
+      "title": "S15 excavacion guayas"
+    },
+    {
+      "n": 88,
+      "collection": "s15",
+      "file": "s15_panoramica_terrazas_1798120223273.jpg",
+      "url": "/assets/galeria/src/assets/images/s15_panoramica_terrazas_1798120223273.jpg",
+      "title": "S15 panoramica terrazas"
+    },
+    {
+      "n": 89,
+      "collection": "s21",
+      "file": "s21_aldea_estable_1798119659098.jpg",
+      "url": "/assets/galeria/src/assets/images/s21_aldea_estable_1798119659098.jpg",
+      "title": "S21 aldea estable"
+    },
+    {
+      "n": 90,
+      "collection": "s21",
+      "file": "s21_brote_semillas_1798119657757.jpg",
+      "url": "/assets/galeria/src/assets/images/s21_brote_semillas_1798119657757.jpg",
+      "title": "S21 brote semillas"
+    },
+    {
+      "n": 91,
+      "collection": "s21",
+      "file": "s21_regreso_laguna_1798119657622.jpg",
+      "url": "/assets/galeria/src/assets/images/s21_regreso_laguna_1798119657622.jpg",
+      "title": "S21 regreso laguna"
+    },
+    {
+      "n": 92,
+      "collection": "s21",
+      "file": "s21_surcos_agua_1798119658551.jpg",
+      "url": "/assets/galeria/src/assets/images/s21_surcos_agua_1798119658551.jpg",
+      "title": "S21 surcos agua"
+    },
+    {
+      "n": 93,
+      "collection": "s22",
+      "file": "s22_amantes_sumpa_1798119680870.jpg",
+      "url": "/assets/galeria/src/assets/images/s22_amantes_sumpa_1798119680870.jpg",
+      "title": "S22 amantes sumpa"
+    },
+    {
+      "n": 94,
+      "collection": "s22",
+      "file": "s22_asentamiento_costa_1798119679911.jpg",
+      "url": "/assets/galeria/src/assets/images/s22_asentamiento_costa_1798119679911.jpg",
+      "title": "S22 asentamiento costa"
+    },
+    {
+      "n": 95,
+      "collection": "s22",
+      "file": "s22_pesca_playa_1798119679700.jpg",
+      "url": "/assets/galeria/src/assets/images/s22_pesca_playa_1798119679700.jpg",
+      "title": "S22 pesca playa"
+    },
+    {
+      "n": 96,
+      "collection": "s22",
+      "file": "s22_ritual_sumpa_1798119682573.jpg",
+      "url": "/assets/galeria/src/assets/images/s22_ritual_sumpa_1798119682573.jpg",
+      "title": "S22 ritual sumpa"
+    },
+    {
+      "n": 97,
+      "collection": "s23",
+      "file": "s23_chorrera_v2_1798119721087.jpg",
+      "url": "/assets/galeria/src/assets/images/s23_chorrera_v2_1798119721087.jpg",
+      "title": "S23 chorrera v2"
+    },
+    {
+      "n": 98,
+      "collection": "s23",
+      "file": "s23_intercambio_litoral_sierra_1798119703277.jpg",
+      "url": "/assets/galeria/src/assets/images/s23_intercambio_litoral_sierra_1798119703277.jpg",
+      "title": "S23 intercambio litoral sierra"
+    },
+    {
+      "n": 99,
+      "collection": "s23",
+      "file": "s23_machalilla_botellas_1798119700650.jpg",
+      "url": "/assets/galeria/src/assets/images/s23_machalilla_botellas_1798119700650.jpg",
+      "title": "S23 machalilla botellas"
+    },
+    {
+      "n": 100,
+      "collection": "s23",
+      "file": "s23_venus_valdivia_1798119700267.jpg",
+      "url": "/assets/galeria/src/assets/images/s23_venus_valdivia_1798119700267.jpg",
+      "title": "S23 venus valdivia"
+    },
+    {
+      "n": 101,
+      "collection": "s24",
+      "file": "s24_camino_herradura_1798119725658.jpg",
+      "url": "/assets/galeria/src/assets/images/s24_camino_herradura_1798119725658.jpg",
+      "title": "S24 camino herradura"
+    },
+    {
+      "n": 102,
+      "collection": "s24",
+      "file": "s24_granja_comunitaria_1798119724148.jpg",
+      "url": "/assets/galeria/src/assets/images/s24_granja_comunitaria_1798119724148.jpg",
+      "title": "S24 granja comunitaria"
+    },
+    {
+      "n": 103,
+      "collection": "s24",
+      "file": "s24_mercado_v2_1798119748325.jpg",
+      "url": "/assets/galeria/src/assets/images/s24_mercado_v2_1798119748325.jpg",
+      "title": "S24 mercado v2"
+    },
+    {
+      "n": 104,
+      "collection": "s24",
+      "file": "s24_rebanos_andinos_1798119726595.jpg",
+      "url": "/assets/galeria/src/assets/images/s24_rebanos_andinos_1798119726595.jpg",
+      "title": "S24 rebanos andinos"
+    },
+    {
+      "n": 105,
+      "collection": "s25",
+      "file": "s25_carpa_lucy_1798119750099.jpg",
+      "url": "/assets/galeria/src/assets/images/s25_carpa_lucy_1798119750099.jpg",
+      "title": "S25 carpa lucy"
+    },
+    {
+      "n": 106,
+      "collection": "s25",
+      "file": "s25_hadar_excavacion_1798119749024.jpg",
+      "url": "/assets/galeria/src/assets/images/s25_hadar_excavacion_1798119749024.jpg",
+      "title": "S25 hadar excavacion"
+    },
+    {
+      "n": 107,
+      "collection": "s25",
+      "file": "s25_lucy_sabana_1798119751945.jpg",
+      "url": "/assets/galeria/src/assets/images/s25_lucy_sabana_1798119751945.jpg",
+      "title": "S25 lucy sabana"
+    },
+    {
+      "n": 108,
+      "collection": "s25",
+      "file": "s25_manos_piedra_semillas_1798119751063.jpg",
+      "url": "/assets/galeria/src/assets/images/s25_manos_piedra_semillas_1798119751063.jpg",
+      "title": "S25 manos piedra semillas"
+    },
+    {
+      "n": 109,
+      "collection": "s31",
+      "file": "s31_cordilleras_volcanes_1798120520314.jpg",
+      "url": "/assets/galeria/src/assets/images/s31_cordilleras_volcanes_1798120520314.jpg",
+      "title": "S31 cordilleras volcanes"
+    },
+    {
+      "n": 110,
+      "collection": "s31",
+      "file": "s31_llanura_ceibos_1798120521178.jpg",
+      "url": "/assets/galeria/src/assets/images/s31_llanura_ceibos_1798120521178.jpg",
+      "title": "S31 llanura ceibos"
+    },
+    {
+      "n": 111,
+      "collection": "s31",
+      "file": "s31_manto_verde_1798120519906.jpg",
+      "url": "/assets/galeria/src/assets/images/s31_manto_verde_1798120519906.jpg",
+      "title": "S31 manto verde"
+    },
+    {
+      "n": 112,
+      "collection": "s31",
+      "file": "s31_valles_alto_oriente_1798120521537.jpg",
+      "url": "/assets/galeria/src/assets/images/s31_valles_alto_oriente_1798120521537.jpg",
+      "title": "S31 valles alto oriente"
+    },
+    {
+      "n": 113,
+      "collection": "s32",
+      "file": "s32_lagunas_cuyabeno_1798120560142.jpg",
+      "url": "/assets/galeria/src/assets/images/s32_lagunas_cuyabeno_1798120560142.jpg",
+      "title": "S32 lagunas cuyabeno"
+    },
+    {
+      "n": 114,
+      "collection": "s32",
+      "file": "s32_rio_napo_1798120522738.jpg",
+      "url": "/assets/galeria/src/assets/images/s32_rio_napo_1798120522738.jpg",
+      "title": "S32 rio napo"
+    },
+    {
+      "n": 115,
+      "collection": "s32",
+      "file": "s32_rio_pastaza_1798120558149.jpg",
+      "url": "/assets/galeria/src/assets/images/s32_rio_pastaza_1798120558149.jpg",
+      "title": "S32 rio pastaza"
+    },
+    {
+      "n": 116,
+      "collection": "s32",
+      "file": "s32_rio_santiago_1798120559063.jpg",
+      "url": "/assets/galeria/src/assets/images/s32_rio_santiago_1798120559063.jpg",
+      "title": "S32 rio santiago"
+    },
+    {
+      "n": 117,
+      "collection": "s33",
+      "file": "s33_cafe_vainilla_1798120561158.jpg",
+      "url": "/assets/galeria/src/assets/images/s33_cafe_vainilla_1798120561158.jpg",
+      "title": "S33 cafe vainilla"
+    },
+    {
+      "n": 118,
+      "collection": "s33",
+      "file": "s33_chacra_cacao_1798120560187.jpg",
+      "url": "/assets/galeria/src/assets/images/s33_chacra_cacao_1798120560187.jpg",
+      "title": "S33 chacra cacao"
+    },
+    {
+      "n": 119,
+      "collection": "s33",
+      "file": "s33_guayusa_medicina_1798120562610.jpg",
+      "url": "/assets/galeria/src/assets/images/s33_guayusa_medicina_1798120562610.jpg",
+      "title": "S33 guayusa medicina"
+    },
+    {
+      "n": 120,
+      "collection": "s33",
+      "file": "s33_pesca_artesanal_1798120563582.jpg",
+      "url": "/assets/galeria/src/assets/images/s33_pesca_artesanal_1798120563582.jpg",
+      "title": "S33 pesca artesanal"
+    },
+    {
+      "n": 121,
+      "collection": "s34",
+      "file": "s34_alerta_rio_1798120607434.jpg",
+      "url": "/assets/galeria/src/assets/images/s34_alerta_rio_1798120607434.jpg",
+      "title": "S34 alerta rio"
+    },
+    {
+      "n": 122,
+      "collection": "s34",
+      "file": "s34_estacion_petrolera_1798120600102.jpg",
+      "url": "/assets/galeria/src/assets/images/s34_estacion_petrolera_1798120600102.jpg",
+      "title": "S34 estacion petrolera"
+    },
+    {
+      "n": 123,
+      "collection": "s34",
+      "file": "s34_monitoreo_ambiental_1798120601511.jpg",
+      "url": "/assets/galeria/src/assets/images/s34_monitoreo_ambiental_1798120601511.jpg",
+      "title": "S34 monitoreo ambiental"
+    },
+    {
+      "n": 124,
+      "collection": "s34",
+      "file": "s34_subsuelo_petroleo_1798120598652.jpg",
+      "url": "/assets/galeria/src/assets/images/s34_subsuelo_petroleo_1798120598652.jpg",
+      "title": "S34 subsuelo petroleo"
+    },
+    {
+      "n": 125,
+      "collection": "s35",
+      "file": "s35_quichua_zaparo_1798120649968.jpg",
+      "url": "/assets/galeria/src/assets/images/s35_quichua_zaparo_1798120649968.jpg",
+      "title": "S35 quichua zaparo"
+    },
+    {
+      "n": 126,
+      "collection": "s35",
+      "file": "s35_selva_intangible_1798120649444.jpg",
+      "url": "/assets/galeria/src/assets/images/s35_selva_intangible_1798120649444.jpg",
+      "title": "S35 selva intangible"
+    },
+    {
+      "n": 127,
+      "collection": "s35",
+      "file": "s35_shuar_achuar_1798120648490.jpg",
+      "url": "/assets/galeria/src/assets/images/s35_shuar_achuar_1798120648490.jpg",
+      "title": "S35 shuar achuar"
+    },
+    {
+      "n": 128,
+      "collection": "s35",
+      "file": "s35_siona_secoya_cofan_1798120647951.jpg",
+      "url": "/assets/galeria/src/assets/images/s35_siona_secoya_cofan_1798120647951.jpg",
+      "title": "S35 siona secoya cofan"
+    },
+    {
+      "n": 129,
+      "collection": "s51",
+      "file": "s51_campo_ciudad_1798121099660.jpg",
+      "url": "/assets/galeria/src/assets/images/s51_campo_ciudad_1798121099660.jpg",
+      "title": "S51 campo ciudad"
+    },
+    {
+      "n": 130,
+      "collection": "s51",
+      "file": "s51_mapa_ecuador_1798121099063.jpg",
+      "url": "/assets/galeria/src/assets/images/s51_mapa_ecuador_1798121099063.jpg",
+      "title": "S51 mapa ecuador"
+    },
+    {
+      "n": 131,
+      "collection": "s51",
+      "file": "s51_paramo_agua_1798121099043.jpg",
+      "url": "/assets/galeria/src/assets/images/s51_paramo_agua_1798121099043.jpg",
+      "title": "S51 paramo agua"
+    },
+    {
+      "n": 132,
+      "collection": "s51",
+      "file": "s51_sendero_v2_1798121124334.jpg",
+      "url": "/assets/galeria/src/assets/images/s51_sendero_v2_1798121124334.jpg",
+      "title": "S51 sendero v2"
+    },
+    {
+      "n": 133,
+      "collection": "s52",
+      "file": "s52_condor_antisana_1798121123825.jpg",
+      "url": "/assets/galeria/src/assets/images/s52_condor_antisana_1798121123825.jpg",
+      "title": "S52 condor antisana"
+    },
+    {
+      "n": 134,
+      "collection": "s52",
+      "file": "s52_guardaparques_frailejones_1798121127671.jpg",
+      "url": "/assets/galeria/src/assets/images/s52_guardaparques_frailejones_1798121127671.jpg",
+      "title": "S52 guardaparques frailejones"
+    },
+    {
+      "n": 135,
+      "collection": "s52",
+      "file": "s52_manglares_cayapas_1798121125821.jpg",
+      "url": "/assets/galeria/src/assets/images/s52_manglares_cayapas_1798121125821.jpg",
+      "title": "S52 manglares cayapas"
+    },
+    {
+      "n": 136,
+      "collection": "s52",
+      "file": "s52_oso_anteojos_1798121125173.jpg",
+      "url": "/assets/galeria/src/assets/images/s52_oso_anteojos_1798121125173.jpg",
+      "title": "S52 oso anteojos"
+    },
+    {
+      "n": 137,
+      "collection": "s53",
+      "file": "s53_bosque_protector_1798121146755.jpg",
+      "url": "/assets/galeria/src/assets/images/s53_bosque_protector_1798121146755.jpg",
+      "title": "S53 bosque protector"
+    },
+    {
+      "n": 138,
+      "collection": "s53",
+      "file": "s53_parque_cotopaxi_1798336699258.jpg",
+      "url": "/assets/galeria/src/assets/images/s53_parque_cotopaxi_1798336699258.jpg",
+      "title": "S53 parque cotopaxi"
+    },
+    {
+      "n": 139,
+      "collection": "s53",
+      "file": "s53_parque_machalilla_1798336699302.jpg",
+      "url": "/assets/galeria/src/assets/images/s53_parque_machalilla_1798336699302.jpg",
+      "title": "S53 parque machalilla"
+    },
+    {
+      "n": 140,
+      "collection": "s53",
+      "file": "s53_parque_yasuni_1798336698580.jpg",
+      "url": "/assets/galeria/src/assets/images/s53_parque_yasuni_1798336698580.jpg",
+      "title": "S53 parque yasuni"
+    },
+    {
+      "n": 141,
+      "collection": "s61",
+      "file": "s61_aldea_prospera_1798194181315.jpg",
+      "url": "/assets/galeria/src/assets/images/s61_aldea_prospera_1798194181315.jpg",
+      "title": "S61 aldea prospera"
+    },
+    {
+      "n": 142,
+      "collection": "s61",
+      "file": "s61_casas_bahareque_1798194178141.jpg",
+      "url": "/assets/galeria/src/assets/images/s61_casas_bahareque_1798194178141.jpg",
+      "title": "S61 casas bahareque"
+    },
+    {
+      "n": 143,
+      "collection": "s61",
+      "file": "s61_minga_campo_1798194179984.jpg",
+      "url": "/assets/galeria/src/assets/images/s61_minga_campo_1798194179984.jpg",
+      "title": "S61 minga campo"
+    },
+    {
+      "n": 144,
+      "collection": "s61",
+      "file": "s61_patio_corral_1798194179788.jpg",
+      "url": "/assets/galeria/src/assets/images/s61_patio_corral_1798194179788.jpg",
+      "title": "S61 patio corral"
+    },
+    {
+      "n": 145,
+      "collection": "s62",
+      "file": "s62_andes_lluvia_1798194182026.jpg",
+      "url": "/assets/galeria/src/assets/images/s62_andes_lluvia_1798194182026.jpg",
+      "title": "S62 andes lluvia"
+    },
+    {
+      "n": 146,
+      "collection": "s62",
+      "file": "s62_corrientes_pacifico_1798196553207.jpg",
+      "url": "/assets/galeria/src/assets/images/s62_corrientes_pacifico_1798196553207.jpg",
+      "title": "S62 corrientes pacifico"
+    },
+    {
+      "n": 147,
+      "collection": "s62",
+      "file": "s62_cuencas_guayas_amazonia_1798194182904.jpg",
+      "url": "/assets/galeria/src/assets/images/s62_cuencas_guayas_amazonia_1798194182904.jpg",
+      "title": "S62 cuencas guayas amazonia"
+    },
+    {
+      "n": 148,
+      "collection": "s62",
+      "file": "s62_mosaico_cultivos_1798196556975.jpg",
+      "url": "/assets/galeria/src/assets/images/s62_mosaico_cultivos_1798196556975.jpg",
+      "title": "S62 mosaico cultivos"
+    },
+    {
+      "n": 149,
+      "collection": "s63",
+      "file": "s63_real_alto_alfareria_1798336695738.jpg",
+      "url": "/assets/galeria/src/assets/images/s63_real_alto_alfareria_1798336695738.jpg",
+      "title": "S63 real alto alfareria"
+    },
+    {
+      "n": 150,
+      "collection": "s63",
+      "file": "s63_real_alto_fiestas_1798336695321.jpg",
+      "url": "/assets/galeria/src/assets/images/s63_real_alto_fiestas_1798336695321.jpg",
+      "title": "S63 real alto fiestas"
+    },
+    {
+      "n": 151,
+      "collection": "s63",
+      "file": "s63_real_alto_herradura_1798196557853.jpg",
+      "url": "/assets/galeria/src/assets/images/s63_real_alto_herradura_1798196557853.jpg",
+      "title": "S63 real alto herradura"
+    },
+    {
+      "n": 152,
+      "collection": "s63",
+      "file": "s63_real_alto_osario_1798336696621.jpg",
+      "url": "/assets/galeria/src/assets/images/s63_real_alto_osario_1798336696621.jpg",
+      "title": "S63 real alto osario"
+    },
+    {
+      "n": 153,
+      "collection": "s710",
+      "file": "s710_cajamarca_isometrica_1798196240930.jpg",
+      "url": "/assets/galeria/src/assets/images/s710_cajamarca_isometrica_1798196240930.jpg",
+      "title": "S710 cajamarca isometrica"
+    },
+    {
+      "n": 154,
+      "collection": "s710",
+      "file": "s710_cajamarca_mapa_1798196240784.jpg",
+      "url": "/assets/galeria/src/assets/images/s710_cajamarca_mapa_1798196240784.jpg",
+      "title": "S710 cajamarca mapa"
+    },
+    {
+      "n": 155,
+      "collection": "s710",
+      "file": "s710_cajamarca_suelo_1798196241407.jpg",
+      "url": "/assets/galeria/src/assets/images/s710_cajamarca_suelo_1798196241407.jpg",
+      "title": "S710 cajamarca suelo"
+    },
+    {
+      "n": 156,
+      "collection": "s711",
+      "file": "s711_illescas_isometrica_1798196382780.jpg",
+      "url": "/assets/galeria/src/assets/images/s711_illescas_isometrica_1798196382780.jpg",
+      "title": "S711 illescas isometrica"
+    },
+    {
+      "n": 157,
+      "collection": "s711",
+      "file": "s711_illescas_mapa_1798196381359.jpg",
+      "url": "/assets/galeria/src/assets/images/s711_illescas_mapa_1798196381359.jpg",
+      "title": "S711 illescas mapa"
+    },
+    {
+      "n": 158,
+      "collection": "s711",
+      "file": "s711_illescas_suelo_1798196385056.jpg",
+      "url": "/assets/galeria/src/assets/images/s711_illescas_suelo_1798196385056.jpg",
+      "title": "S711 illescas suelo"
+    },
+    {
+      "n": 159,
+      "collection": "s712",
+      "file": "s712_ferrocarril_isometrica_1798196387774.jpg",
+      "url": "/assets/galeria/src/assets/images/s712_ferrocarril_isometrica_1798196387774.jpg",
+      "title": "S712 ferrocarril isometrica"
+    },
+    {
+      "n": 160,
+      "collection": "s712",
+      "file": "s712_ferrocarril_mapa_v3_1798336466244.jpg",
+      "url": "/assets/galeria/src/assets/images/s712_ferrocarril_mapa_v3_1798336466244.jpg",
+      "title": "S712 ferrocarril mapa v3"
+    },
+    {
+      "n": 161,
+      "collection": "s712",
+      "file": "s712_ferrocarril_suelo_1798196388335.jpg",
+      "url": "/assets/galeria/src/assets/images/s712_ferrocarril_suelo_1798196388335.jpg",
+      "title": "S712 ferrocarril suelo"
+    },
+    {
+      "n": 162,
+      "collection": "s71",
+      "file": "s71_caranqui_isometrica_1798194990411.jpg",
+      "url": "/assets/galeria/src/assets/images/s71_caranqui_isometrica_1798194990411.jpg",
+      "title": "S71 caranqui isometrica"
+    },
+    {
+      "n": 163,
+      "collection": "s71",
+      "file": "s71_caranqui_mapa_1798194988803.jpg",
+      "url": "/assets/galeria/src/assets/images/s71_caranqui_mapa_1798194988803.jpg",
+      "title": "S71 caranqui mapa"
+    },
+    {
+      "n": 164,
+      "collection": "s71",
+      "file": "s71_caranqui_suelo_1798194991873.jpg",
+      "url": "/assets/galeria/src/assets/images/s71_caranqui_suelo_1798194991873.jpg",
+      "title": "S71 caranqui suelo"
+    },
+    {
+      "n": 165,
+      "collection": "s72",
+      "file": "s72_callo_isometrica_1798194995787.jpg",
+      "url": "/assets/galeria/src/assets/images/s72_callo_isometrica_1798194995787.jpg",
+      "title": "S72 callo isometrica"
+    },
+    {
+      "n": 166,
+      "collection": "s72",
+      "file": "s72_callo_mapa_1798194995076.jpg",
+      "url": "/assets/galeria/src/assets/images/s72_callo_mapa_1798194995076.jpg",
+      "title": "S72 callo mapa"
+    },
+    {
+      "n": 167,
+      "collection": "s72",
+      "file": "s72_callo_suelo_1798194996865.jpg",
+      "url": "/assets/galeria/src/assets/images/s72_callo_suelo_1798194996865.jpg",
+      "title": "S72 callo suelo"
+    },
+    {
+      "n": 168,
+      "collection": "s73",
+      "file": "s73_ingapirca_isometrica_1798195265709.jpg",
+      "url": "/assets/galeria/src/assets/images/s73_ingapirca_isometrica_1798195265709.jpg",
+      "title": "S73 ingapirca isometrica"
+    },
+    {
+      "n": 169,
+      "collection": "s73",
+      "file": "s73_ingapirca_mapa_1798195263343.jpg",
+      "url": "/assets/galeria/src/assets/images/s73_ingapirca_mapa_1798195263343.jpg",
+      "title": "S73 ingapirca mapa"
+    },
+    {
+      "n": 170,
+      "collection": "s73",
+      "file": "s73_ingapirca_suelo_1798195267917.jpg",
+      "url": "/assets/galeria/src/assets/images/s73_ingapirca_suelo_1798195267917.jpg",
+      "title": "S73 ingapirca suelo"
+    },
+    {
+      "n": 171,
+      "collection": "s74",
+      "file": "s74_tomebamba_isometrica_v2_1798195543166.jpg",
+      "url": "/assets/galeria/src/assets/images/s74_tomebamba_isometrica_v2_1798195543166.jpg",
+      "title": "S74 tomebamba isometrica v2"
+    },
+    {
+      "n": 172,
+      "collection": "s74",
+      "file": "s74_tomebamba_mapa_v2_1798195542193.jpg",
+      "url": "/assets/galeria/src/assets/images/s74_tomebamba_mapa_v2_1798195542193.jpg",
+      "title": "S74 tomebamba mapa v2"
+    },
+    {
+      "n": 173,
+      "collection": "s74",
+      "file": "s74_tomebamba_suelo_1798195272470.jpg",
+      "url": "/assets/galeria/src/assets/images/s74_tomebamba_suelo_1798195272470.jpg",
+      "title": "S74 tomebamba suelo"
+    },
+    {
+      "n": 174,
+      "collection": "s75",
+      "file": "s75_guayas_isometrica_1798195546360.jpg",
+      "url": "/assets/galeria/src/assets/images/s75_guayas_isometrica_1798195546360.jpg",
+      "title": "S75 guayas isometrica"
+    },
+    {
+      "n": 175,
+      "collection": "s75",
+      "file": "s75_guayas_mapa_1798195544145.jpg",
+      "url": "/assets/galeria/src/assets/images/s75_guayas_mapa_1798195544145.jpg",
+      "title": "S75 guayas mapa"
+    },
+    {
+      "n": 176,
+      "collection": "s75",
+      "file": "s75_guayas_suelo_1798196550101.jpg",
+      "url": "/assets/galeria/src/assets/images/s75_guayas_suelo_1798196550101.jpg",
+      "title": "S75 guayas suelo"
+    },
+    {
+      "n": 177,
+      "collection": "s76",
+      "file": "s76_sumpa_isometrica_1798195548339.jpg",
+      "url": "/assets/galeria/src/assets/images/s76_sumpa_isometrica_1798195548339.jpg",
+      "title": "S76 sumpa isometrica"
+    },
+    {
+      "n": 178,
+      "collection": "s76",
+      "file": "s76_sumpa_mapa_1798196550143.jpg",
+      "url": "/assets/galeria/src/assets/images/s76_sumpa_mapa_1798196550143.jpg",
+      "title": "S76 sumpa mapa"
+    },
+    {
+      "n": 179,
+      "collection": "s76",
+      "file": "s76_sumpa_suelo_1798195548297.jpg",
+      "url": "/assets/galeria/src/assets/images/s76_sumpa_suelo_1798195548297.jpg",
+      "title": "S76 sumpa suelo"
+    },
+    {
+      "n": 180,
+      "collection": "s77",
+      "file": "s77_real_alto_isometrica_1798195899080.jpg",
+      "url": "/assets/galeria/src/assets/images/s77_real_alto_isometrica_1798195899080.jpg",
+      "title": "S77 real alto isometrica"
+    },
+    {
+      "n": 181,
+      "collection": "s77",
+      "file": "s77_real_alto_mapa_1798195897106.jpg",
+      "url": "/assets/galeria/src/assets/images/s77_real_alto_mapa_1798195897106.jpg",
+      "title": "S77 real alto mapa"
+    },
+    {
+      "n": 182,
+      "collection": "s77",
+      "file": "s77_real_alto_suelo_1798195900125.jpg",
+      "url": "/assets/galeria/src/assets/images/s77_real_alto_suelo_1798195900125.jpg",
+      "title": "S77 real alto suelo"
+    },
+    {
+      "n": 183,
+      "collection": "s78",
+      "file": "s78_machalilla_chorrera_isometrica_1798195904407.jpg",
+      "url": "/assets/galeria/src/assets/images/s78_machalilla_chorrera_isometrica_1798195904407.jpg",
+      "title": "S78 machalilla chorrera isometrica"
+    },
+    {
+      "n": 184,
+      "collection": "s78",
+      "file": "s78_machalilla_chorrera_mapa_1798195902093.jpg",
+      "url": "/assets/galeria/src/assets/images/s78_machalilla_chorrera_mapa_1798195902093.jpg",
+      "title": "S78 machalilla chorrera mapa"
+    },
+    {
+      "n": 185,
+      "collection": "s78",
+      "file": "s78_machalilla_chorrera_suelo_1798195903849.jpg",
+      "url": "/assets/galeria/src/assets/images/s78_machalilla_chorrera_suelo_1798195903849.jpg",
+      "title": "S78 machalilla chorrera suelo"
+    },
+    {
+      "n": 186,
+      "collection": "s79",
+      "file": "s79_guerra_civil_isometrica_1798196236210.jpg",
+      "url": "/assets/galeria/src/assets/images/s79_guerra_civil_isometrica_1798196236210.jpg",
+      "title": "S79 guerra civil isometrica"
+    },
+    {
+      "n": 187,
+      "collection": "s79",
+      "file": "s79_guerra_civil_mapa_1798196235099.jpg",
+      "url": "/assets/galeria/src/assets/images/s79_guerra_civil_mapa_1798196235099.jpg",
+      "title": "S79 guerra civil mapa"
+    },
+    {
+      "n": 188,
+      "collection": "s79",
+      "file": "s79_guerra_civil_suelo_1798196237198.jpg",
+      "url": "/assets/galeria/src/assets/images/s79_guerra_civil_suelo_1798196237198.jpg",
+      "title": "S79 guerra civil suelo"
+    },
+    {
+      "n": 189,
+      "collection": "s80",
+      "file": "s80_puyango_isometrica_1798196959481.jpg",
+      "url": "/assets/galeria/src/assets/images/s80_puyango_isometrica_1798196959481.jpg",
+      "title": "S80 puyango isometrica"
+    },
+    {
+      "n": 190,
+      "collection": "s80",
+      "file": "s80_puyango_mapa_1798196957816.jpg",
+      "url": "/assets/galeria/src/assets/images/s80_puyango_mapa_1798196957816.jpg",
+      "title": "S80 puyango mapa"
+    },
+    {
+      "n": 191,
+      "collection": "s80",
+      "file": "s80_puyango_suelo_1798196960726.jpg",
+      "url": "/assets/galeria/src/assets/images/s80_puyango_suelo_1798196960726.jpg",
+      "title": "S80 puyango suelo"
+    },
+    {
+      "n": 192,
+      "collection": "s81",
+      "file": "s81_corrientes_isometrica_1798196963044.jpg",
+      "url": "/assets/galeria/src/assets/images/s81_corrientes_isometrica_1798196963044.jpg",
+      "title": "S81 corrientes isometrica"
+    },
+    {
+      "n": 193,
+      "collection": "s81",
+      "file": "s81_corrientes_mapa_v2_1798197170361.jpg",
+      "url": "/assets/galeria/src/assets/images/s81_corrientes_mapa_v2_1798197170361.jpg",
+      "title": "S81 corrientes mapa v2"
+    },
+    {
+      "n": 194,
+      "collection": "s81",
+      "file": "s81_corrientes_suelo_1798196962783.jpg",
+      "url": "/assets/galeria/src/assets/images/s81_corrientes_suelo_1798196962783.jpg",
+      "title": "S81 corrientes suelo"
+    },
+    {
+      "n": 195,
+      "collection": "s82",
+      "file": "s82_amazonia_isometrica_1798197172570.jpg",
+      "url": "/assets/galeria/src/assets/images/s82_amazonia_isometrica_1798197172570.jpg",
+      "title": "S82 amazonia isometrica"
+    },
+    {
+      "n": 196,
+      "collection": "s82",
+      "file": "s82_amazonia_mapa_1798197171924.jpg",
+      "url": "/assets/galeria/src/assets/images/s82_amazonia_mapa_1798197171924.jpg",
+      "title": "S82 amazonia mapa"
+    },
+    {
+      "n": 197,
+      "collection": "s82",
+      "file": "s82_amazonia_suelo_1798197173259.jpg",
+      "url": "/assets/galeria/src/assets/images/s82_amazonia_suelo_1798197173259.jpg",
+      "title": "S82 amazonia suelo"
+    },
+    {
+      "n": 198,
+      "collection": "s83",
+      "file": "s83_tianguez_isometrica_1798197174958.jpg",
+      "url": "/assets/galeria/src/assets/images/s83_tianguez_isometrica_1798197174958.jpg",
+      "title": "S83 tianguez isometrica"
+    },
+    {
+      "n": 199,
+      "collection": "s83",
+      "file": "s83_tianguez_mapa_v3_1798197996831.jpg",
+      "url": "/assets/galeria/src/assets/images/s83_tianguez_mapa_v3_1798197996831.jpg",
+      "title": "S83 tianguez mapa v3"
+    },
+    {
+      "n": 200,
+      "collection": "s83",
+      "file": "s83_tianguez_suelo_1798197655613.jpg",
+      "url": "/assets/galeria/src/assets/images/s83_tianguez_suelo_1798197655613.jpg",
+      "title": "S83 tianguez suelo"
+    },
+    {
+      "n": 201,
+      "collection": "s84",
+      "file": "s84_upano_isometrica_v2_1798197998029.jpg",
+      "url": "/assets/galeria/src/assets/images/s84_upano_isometrica_v2_1798197998029.jpg",
+      "title": "S84 upano isometrica v2"
+    },
+    {
+      "n": 202,
+      "collection": "s84",
+      "file": "s84_upano_mapa_1798197655747.jpg",
+      "url": "/assets/galeria/src/assets/images/s84_upano_mapa_1798197655747.jpg",
+      "title": "S84 upano mapa"
+    },
+    {
+      "n": 203,
+      "collection": "s84",
+      "file": "s84_upano_suelo_1798197658381.jpg",
+      "url": "/assets/galeria/src/assets/images/s84_upano_suelo_1798197658381.jpg",
+      "title": "S84 upano suelo"
+    },
+    {
+      "n": 204,
+      "collection": "s85",
+      "file": "s85_quijos_cofanes_mapa_1798197658385.jpg",
+      "url": "/assets/galeria/src/assets/images/s85_quijos_cofanes_mapa_1798197658385.jpg",
+      "title": "S85 quijos cofanes mapa"
+    },
+    {
+      "n": 205,
+      "collection": "s85",
+      "file": "s85_quijos_cofanes_mapa_v2_1798198000065.jpg",
+      "url": "/assets/galeria/src/assets/images/s85_quijos_cofanes_mapa_v2_1798198000065.jpg",
+      "title": "S85 quijos cofanes mapa v2"
+    },
+    {
+      "n": 206,
+      "collection": "s85",
+      "file": "s85_quijos_cofanes_suelo_1798198001140.jpg",
+      "url": "/assets/galeria/src/assets/images/s85_quijos_cofanes_suelo_1798198001140.jpg",
+      "title": "S85 quijos cofanes suelo"
+    },
+    {
+      "n": 207,
+      "collection": "s86",
+      "file": "s86_glaciar_isometrica_1798198003815.jpg",
+      "url": "/assets/galeria/src/assets/images/s86_glaciar_isometrica_1798198003815.jpg",
+      "title": "S86 glaciar isometrica"
+    },
+    {
+      "n": 208,
+      "collection": "s86",
+      "file": "s86_glaciar_mapa_1798198002621.jpg",
+      "url": "/assets/galeria/src/assets/images/s86_glaciar_mapa_1798198002621.jpg",
+      "title": "S86 glaciar mapa"
+    },
+    {
+      "n": 209,
+      "collection": "s86",
+      "file": "s86_glaciar_suelo_1798198404945.jpg",
+      "url": "/assets/galeria/src/assets/images/s86_glaciar_suelo_1798198404945.jpg",
+      "title": "S86 glaciar suelo"
+    },
+    {
+      "n": 210,
+      "collection": "s87",
+      "file": "s87_andes_isometrica_1798198408019.jpg",
+      "url": "/assets/galeria/src/assets/images/s87_andes_isometrica_1798198408019.jpg",
+      "title": "S87 andes isometrica"
+    },
+    {
+      "n": 211,
+      "collection": "s87",
+      "file": "s87_andes_mapa_1798198405698.jpg",
+      "url": "/assets/galeria/src/assets/images/s87_andes_mapa_1798198405698.jpg",
+      "title": "S87 andes mapa"
+    },
+    {
+      "n": 212,
+      "collection": "s87",
+      "file": "s87_andes_suelo_1798198408895.jpg",
+      "url": "/assets/galeria/src/assets/images/s87_andes_suelo_1798198408895.jpg",
+      "title": "S87 andes suelo"
+    },
+    {
+      "n": 213,
+      "collection": "s88",
+      "file": "s88_galapagos_isometrica_v2_1798336460340.jpg",
+      "url": "/assets/galeria/src/assets/images/s88_galapagos_isometrica_v2_1798336460340.jpg",
+      "title": "S88 galapagos isometrica v2"
+    },
+    {
+      "n": 214,
+      "collection": "s88",
+      "file": "s88_galapagos_mapa_1798198411034.jpg",
+      "url": "/assets/galeria/src/assets/images/s88_galapagos_mapa_1798198411034.jpg",
+      "title": "S88 galapagos mapa"
+    },
+    {
+      "n": 215,
+      "collection": "s88",
+      "file": "s88_galapagos_suelo_1798336461532.jpg",
+      "url": "/assets/galeria/src/assets/images/s88_galapagos_suelo_1798336461532.jpg",
+      "title": "S88 galapagos suelo"
+    },
+    {
+      "n": 216,
+      "collection": "s89",
+      "file": "s89_puerto_ayora_isometrica_1798336464187.jpg",
+      "url": "/assets/galeria/src/assets/images/s89_puerto_ayora_isometrica_1798336464187.jpg",
+      "title": "S89 puerto ayora isometrica"
+    },
+    {
+      "n": 217,
+      "collection": "s89",
+      "file": "s89_puerto_ayora_mapa_1798336462426.jpg",
+      "url": "/assets/galeria/src/assets/images/s89_puerto_ayora_mapa_1798336462426.jpg",
+      "title": "S89 puerto ayora mapa"
+    },
+    {
+      "n": 218,
+      "collection": "s89",
+      "file": "s89_puerto_ayora_suelo_1798336465627.jpg",
+      "url": "/assets/galeria/src/assets/images/s89_puerto_ayora_suelo_1798336465627.jpg",
+      "title": "S89 puerto ayora suelo"
+    },
+    {
+      "n": 219,
+      "collection": "s90",
+      "file": "s90_las_vegas_isometrica_1798342675740.jpg",
+      "url": "/assets/galeria/src/assets/images/s90_las_vegas_isometrica_1798342675740.jpg",
+      "title": "S90 las vegas isometrica"
+    },
+    {
+      "n": 220,
+      "collection": "s90",
+      "file": "s90_las_vegas_mapa_1798342674915.jpg",
+      "url": "/assets/galeria/src/assets/images/s90_las_vegas_mapa_1798342674915.jpg",
+      "title": "S90 las vegas mapa"
+    },
+    {
+      "n": 221,
+      "collection": "s90",
+      "file": "s90_las_vegas_suelo_1798342676671.jpg",
+      "url": "/assets/galeria/src/assets/images/s90_las_vegas_suelo_1798342676671.jpg",
+      "title": "S90 las vegas suelo"
+    },
+    {
+      "n": 222,
+      "collection": "s91",
+      "file": "s91_cotocollao_isometrica_1798342679014.jpg",
+      "url": "/assets/galeria/src/assets/images/s91_cotocollao_isometrica_1798342679014.jpg",
+      "title": "S91 cotocollao isometrica"
+    },
+    {
+      "n": 223,
+      "collection": "s91",
+      "file": "s91_cotocollao_mapa_1798342677247.jpg",
+      "url": "/assets/galeria/src/assets/images/s91_cotocollao_mapa_1798342677247.jpg",
+      "title": "S91 cotocollao mapa"
+    },
+    {
+      "n": 224,
+      "collection": "s91",
+      "file": "s91_cotocollao_suelo_1798342678645.jpg",
+      "url": "/assets/galeria/src/assets/images/s91_cotocollao_suelo_1798342678645.jpg",
+      "title": "S91 cotocollao suelo"
+    },
+    {
+      "n": 225,
+      "collection": "s92",
+      "file": "s92_cerro_narrio_isometrica_1798342974445.jpg",
+      "url": "/assets/galeria/src/assets/images/s92_cerro_narrio_isometrica_1798342974445.jpg",
+      "title": "S92 cerro narrio isometrica"
+    },
+    {
+      "n": 226,
+      "collection": "s92",
+      "file": "s92_cerro_narrio_mapa_1798342974414.jpg",
+      "url": "/assets/galeria/src/assets/images/s92_cerro_narrio_mapa_1798342974414.jpg",
+      "title": "S92 cerro narrio mapa"
+    },
+    {
+      "n": 227,
+      "collection": "s92",
+      "file": "s92_cerro_narrio_suelo_1798342977182.jpg",
+      "url": "/assets/galeria/src/assets/images/s92_cerro_narrio_suelo_1798342977182.jpg",
+      "title": "S92 cerro narrio suelo"
+    },
+    {
+      "n": 228,
+      "collection": "s93",
+      "file": "s93_pastaza_isometrica_1798342977687.jpg",
+      "url": "/assets/galeria/src/assets/images/s93_pastaza_isometrica_1798342977687.jpg",
+      "title": "S93 pastaza isometrica"
+    },
+    {
+      "n": 229,
+      "collection": "s93",
+      "file": "s93_pastaza_mapa_1798342976954.jpg",
+      "url": "/assets/galeria/src/assets/images/s93_pastaza_mapa_1798342976954.jpg",
+      "title": "S93 pastaza mapa"
+    },
+    {
+      "n": 230,
+      "collection": "s93",
+      "file": "s93_pastaza_suelo_1798342978122.jpg",
+      "url": "/assets/galeria/src/assets/images/s93_pastaza_suelo_1798342978122.jpg",
+      "title": "S93 pastaza suelo"
+    },
+    {
+      "n": 231,
+      "collection": "s94",
+      "file": "s94_upano_isometrica_1798343132018.jpg",
+      "url": "/assets/galeria/src/assets/images/s94_upano_isometrica_1798343132018.jpg",
+      "title": "S94 upano isometrica"
+    },
+    {
+      "n": 232,
+      "collection": "s94",
+      "file": "s94_upano_mapa_1798343130200.jpg",
+      "url": "/assets/galeria/src/assets/images/s94_upano_mapa_1798343130200.jpg",
+      "title": "S94 upano mapa"
+    },
+    {
+      "n": 233,
+      "collection": "s94",
+      "file": "s94_upano_suelo_1798343133062.jpg",
+      "url": "/assets/galeria/src/assets/images/s94_upano_suelo_1798343133062.jpg",
+      "title": "S94 upano suelo"
+    },
+    {
+      "n": 234,
+      "collection": "s95",
+      "file": "s95_manteno_isometrica_1798343134795.jpg",
+      "url": "/assets/galeria/src/assets/images/s95_manteno_isometrica_1798343134795.jpg",
+      "title": "S95 manteno isometrica"
+    },
+    {
+      "n": 235,
+      "collection": "s95",
+      "file": "s95_manteno_mapa_1798343133787.jpg",
+      "url": "/assets/galeria/src/assets/images/s95_manteno_mapa_1798343133787.jpg",
+      "title": "S95 manteno mapa"
+    },
+    {
+      "n": 236,
+      "collection": "s95",
+      "file": "s95_manteno_suelo_1798343135012.jpg",
+      "url": "/assets/galeria/src/assets/images/s95_manteno_suelo_1798343135012.jpg",
+      "title": "S95 manteno suelo"
+    },
+    {
+      "n": 237,
+      "collection": "s96",
+      "file": "s96_sierra_norte_isometrica_1798343274652.jpg",
+      "url": "/assets/galeria/src/assets/images/s96_sierra_norte_isometrica_1798343274652.jpg",
+      "title": "S96 sierra norte isometrica"
+    },
+    {
+      "n": 238,
+      "collection": "s96",
+      "file": "s96_sierra_norte_mapa_1798343273258.jpg",
+      "url": "/assets/galeria/src/assets/images/s96_sierra_norte_mapa_1798343273258.jpg",
+      "title": "S96 sierra norte mapa"
+    },
+    {
+      "n": 239,
+      "collection": "s96",
+      "file": "s96_sierra_norte_suelo_1798343276854.jpg",
+      "url": "/assets/galeria/src/assets/images/s96_sierra_norte_suelo_1798343276854.jpg",
+      "title": "S96 sierra norte suelo"
+    },
+    {
+      "n": 240,
+      "collection": "s97",
+      "file": "s97_vicus_isometrica_1798343278198.jpg",
+      "url": "/assets/galeria/src/assets/images/s97_vicus_isometrica_1798343278198.jpg",
+      "title": "S97 vicus isometrica"
+    },
+    {
+      "n": 241,
+      "collection": "s97",
+      "file": "s97_vicus_mapa_1798343277431.jpg",
+      "url": "/assets/galeria/src/assets/images/s97_vicus_mapa_1798343277431.jpg",
+      "title": "S97 vicus mapa"
+    },
+    {
+      "n": 242,
+      "collection": "s97",
+      "file": "s97_vicus_suelo_1798343277999.jpg",
+      "url": "/assets/galeria/src/assets/images/s97_vicus_suelo_1798343277999.jpg",
+      "title": "S97 vicus suelo"
+    },
+    {
+      "n": 243,
+      "collection": "s98",
+      "file": "s98_tiahuanaco_huari_isometrica_1798344129068.jpg",
+      "url": "/assets/galeria/src/assets/images/s98_tiahuanaco_huari_isometrica_1798344129068.jpg",
+      "title": "S98 tiahuanaco huari isometrica"
+    },
+    {
+      "n": 244,
+      "collection": "s98",
+      "file": "s98_tiahuanaco_huari_mapa_1798344125891.jpg",
+      "url": "/assets/galeria/src/assets/images/s98_tiahuanaco_huari_mapa_1798344125891.jpg",
+      "title": "S98 tiahuanaco huari mapa"
+    },
+    {
+      "n": 245,
+      "collection": "s98",
+      "file": "s98_tiahuanaco_huari_suelo_1798344129888.jpg",
+      "url": "/assets/galeria/src/assets/images/s98_tiahuanaco_huari_suelo_1798344129888.jpg",
+      "title": "S98 tiahuanaco huari suelo"
+    },
+    {
+      "n": 246,
+      "collection": "s99",
+      "file": "s99_manteno_cerro_isometrica_1798344131800.jpg",
+      "url": "/assets/galeria/src/assets/images/s99_manteno_cerro_isometrica_1798344131800.jpg",
+      "title": "S99 manteno cerro isometrica"
+    },
+    {
+      "n": 247,
+      "collection": "s99",
+      "file": "s99_manteno_cerro_mapa_1798344130486.jpg",
+      "url": "/assets/galeria/src/assets/images/s99_manteno_cerro_mapa_1798344130486.jpg",
+      "title": "S99 manteno cerro mapa"
+    },
+    {
+      "n": 248,
+      "collection": "s99",
+      "file": "s99_manteno_cerro_suelo_1798344132376.jpg",
+      "url": "/assets/galeria/src/assets/images/s99_manteno_cerro_suelo_1798344132376.jpg",
+      "title": "S99 manteno cerro suelo"
+    },
+    {
+      "n": 249,
+      "collection": "v10",
+      "file": "v10_amazonia_iso_1798507831021.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_amazonia_iso_1798507831021.jpg",
+      "title": "V10 amazonia iso"
+    },
+    {
+      "n": 250,
+      "collection": "v10",
+      "file": "v10_amazonia_mapa_1798507829248.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_amazonia_mapa_1798507829248.jpg",
+      "title": "V10 amazonia mapa"
+    },
+    {
+      "n": 251,
+      "collection": "v10",
+      "file": "v10_amazonia_suelo_1798507831528.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_amazonia_suelo_1798507831528.jpg",
+      "title": "V10 amazonia suelo"
+    },
+    {
+      "n": 252,
+      "collection": "v10",
+      "file": "v10_andes_iso_1798405815320.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_andes_iso_1798405815320.jpg",
+      "title": "V10 andes iso"
+    },
+    {
+      "n": 253,
+      "collection": "v10",
+      "file": "v10_andes_mapa_1798405814065.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_andes_mapa_1798405814065.jpg",
+      "title": "V10 andes mapa"
+    },
+    {
+      "n": 254,
+      "collection": "v10",
+      "file": "v10_andes_suelo_1798405815699.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_andes_suelo_1798405815699.jpg",
+      "title": "V10 andes suelo"
+    },
+    {
+      "n": 255,
+      "collection": "v10",
+      "file": "v10_cajamarca_iso_1798501111646.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cajamarca_iso_1798501111646.jpg",
+      "title": "V10 cajamarca iso"
+    },
+    {
+      "n": 256,
+      "collection": "v10",
+      "file": "v10_cajamarca_mapa_1798501110203.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cajamarca_mapa_1798501110203.jpg",
+      "title": "V10 cajamarca mapa"
+    },
+    {
+      "n": 257,
+      "collection": "v10",
+      "file": "v10_cajamarca_suelo_1798501112122.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cajamarca_suelo_1798501112122.jpg",
+      "title": "V10 cajamarca suelo"
+    },
+    {
+      "n": 258,
+      "collection": "v10",
+      "file": "v10_callo_iso_1798493532951.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_callo_iso_1798493532951.jpg",
+      "title": "V10 callo iso"
+    },
+    {
+      "n": 259,
+      "collection": "v10",
+      "file": "v10_callo_mapa_1798493532456.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_callo_mapa_1798493532456.jpg",
+      "title": "V10 callo mapa"
+    },
+    {
+      "n": 260,
+      "collection": "v10",
+      "file": "v10_callo_suelo_1798493535424.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_callo_suelo_1798493535424.jpg",
+      "title": "V10 callo suelo"
+    },
+    {
+      "n": 261,
+      "collection": "v10",
+      "file": "v10_camellones_iso_1798492487467.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_camellones_iso_1798492487467.jpg",
+      "title": "V10 camellones iso"
+    },
+    {
+      "n": 262,
+      "collection": "v10",
+      "file": "v10_camellones_mapa_1798492487418.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_camellones_mapa_1798492487418.jpg",
+      "title": "V10 camellones mapa"
+    },
+    {
+      "n": 263,
+      "collection": "v10",
+      "file": "v10_camellones_suelo_1798492488363.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_camellones_suelo_1798492488363.jpg",
+      "title": "V10 camellones suelo"
+    },
+    {
+      "n": 264,
+      "collection": "v10",
+      "file": "v10_capac_iso_1798502783520.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_capac_iso_1798502783520.jpg",
+      "title": "V10 capac iso"
+    },
+    {
+      "n": 265,
+      "collection": "v10",
+      "file": "v10_capac_mapa_1798502784249.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_capac_mapa_1798502784249.jpg",
+      "title": "V10 capac mapa"
+    },
+    {
+      "n": 266,
+      "collection": "v10",
+      "file": "v10_capac_suelo_1798502785690.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_capac_suelo_1798502785690.jpg",
+      "title": "V10 capac suelo"
+    },
+    {
+      "n": 267,
+      "collection": "v10",
+      "file": "v10_caranqui_iso_1798492491267.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_caranqui_iso_1798492491267.jpg",
+      "title": "V10 caranqui iso"
+    },
+    {
+      "n": 268,
+      "collection": "v10",
+      "file": "v10_caranqui_mapa_1798492490354.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_caranqui_mapa_1798492490354.jpg",
+      "title": "V10 caranqui mapa"
+    },
+    {
+      "n": 269,
+      "collection": "v10",
+      "file": "v10_caranqui_suelo_1798492491113.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_caranqui_suelo_1798492491113.jpg",
+      "title": "V10 caranqui suelo"
+    },
+    {
+      "n": 270,
+      "collection": "v10",
+      "file": "v10_cerro_narrio_iso_1798408346450.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cerro_narrio_iso_1798408346450.jpg",
+      "title": "V10 cerro narrio iso"
+    },
+    {
+      "n": 271,
+      "collection": "v10",
+      "file": "v10_cerro_narrio_mapa_1798408344755.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cerro_narrio_mapa_1798408344755.jpg",
+      "title": "V10 cerro narrio mapa"
+    },
+    {
+      "n": 272,
+      "collection": "v10",
+      "file": "v10_cerro_narrio_suelo_1798408345996.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cerro_narrio_suelo_1798408345996.jpg",
+      "title": "V10 cerro narrio suelo"
+    },
+    {
+      "n": 273,
+      "collection": "v10",
+      "file": "v10_chorrera_iso_1798407515373.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_chorrera_iso_1798407515373.jpg",
+      "title": "V10 chorrera iso"
+    },
+    {
+      "n": 274,
+      "collection": "v10",
+      "file": "v10_chorrera_mapa_1798407515549.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_chorrera_mapa_1798407515549.jpg",
+      "title": "V10 chorrera mapa"
+    },
+    {
+      "n": 275,
+      "collection": "v10",
+      "file": "v10_chorrera_suelo_1798407516358.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_chorrera_suelo_1798407516358.jpg",
+      "title": "V10 chorrera suelo"
+    },
+    {
+      "n": 276,
+      "collection": "v10",
+      "file": "v10_clima_iso_1798507661412.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_clima_iso_1798507661412.jpg",
+      "title": "V10 clima iso"
+    },
+    {
+      "n": 277,
+      "collection": "v10",
+      "file": "v10_clima_mapa_1798507659168.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_clima_mapa_1798507659168.jpg",
+      "title": "V10 clima mapa"
+    },
+    {
+      "n": 278,
+      "collection": "v10",
+      "file": "v10_clima_suelo_1798507661131.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_clima_suelo_1798507661131.jpg",
+      "title": "V10 clima suelo"
+    },
+    {
+      "n": 279,
+      "collection": "v10",
+      "file": "v10_condor_iso_1798509117991.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_condor_iso_1798509117991.jpg",
+      "title": "V10 condor iso"
+    },
+    {
+      "n": 280,
+      "collection": "v10",
+      "file": "v10_condor_mapa_1798509116895.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_condor_mapa_1798509116895.jpg",
+      "title": "V10 condor mapa"
+    },
+    {
+      "n": 281,
+      "collection": "v10",
+      "file": "v10_condor_suelo_1798509118771.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_condor_suelo_1798509118771.jpg",
+      "title": "V10 condor suelo"
+    },
+    {
+      "n": 282,
+      "collection": "v10",
+      "file": "v10_conuco_iso_1798432319974.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_conuco_iso_1798432319974.jpg",
+      "title": "V10 conuco iso"
+    },
+    {
+      "n": 283,
+      "collection": "v10",
+      "file": "v10_conuco_mapa_1798490428729.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_conuco_mapa_1798490428729.jpg",
+      "title": "V10 conuco mapa"
+    },
+    {
+      "n": 284,
+      "collection": "v10",
+      "file": "v10_conuco_suelo_1798490429858.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_conuco_suelo_1798490429858.jpg",
+      "title": "V10 conuco suelo"
+    },
+    {
+      "n": 285,
+      "collection": "v10",
+      "file": "v10_cotocollao_iso_1798408342440.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cotocollao_iso_1798408342440.jpg",
+      "title": "V10 cotocollao iso"
+    },
+    {
+      "n": 286,
+      "collection": "v10",
+      "file": "v10_cotocollao_mapa_1798408341686.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cotocollao_mapa_1798408341686.jpg",
+      "title": "V10 cotocollao mapa"
+    },
+    {
+      "n": 287,
+      "collection": "v10",
+      "file": "v10_cotocollao_suelo_1798408344000.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cotocollao_suelo_1798408344000.jpg",
+      "title": "V10 cotocollao suelo"
+    },
+    {
+      "n": 288,
+      "collection": "v10",
+      "file": "v10_cuatro_iso_1798502781033.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cuatro_iso_1798502781033.jpg",
+      "title": "V10 cuatro iso"
+    },
+    {
+      "n": 289,
+      "collection": "v10",
+      "file": "v10_cuatro_mapa_1798502781605.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cuatro_mapa_1798502781605.jpg",
+      "title": "V10 cuatro mapa"
+    },
+    {
+      "n": 290,
+      "collection": "v10",
+      "file": "v10_cuatro_suelo_1798502783095.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cuatro_suelo_1798502783095.jpg",
+      "title": "V10 cuatro suelo"
+    },
+    {
+      "n": 291,
+      "collection": "v10",
+      "file": "v10_cusco_iso_1798501303447.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cusco_iso_1798501303447.jpg",
+      "title": "V10 cusco iso"
+    },
+    {
+      "n": 292,
+      "collection": "v10",
+      "file": "v10_cusco_mapa_1798501302188.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cusco_mapa_1798501302188.jpg",
+      "title": "V10 cusco mapa"
+    },
+    {
+      "n": 293,
+      "collection": "v10",
+      "file": "v10_cusco_suelo_1798501304076.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_cusco_suelo_1798501304076.jpg",
+      "title": "V10 cusco suelo"
+    },
+    {
+      "n": 294,
+      "collection": "v10",
+      "file": "v10_darwin_iso_1798508111522.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_darwin_iso_1798508111522.jpg",
+      "title": "V10 darwin iso"
+    },
+    {
+      "n": 295,
+      "collection": "v10",
+      "file": "v10_darwin_mapa_1798508109911.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_darwin_mapa_1798508109911.jpg",
+      "title": "V10 darwin mapa"
+    },
+    {
+      "n": 296,
+      "collection": "v10",
+      "file": "v10_darwin_suelo_1798508111356.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_darwin_suelo_1798508111356.jpg",
+      "title": "V10 darwin suelo"
+    },
+    {
+      "n": 297,
+      "collection": "v10",
+      "file": "v10_esmeraldas_iso_1798507323948.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_esmeraldas_iso_1798507323948.jpg",
+      "title": "V10 esmeraldas iso"
+    },
+    {
+      "n": 298,
+      "collection": "v10",
+      "file": "v10_esmeraldas_mapa_1798507323218.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_esmeraldas_mapa_1798507323218.jpg",
+      "title": "V10 esmeraldas mapa"
+    },
+    {
+      "n": 299,
+      "collection": "v10",
+      "file": "v10_esmeraldas_suelo_1798507325234.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_esmeraldas_suelo_1798507325234.jpg",
+      "title": "V10 esmeraldas suelo"
+    },
+    {
+      "n": 300,
+      "collection": "v10",
+      "file": "v10_estilos_iso_1798407519192.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_estilos_iso_1798407519192.jpg",
+      "title": "V10 estilos iso"
+    },
+    {
+      "n": 301,
+      "collection": "v10",
+      "file": "v10_estilos_mapa_1798407517992.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_estilos_mapa_1798407517992.jpg",
+      "title": "V10 estilos mapa"
+    },
+    {
+      "n": 302,
+      "collection": "v10",
+      "file": "v10_estilos_suelo_1798407520826.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_estilos_suelo_1798407520826.jpg",
+      "title": "V10 estilos suelo"
+    },
+    {
+      "n": 303,
+      "collection": "v10",
+      "file": "v10_ferrocarril_iso_1798507328289.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_ferrocarril_iso_1798507328289.jpg",
+      "title": "V10 ferrocarril iso"
+    },
+    {
+      "n": 304,
+      "collection": "v10",
+      "file": "v10_ferrocarril_mapa_1798507326245.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_ferrocarril_mapa_1798507326245.jpg",
+      "title": "V10 ferrocarril mapa"
+    },
+    {
+      "n": 305,
+      "collection": "v10",
+      "file": "v10_ferrocarril_suelo_1798507327720.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_ferrocarril_suelo_1798507327720.jpg",
+      "title": "V10 ferrocarril suelo"
+    },
+    {
+      "n": 306,
+      "collection": "v10",
+      "file": "v10_galapagos_iso_1798406769437.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_galapagos_iso_1798406769437.jpg",
+      "title": "V10 galapagos iso"
+    },
+    {
+      "n": 307,
+      "collection": "v10",
+      "file": "v10_galapagos_mapa_1798406768856.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_galapagos_mapa_1798406768856.jpg",
+      "title": "V10 galapagos mapa"
+    },
+    {
+      "n": 308,
+      "collection": "v10",
+      "file": "v10_galapagos_suelo_1798406770400.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_galapagos_suelo_1798406770400.jpg",
+      "title": "V10 galapagos suelo"
+    },
+    {
+      "n": 309,
+      "collection": "v10",
+      "file": "v10_galapagoshoy_iso_1798507663134.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_galapagoshoy_iso_1798507663134.jpg",
+      "title": "V10 galapagoshoy iso"
+    },
+    {
+      "n": 310,
+      "collection": "v10",
+      "file": "v10_galapagoshoy_mapa_1798507661268.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_galapagoshoy_mapa_1798507661268.jpg",
+      "title": "V10 galapagoshoy mapa"
+    },
+    {
+      "n": 311,
+      "collection": "v10",
+      "file": "v10_galapagoshoy_suelo_1798507663481.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_galapagoshoy_suelo_1798507663481.jpg",
+      "title": "V10 galapagoshoy suelo"
+    },
+    {
+      "n": 312,
+      "collection": "v10",
+      "file": "v10_guayas_iso_1798406951618.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_guayas_iso_1798406951618.jpg",
+      "title": "V10 guayas iso"
+    },
+    {
+      "n": 313,
+      "collection": "v10",
+      "file": "v10_guayas_mapa_1798406950414.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_guayas_mapa_1798406950414.jpg",
+      "title": "V10 guayas mapa"
+    },
+    {
+      "n": 314,
+      "collection": "v10",
+      "file": "v10_guayas_suelo_1798406951951.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_guayas_suelo_1798406951951.jpg",
+      "title": "V10 guayas suelo"
+    },
+    {
+      "n": 315,
+      "collection": "v10",
+      "file": "v10_huayna_iso_1798498372994.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_huayna_iso_1798498372994.jpg",
+      "title": "V10 huayna iso"
+    },
+    {
+      "n": 316,
+      "collection": "v10",
+      "file": "v10_huayna_mapa_1798498372448.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_huayna_mapa_1798498372448.jpg",
+      "title": "V10 huayna mapa"
+    },
+    {
+      "n": 317,
+      "collection": "v10",
+      "file": "v10_huayna_suelo_1798498373539.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_huayna_suelo_1798498373539.jpg",
+      "title": "V10 huayna suelo"
+    },
+    {
+      "n": 318,
+      "collection": "v10",
+      "file": "v10_humboldt_iso_1798409284679.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_humboldt_iso_1798409284679.jpg",
+      "title": "V10 humboldt iso"
+    },
+    {
+      "n": 319,
+      "collection": "v10",
+      "file": "v10_humboldt_mapa_1798409283245.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_humboldt_mapa_1798409283245.jpg",
+      "title": "V10 humboldt mapa"
+    },
+    {
+      "n": 320,
+      "collection": "v10",
+      "file": "v10_humboldt_suelo_1798409284966.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_humboldt_suelo_1798409284966.jpg",
+      "title": "V10 humboldt suelo"
+    },
+    {
+      "n": 321,
+      "collection": "v10",
+      "file": "v10_ingapirca_iso_1798493538235.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_ingapirca_iso_1798493538235.jpg",
+      "title": "V10 ingapirca iso"
+    },
+    {
+      "n": 322,
+      "collection": "v10",
+      "file": "v10_ingapirca_mapa_1798493537695.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_ingapirca_mapa_1798493537695.jpg",
+      "title": "V10 ingapirca mapa"
+    },
+    {
+      "n": 323,
+      "collection": "v10",
+      "file": "v10_ingapirca_suelo_1798493537826.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_ingapirca_suelo_1798493537826.jpg",
+      "title": "V10 ingapirca suelo"
+    },
+    {
+      "n": 324,
+      "collection": "v10",
+      "file": "v10_las_vegas_iso_1798406772667.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_las_vegas_iso_1798406772667.jpg",
+      "title": "V10 las vegas iso"
+    },
+    {
+      "n": 325,
+      "collection": "v10",
+      "file": "v10_las_vegas_mapa_1798406772100.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_las_vegas_mapa_1798406772100.jpg",
+      "title": "V10 las vegas mapa"
+    },
+    {
+      "n": 326,
+      "collection": "v10",
+      "file": "v10_las_vegas_suelo_1798406773154.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_las_vegas_suelo_1798406773154.jpg",
+      "title": "V10 las vegas suelo"
+    },
+    {
+      "n": 327,
+      "collection": "v10",
+      "file": "v10_machalilla_iso_1798407128953.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_machalilla_iso_1798407128953.jpg",
+      "title": "V10 machalilla iso"
+    },
+    {
+      "n": 328,
+      "collection": "v10",
+      "file": "v10_machalilla_mapa_1798407128051.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_machalilla_mapa_1798407128051.jpg",
+      "title": "V10 machalilla mapa"
+    },
+    {
+      "n": 329,
+      "collection": "v10",
+      "file": "v10_machalilla_suelo_1798407129944.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_machalilla_suelo_1798407129944.jpg",
+      "title": "V10 machalilla suelo"
+    },
+    {
+      "n": 330,
+      "collection": "v10",
+      "file": "v10_manteno_iso_1798410056216.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_manteno_iso_1798410056216.jpg",
+      "title": "V10 manteno iso"
+    },
+    {
+      "n": 331,
+      "collection": "v10",
+      "file": "v10_manteno_mapa_1798410055201.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_manteno_mapa_1798410055201.jpg",
+      "title": "V10 manteno mapa"
+    },
+    {
+      "n": 332,
+      "collection": "v10",
+      "file": "v10_manteno_suelo_1798410056034.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_manteno_suelo_1798410056034.jpg",
+      "title": "V10 manteno suelo"
+    },
+    {
+      "n": 333,
+      "collection": "v10",
+      "file": "v10_moray_iso_1798501289911.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_moray_iso_1798501289911.jpg",
+      "title": "V10 moray iso"
+    },
+    {
+      "n": 334,
+      "collection": "v10",
+      "file": "v10_moray_mapa_1798501273060.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_moray_mapa_1798501273060.jpg",
+      "title": "V10 moray mapa"
+    },
+    {
+      "n": 335,
+      "collection": "v10",
+      "file": "v10_moray_suelo_1798501289442.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_moray_suelo_1798501289442.jpg",
+      "title": "V10 moray suelo"
+    },
+    {
+      "n": 336,
+      "collection": "v10",
+      "file": "v10_oso_iso_1798508539427.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_oso_iso_1798508539427.jpg",
+      "title": "V10 oso iso"
+    },
+    {
+      "n": 337,
+      "collection": "v10",
+      "file": "v10_oso_mapa_1798508539800.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_oso_mapa_1798508539800.jpg",
+      "title": "V10 oso mapa"
+    },
+    {
+      "n": 338,
+      "collection": "v10",
+      "file": "v10_oso_suelo_1798508540959.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_oso_suelo_1798508540959.jpg",
+      "title": "V10 oso suelo"
+    },
+    {
+      "n": 339,
+      "collection": "v10",
+      "file": "v10_parques_iso_1798508932017.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_parques_iso_1798508932017.jpg",
+      "title": "V10 parques iso"
+    },
+    {
+      "n": 340,
+      "collection": "v10",
+      "file": "v10_parques_mapa_1798508932223.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_parques_mapa_1798508932223.jpg",
+      "title": "V10 parques mapa"
+    },
+    {
+      "n": 341,
+      "collection": "v10",
+      "file": "v10_parques_suelo_1798508934545.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_parques_suelo_1798508934545.jpg",
+      "title": "V10 parques suelo"
+    },
+    {
+      "n": 342,
+      "collection": "v10",
+      "file": "v10_pastaza_iso_1798409281071.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_pastaza_iso_1798409281071.jpg",
+      "title": "V10 pastaza iso"
+    },
+    {
+      "n": 343,
+      "collection": "v10",
+      "file": "v10_pastaza_mapa_1798409280388.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_pastaza_mapa_1798409280388.jpg",
+      "title": "V10 pastaza mapa"
+    },
+    {
+      "n": 344,
+      "collection": "v10",
+      "file": "v10_pastaza_suelo_1798409282470.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_pastaza_suelo_1798409282470.jpg",
+      "title": "V10 pastaza suelo"
+    },
+    {
+      "n": 345,
+      "collection": "v10",
+      "file": "v10_puyango_iso_1798405812634.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_puyango_iso_1798405812634.jpg",
+      "title": "V10 puyango iso"
+    },
+    {
+      "n": 346,
+      "collection": "v10",
+      "file": "v10_puyango_mapa_1798405812069.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_puyango_mapa_1798405812069.jpg",
+      "title": "V10 puyango mapa"
+    },
+    {
+      "n": 347,
+      "collection": "v10",
+      "file": "v10_puyango_suelo_1798405815135.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_puyango_suelo_1798405815135.jpg",
+      "title": "V10 puyango suelo"
+    },
+    {
+      "n": 348,
+      "collection": "v10",
+      "file": "v10_real_alto_iso_1798407126553.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_real_alto_iso_1798407126553.jpg",
+      "title": "V10 real alto iso"
+    },
+    {
+      "n": 349,
+      "collection": "v10",
+      "file": "v10_real_alto_mapa_1798407124898.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_real_alto_mapa_1798407124898.jpg",
+      "title": "V10 real alto mapa"
+    },
+    {
+      "n": 350,
+      "collection": "v10",
+      "file": "v10_real_alto_suelo_1798407127244.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_real_alto_suelo_1798407127244.jpg",
+      "title": "V10 real alto suelo"
+    },
+    {
+      "n": 351,
+      "collection": "v10",
+      "file": "v10_rios_iso_1798507835008.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_rios_iso_1798507835008.jpg",
+      "title": "V10 rios iso"
+    },
+    {
+      "n": 352,
+      "collection": "v10",
+      "file": "v10_rios_mapa_1798507832895.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_rios_mapa_1798507832895.jpg",
+      "title": "V10 rios mapa"
+    },
+    {
+      "n": 353,
+      "collection": "v10",
+      "file": "v10_rios_suelo_1798507835993.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_rios_suelo_1798507835993.jpg",
+      "title": "V10 rios suelo"
+    },
+    {
+      "n": 354,
+      "collection": "v10",
+      "file": "v10_santaclara_iso_1798508936766.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_santaclara_iso_1798508936766.jpg",
+      "title": "V10 santaclara iso"
+    },
+    {
+      "n": 355,
+      "collection": "v10",
+      "file": "v10_santaclara_mapa_1798508935098.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_santaclara_mapa_1798508935098.jpg",
+      "title": "V10 santaclara mapa"
+    },
+    {
+      "n": 356,
+      "collection": "v10",
+      "file": "v10_santaclara_suelo_1798508935152.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_santaclara_suelo_1798508935152.jpg",
+      "title": "V10 santaclara suelo"
+    },
+    {
+      "n": 357,
+      "collection": "v10",
+      "file": "v10_senorios_iso_1798432316459.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_senorios_iso_1798432316459.jpg",
+      "title": "V10 senorios iso"
+    },
+    {
+      "n": 358,
+      "collection": "v10",
+      "file": "v10_senorios_mapa_1798432315868.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_senorios_mapa_1798432315868.jpg",
+      "title": "V10 senorios mapa"
+    },
+    {
+      "n": 359,
+      "collection": "v10",
+      "file": "v10_senorios_suelo_1798490428223.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_senorios_suelo_1798490428223.jpg",
+      "title": "V10 senorios suelo"
+    },
+    {
+      "n": 360,
+      "collection": "v10",
+      "file": "v10_tayos_iso_1798409816938.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tayos_iso_1798409816938.jpg",
+      "title": "V10 tayos iso"
+    },
+    {
+      "n": 361,
+      "collection": "v10",
+      "file": "v10_tayos_mapa_1798409816417.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tayos_mapa_1798409816417.jpg",
+      "title": "V10 tayos mapa"
+    },
+    {
+      "n": 362,
+      "collection": "v10",
+      "file": "v10_tayos_suelo_1798409818721.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tayos_suelo_1798409818721.jpg",
+      "title": "V10 tayos suelo"
+    },
+    {
+      "n": 363,
+      "collection": "v10",
+      "file": "v10_tiahuanaco_iso_1798431821835.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tiahuanaco_iso_1798431821835.jpg",
+      "title": "V10 tiahuanaco iso"
+    },
+    {
+      "n": 364,
+      "collection": "v10",
+      "file": "v10_tiahuanaco_mapa_1798431818893.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tiahuanaco_mapa_1798431818893.jpg",
+      "title": "V10 tiahuanaco mapa"
+    },
+    {
+      "n": 365,
+      "collection": "v10",
+      "file": "v10_tiahuanaco_suelo_1798410500816.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tiahuanaco_suelo_1798410500816.jpg",
+      "title": "V10 tiahuanaco suelo"
+    },
+    {
+      "n": 366,
+      "collection": "v10",
+      "file": "v10_tianguez_iso_1798410054359.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tianguez_iso_1798410054359.jpg",
+      "title": "V10 tianguez iso"
+    },
+    {
+      "n": 367,
+      "collection": "v10",
+      "file": "v10_tianguez_mapa_1798410051870.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tianguez_mapa_1798410051870.jpg",
+      "title": "V10 tianguez mapa"
+    },
+    {
+      "n": 368,
+      "collection": "v10",
+      "file": "v10_tianguez_suelo_1798410054775.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tianguez_suelo_1798410054775.jpg",
+      "title": "V10 tianguez suelo"
+    },
+    {
+      "n": 369,
+      "collection": "v10",
+      "file": "v10_tomebamba_iso_1798498368642.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tomebamba_iso_1798498368642.jpg",
+      "title": "V10 tomebamba iso"
+    },
+    {
+      "n": 370,
+      "collection": "v10",
+      "file": "v10_tomebamba_mapa_1798498385481.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tomebamba_mapa_1798498385481.jpg",
+      "title": "V10 tomebamba mapa"
+    },
+    {
+      "n": 371,
+      "collection": "v10",
+      "file": "v10_tomebamba_suelo_1798498371571.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_tomebamba_suelo_1798498371571.jpg",
+      "title": "V10 tomebamba suelo"
+    },
+    {
+      "n": 372,
+      "collection": "v10",
+      "file": "v10_upano_iso_1798409820272.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_upano_iso_1798409820272.jpg",
+      "title": "V10 upano iso"
+    },
+    {
+      "n": 373,
+      "collection": "v10",
+      "file": "v10_upano_mapa_1798409818787.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_upano_mapa_1798409818787.jpg",
+      "title": "V10 upano mapa"
+    },
+    {
+      "n": 374,
+      "collection": "v10",
+      "file": "v10_upano_suelo_1798409820694.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_upano_suelo_1798409820694.jpg",
+      "title": "V10 upano suelo"
+    },
+    {
+      "n": 375,
+      "collection": "v10",
+      "file": "v10_valdivia_iso_1798406953870.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_valdivia_iso_1798406953870.jpg",
+      "title": "V10 valdivia iso"
+    },
+    {
+      "n": 376,
+      "collection": "v10",
+      "file": "v10_valdivia_mapa_1798406952072.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_valdivia_mapa_1798406952072.jpg",
+      "title": "V10 valdivia mapa"
+    },
+    {
+      "n": 377,
+      "collection": "v10",
+      "file": "v10_valdivia_suelo_1798406955520.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_valdivia_suelo_1798406955520.jpg",
+      "title": "V10 valdivia suelo"
+    },
+    {
+      "n": 378,
+      "collection": "v10",
+      "file": "v10_vertientes_iso_1798508537755.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_vertientes_iso_1798508537755.jpg",
+      "title": "V10 vertientes iso"
+    },
+    {
+      "n": 379,
+      "collection": "v10",
+      "file": "v10_vertientes_mapa_1798508535590.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_vertientes_mapa_1798508535590.jpg",
+      "title": "V10 vertientes mapa"
+    },
+    {
+      "n": 380,
+      "collection": "v10",
+      "file": "v10_vertientes_suelo_1798508538522.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_vertientes_suelo_1798508538522.jpg",
+      "title": "V10 vertientes suelo"
+    },
+    {
+      "n": 381,
+      "collection": "v10",
+      "file": "v10_vicus_iso_1798410497894.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_vicus_iso_1798410497894.jpg",
+      "title": "V10 vicus iso"
+    },
+    {
+      "n": 382,
+      "collection": "v10",
+      "file": "v10_vicus_mapa_1798410495664.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_vicus_mapa_1798410495664.jpg",
+      "title": "V10 vicus mapa"
+    },
+    {
+      "n": 383,
+      "collection": "v10",
+      "file": "v10_vicus_suelo_1798431820308.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_vicus_suelo_1798431820308.jpg",
+      "title": "V10 vicus suelo"
+    },
+    {
+      "n": 384,
+      "collection": "v10",
+      "file": "v10_wolfjunco_iso_1798508108086.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_wolfjunco_iso_1798508108086.jpg",
+      "title": "V10 wolfjunco iso"
+    },
+    {
+      "n": 385,
+      "collection": "v10",
+      "file": "v10_wolfjunco_mapa_1798508107456.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_wolfjunco_mapa_1798508107456.jpg",
+      "title": "V10 wolfjunco mapa"
+    },
+    {
+      "n": 386,
+      "collection": "v10",
+      "file": "v10_wolfjunco_suelo_1798508108754.jpg",
+      "url": "/assets/galeria/src/assets/images/v10_wolfjunco_suelo_1798508108754.jpg",
+      "title": "V10 wolfjunco suelo"
+    },
+    {
+      "n": 387,
+      "collection": "v11",
+      "file": "v11_afro_iso_1798530698356.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_afro_iso_1798530698356.jpg",
+      "title": "V11 afro iso"
+    },
+    {
+      "n": 388,
+      "collection": "v11",
+      "file": "v11_afro_mapa_1798530713066.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_afro_mapa_1798530713066.jpg",
+      "title": "V11 afro mapa"
+    },
+    {
+      "n": 389,
+      "collection": "v11",
+      "file": "v11_afro_suelo_1798530699444.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_afro_suelo_1798530699444.jpg",
+      "title": "V11 afro suelo"
+    },
+    {
+      "n": 390,
+      "collection": "v11",
+      "file": "v11_guaranihuao_iso_1798510344339.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_guaranihuao_iso_1798510344339.jpg",
+      "title": "V11 guaranihuao iso"
+    },
+    {
+      "n": 391,
+      "collection": "v11",
+      "file": "v11_guaranihuao_mapa_1798530683559.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_guaranihuao_mapa_1798530683559.jpg",
+      "title": "V11 guaranihuao mapa"
+    },
+    {
+      "n": 392,
+      "collection": "v11",
+      "file": "v11_guaranihuao_suelo_1798530697748.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_guaranihuao_suelo_1798530697748.jpg",
+      "title": "V11 guaranihuao suelo"
+    },
+    {
+      "n": 393,
+      "collection": "v11",
+      "file": "v11_mestizomontubio_iso_1798531208364.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_mestizomontubio_iso_1798531208364.jpg",
+      "title": "V11 mestizomontubio iso"
+    },
+    {
+      "n": 394,
+      "collection": "v11",
+      "file": "v11_mestizomontubio_mapa_1798531146328.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_mestizomontubio_mapa_1798531146328.jpg",
+      "title": "V11 mestizomontubio mapa"
+    },
+    {
+      "n": 395,
+      "collection": "v11",
+      "file": "v11_mestizomontubio_suelo_1798531208173.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_mestizomontubio_suelo_1798531208173.jpg",
+      "title": "V11 mestizomontubio suelo"
+    },
+    {
+      "n": 396,
+      "collection": "v11",
+      "file": "v11_nacionalidades_iso_1798531204780.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_nacionalidades_iso_1798531204780.jpg",
+      "title": "V11 nacionalidades iso"
+    },
+    {
+      "n": 397,
+      "collection": "v11",
+      "file": "v11_nacionalidades_mapa_1798531148227.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_nacionalidades_mapa_1798531148227.jpg",
+      "title": "V11 nacionalidades mapa"
+    },
+    {
+      "n": 398,
+      "collection": "v11",
+      "file": "v11_nacionalidades_suelo_1798531208551.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_nacionalidades_suelo_1798531208551.jpg",
+      "title": "V11 nacionalidades suelo"
+    },
+    {
+      "n": 399,
+      "collection": "v11",
+      "file": "v11_senorios_iso_1798531432875.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_senorios_iso_1798531432875.jpg",
+      "title": "V11 senorios iso"
+    },
+    {
+      "n": 400,
+      "collection": "v11",
+      "file": "v11_senorios_mapa_1798531430180.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_senorios_mapa_1798531430180.jpg",
+      "title": "V11 senorios mapa"
+    },
+    {
+      "n": 401,
+      "collection": "v11",
+      "file": "v11_senorios_suelo_1798531432547.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_senorios_suelo_1798531432547.jpg",
+      "title": "V11 senorios suelo"
+    },
+    {
+      "n": 402,
+      "collection": "v11",
+      "file": "v11_tejido_iso_1798510341509.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_tejido_iso_1798510341509.jpg",
+      "title": "V11 tejido iso"
+    },
+    {
+      "n": 403,
+      "collection": "v11",
+      "file": "v11_tejido_mapa_1798510339705.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_tejido_mapa_1798510339705.jpg",
+      "title": "V11 tejido mapa"
+    },
+    {
+      "n": 404,
+      "collection": "v11",
+      "file": "v11_tejido_suelo_1798510341555.jpg",
+      "url": "/assets/galeria/src/assets/images/v11_tejido_suelo_1798510341555.jpg",
+      "title": "V11 tejido suelo"
+    },
+    {
+      "n": 405,
+      "collection": "v12",
+      "file": "v12_aconcagua_iso_1798533785693.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_aconcagua_iso_1798533785693.jpg",
+      "title": "V12 aconcagua iso"
+    },
+    {
+      "n": 406,
+      "collection": "v12",
+      "file": "v12_aconcagua_mapa_1798533784010.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_aconcagua_mapa_1798533784010.jpg",
+      "title": "V12 aconcagua mapa"
+    },
+    {
+      "n": 407,
+      "collection": "v12",
+      "file": "v12_aldeas_iso_1798532299347.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_aldeas_iso_1798532299347.jpg",
+      "title": "V12 aldeas iso"
+    },
+    {
+      "n": 408,
+      "collection": "v12",
+      "file": "v12_aldeas_mapa_1798532300926.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_aldeas_mapa_1798532300926.jpg",
+      "title": "V12 aldeas mapa"
+    },
+    {
+      "n": 409,
+      "collection": "v12",
+      "file": "v12_amazonia_iso_1798535361957.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_amazonia_iso_1798535361957.jpg",
+      "title": "V12 amazonia iso"
+    },
+    {
+      "n": 410,
+      "collection": "v12",
+      "file": "v12_amazonia_mapa_1798535361070.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_amazonia_mapa_1798535361070.jpg",
+      "title": "V12 amazonia mapa"
+    },
+    {
+      "n": 411,
+      "collection": "v12",
+      "file": "v12_bandas_iso_1798531434834.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_bandas_iso_1798531434834.jpg",
+      "title": "V12 bandas iso"
+    },
+    {
+      "n": 412,
+      "collection": "v12",
+      "file": "v12_bandas_mapa_1798531434857.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_bandas_mapa_1798531434857.jpg",
+      "title": "V12 bandas mapa"
+    },
+    {
+      "n": 413,
+      "collection": "v12",
+      "file": "v12_camellones_iso_1798533436979.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_camellones_iso_1798533436979.jpg",
+      "title": "V12 camellones iso"
+    },
+    {
+      "n": 414,
+      "collection": "v12",
+      "file": "v12_camellones_mapa_1798533435588.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_camellones_mapa_1798533435588.jpg",
+      "title": "V12 camellones mapa"
+    },
+    {
+      "n": 415,
+      "collection": "v12",
+      "file": "v12_ceniza_iso_1798581448338.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_ceniza_iso_1798581448338.jpg",
+      "title": "V12 ceniza iso"
+    },
+    {
+      "n": 416,
+      "collection": "v12",
+      "file": "v12_ceniza_mapa_1798581446556.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_ceniza_mapa_1798581446556.jpg",
+      "title": "V12 ceniza mapa"
+    },
+    {
+      "n": 417,
+      "collection": "v12",
+      "file": "v12_cestas_iso_1798532153073.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_cestas_iso_1798532153073.jpg",
+      "title": "V12 cestas iso"
+    },
+    {
+      "n": 418,
+      "collection": "v12",
+      "file": "v12_cestas_mapa_1798532154658.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_cestas_mapa_1798532154658.jpg",
+      "title": "V12 cestas mapa"
+    },
+    {
+      "n": 419,
+      "collection": "v12",
+      "file": "v12_chacra_iso_1798535617102.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_chacra_iso_1798535617102.jpg",
+      "title": "V12 chacra iso"
+    },
+    {
+      "n": 420,
+      "collection": "v12",
+      "file": "v12_chacra_mapa_1798535616624.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_chacra_mapa_1798535616624.jpg",
+      "title": "V12 chacra mapa"
+    },
+    {
+      "n": 421,
+      "collection": "v12",
+      "file": "v12_conuco_iso_1798532939848.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_conuco_iso_1798532939848.jpg",
+      "title": "V12 conuco iso"
+    },
+    {
+      "n": 422,
+      "collection": "v12",
+      "file": "v12_conuco_mapa_1798532941099.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_conuco_mapa_1798532941099.jpg",
+      "title": "V12 conuco mapa"
+    },
+    {
+      "n": 423,
+      "collection": "v12",
+      "file": "v12_darwin_iso_1798535612369.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_darwin_iso_1798535612369.jpg",
+      "title": "V12 darwin iso"
+    },
+    {
+      "n": 424,
+      "collection": "v12",
+      "file": "v12_darwin_mapa_1798535610647.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_darwin_mapa_1798535610647.jpg",
+      "title": "V12 darwin mapa"
+    },
+    {
+      "n": 425,
+      "collection": "v12",
+      "file": "v12_fibras_iso_1798532936436.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_fibras_iso_1798532936436.jpg",
+      "title": "V12 fibras iso"
+    },
+    {
+      "n": 426,
+      "collection": "v12",
+      "file": "v12_fibras_mapa_1798532934650.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_fibras_mapa_1798532934650.jpg",
+      "title": "V12 fibras mapa"
+    },
+    {
+      "n": 427,
+      "collection": "v12",
+      "file": "v12_galapagos98_iso_1798534756253.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_galapagos98_iso_1798534756253.jpg",
+      "title": "V12 galapagos98 iso"
+    },
+    {
+      "n": 428,
+      "collection": "v12",
+      "file": "v12_galapagos98_mapa_1798534755696.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_galapagos98_mapa_1798534755696.jpg",
+      "title": "V12 galapagos98 mapa"
+    },
+    {
+      "n": 429,
+      "collection": "v12",
+      "file": "v12_glaciar_iso_1798535137242.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_glaciar_iso_1798535137242.jpg",
+      "title": "V12 glaciar iso"
+    },
+    {
+      "n": 430,
+      "collection": "v12",
+      "file": "v12_glaciar_mapa_1798535138251.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_glaciar_mapa_1798535138251.jpg",
+      "title": "V12 glaciar mapa"
+    },
+    {
+      "n": 431,
+      "collection": "v12",
+      "file": "v12_guerra_iso_1798534452117.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_guerra_iso_1798534452117.jpg",
+      "title": "V12 guerra iso"
+    },
+    {
+      "n": 432,
+      "collection": "v12",
+      "file": "v12_guerra_mapa_1798534448310.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_guerra_mapa_1798534448310.jpg",
+      "title": "V12 guerra mapa"
+    },
+    {
+      "n": 433,
+      "collection": "v12",
+      "file": "v12_hornos_iso_1798532303047.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_hornos_iso_1798532303047.jpg",
+      "title": "V12 hornos iso"
+    },
+    {
+      "n": 434,
+      "collection": "v12",
+      "file": "v12_hornos_mapa_1798532304448.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_hornos_mapa_1798532304448.jpg",
+      "title": "V12 hornos mapa"
+    },
+    {
+      "n": 435,
+      "collection": "v12",
+      "file": "v12_intercambio_iso_1798532734257.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_intercambio_iso_1798532734257.jpg",
+      "title": "V12 intercambio iso"
+    },
+    {
+      "n": 436,
+      "collection": "v12",
+      "file": "v12_intercambio_mapa_1798532732548.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_intercambio_mapa_1798532732548.jpg",
+      "title": "V12 intercambio mapa"
+    },
+    {
+      "n": 437,
+      "collection": "v12",
+      "file": "v12_kioto_iso_1798534755714.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_kioto_iso_1798534755714.jpg",
+      "title": "V12 kioto iso"
+    },
+    {
+      "n": 438,
+      "collection": "v12",
+      "file": "v12_kioto_mapa_1798534753799.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_kioto_mapa_1798534753799.jpg",
+      "title": "V12 kioto mapa"
+    },
+    {
+      "n": 439,
+      "collection": "v12",
+      "file": "v12_lucy_iso_1798534455565.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_lucy_iso_1798534455565.jpg",
+      "title": "V12 lucy iso"
+    },
+    {
+      "n": 440,
+      "collection": "v12",
+      "file": "v12_lucy_mapa_1798534454591.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_lucy_mapa_1798534454591.jpg",
+      "title": "V12 lucy mapa"
+    },
+    {
+      "n": 441,
+      "collection": "v12",
+      "file": "v12_machalilla_iso_1798532729458.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_machalilla_iso_1798532729458.jpg",
+      "title": "V12 machalilla iso"
+    },
+    {
+      "n": 442,
+      "collection": "v12",
+      "file": "v12_machalilla_mapa_1798532729390.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_machalilla_mapa_1798532729390.jpg",
+      "title": "V12 machalilla mapa"
+    },
+    {
+      "n": 443,
+      "collection": "v12",
+      "file": "v12_maiz_iso_1798531847853.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_maiz_iso_1798531847853.jpg",
+      "title": "V12 maiz iso"
+    },
+    {
+      "n": 444,
+      "collection": "v12",
+      "file": "v12_maiz_mapa_1798531847378.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_maiz_mapa_1798531847378.jpg",
+      "title": "V12 maiz mapa"
+    },
+    {
+      "n": 445,
+      "collection": "v12",
+      "file": "v12_metates_iso_1798532304283.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_metates_iso_1798532304283.jpg",
+      "title": "V12 metates iso"
+    },
+    {
+      "n": 446,
+      "collection": "v12",
+      "file": "v12_metates_mapa_1798532301312.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_metates_mapa_1798532301312.jpg",
+      "title": "V12 metates mapa"
+    },
+    {
+      "n": 447,
+      "collection": "v12",
+      "file": "v12_mitmaj_iso_1798533784839.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_mitmaj_iso_1798533784839.jpg",
+      "title": "V12 mitmaj iso"
+    },
+    {
+      "n": 448,
+      "collection": "v12",
+      "file": "v12_mitmaj_mapa_1798533785944.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_mitmaj_mapa_1798533785944.jpg",
+      "title": "V12 mitmaj mapa"
+    },
+    {
+      "n": 449,
+      "collection": "v12",
+      "file": "v12_movilidad_iso_1798535137750.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_movilidad_iso_1798535137750.jpg",
+      "title": "V12 movilidad iso"
+    },
+    {
+      "n": 450,
+      "collection": "v12",
+      "file": "v12_movilidad_mapa_1798535134664.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_movilidad_mapa_1798535134664.jpg",
+      "title": "V12 movilidad mapa"
+    },
+    {
+      "n": 451,
+      "collection": "v12",
+      "file": "v12_oberem_iso_1798534454366.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_oberem_iso_1798534454366.jpg",
+      "title": "V12 oberem iso"
+    },
+    {
+      "n": 452,
+      "collection": "v12",
+      "file": "v12_oberem_mapa_1798534451908.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_oberem_mapa_1798534451908.jpg",
+      "title": "V12 oberem mapa"
+    },
+    {
+      "n": 453,
+      "collection": "v12",
+      "file": "v12_oficios_iso_1798532941139.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_oficios_iso_1798532941139.jpg",
+      "title": "V12 oficios iso"
+    },
+    {
+      "n": 454,
+      "collection": "v12",
+      "file": "v12_oficios_mapa_1798532938444.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_oficios_mapa_1798532938444.jpg",
+      "title": "V12 oficios mapa"
+    },
+    {
+      "n": 455,
+      "collection": "v12",
+      "file": "v12_pesca_iso_1798581414851.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_pesca_iso_1798581414851.jpg",
+      "title": "V12 pesca iso"
+    },
+    {
+      "n": 456,
+      "collection": "v12",
+      "file": "v12_pesca_mapa_1798536262905.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_pesca_mapa_1798536262905.jpg",
+      "title": "V12 pesca mapa"
+    },
+    {
+      "n": 457,
+      "collection": "v12",
+      "file": "v12_petroleo_iso_1798534752360.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_petroleo_iso_1798534752360.jpg",
+      "title": "V12 petroleo iso"
+    },
+    {
+      "n": 458,
+      "collection": "v12",
+      "file": "v12_petroleo_mapa_1798534752007.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_petroleo_mapa_1798534752007.jpg",
+      "title": "V12 petroleo mapa"
+    },
+    {
+      "n": 459,
+      "collection": "v12",
+      "file": "v12_quitopujili_iso_1798533435316.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_quitopujili_iso_1798533435316.jpg",
+      "title": "V12 quitopujili iso"
+    },
+    {
+      "n": 460,
+      "collection": "v12",
+      "file": "v12_quitopujili_mapa_1798533433688.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_quitopujili_mapa_1798533433688.jpg",
+      "title": "V12 quitopujili mapa"
+    },
+    {
+      "n": 461,
+      "collection": "v12",
+      "file": "v12_regalos_iso_1798533438668.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_regalos_iso_1798533438668.jpg",
+      "title": "V12 regalos iso"
+    },
+    {
+      "n": 462,
+      "collection": "v12",
+      "file": "v12_regalos_mapa_1798533439716.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_regalos_mapa_1798533439716.jpg",
+      "title": "V12 regalos mapa"
+    },
+    {
+      "n": 463,
+      "collection": "v12",
+      "file": "v12_riosamz_iso_1798535366007.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_riosamz_iso_1798535366007.jpg",
+      "title": "V12 riosamz iso"
+    },
+    {
+      "n": 464,
+      "collection": "v12",
+      "file": "v12_riosamz_mapa_1798535363982.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_riosamz_mapa_1798535363982.jpg",
+      "title": "V12 riosamz mapa"
+    },
+    {
+      "n": 465,
+      "collection": "v12",
+      "file": "v12_semillas_iso_1798531845057.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_semillas_iso_1798531845057.jpg",
+      "title": "V12 semillas iso"
+    },
+    {
+      "n": 466,
+      "collection": "v12",
+      "file": "v12_semillas_mapa_1798531842981.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_semillas_mapa_1798531842981.jpg",
+      "title": "V12 semillas mapa"
+    },
+    {
+      "n": 467,
+      "collection": "v12",
+      "file": "v12_semised_iso_1798531845800.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_semised_iso_1798531845800.jpg",
+      "title": "V12 semised iso"
+    },
+    {
+      "n": 468,
+      "collection": "v12",
+      "file": "v12_semised_mapa_1798531845229.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_semised_mapa_1798531845229.jpg",
+      "title": "V12 semised mapa"
+    },
+    {
+      "n": 469,
+      "collection": "v12",
+      "file": "v12_snap_iso_1798536266541.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_snap_iso_1798536266541.jpg",
+      "title": "V12 snap iso"
+    },
+    {
+      "n": 470,
+      "collection": "v12",
+      "file": "v12_snap_mapa_1798581447023.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_snap_mapa_1798581447023.jpg",
+      "title": "V12 snap mapa"
+    },
+    {
+      "n": 471,
+      "collection": "v12",
+      "file": "v12_spondylus_iso_1798532735338.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_spondylus_iso_1798532735338.jpg",
+      "title": "V12 spondylus iso"
+    },
+    {
+      "n": 472,
+      "collection": "v12",
+      "file": "v12_spondylus_mapa_1798532734793.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_spondylus_mapa_1798532734793.jpg",
+      "title": "V12 spondylus mapa"
+    },
+    {
+      "n": 473,
+      "collection": "v12",
+      "file": "v12_tala_iso_1798581449112.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_tala_iso_1798581449112.jpg",
+      "title": "V12 tala iso"
+    },
+    {
+      "n": 474,
+      "collection": "v12",
+      "file": "v12_tala_mapa_1798581450493.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_tala_mapa_1798581450493.jpg",
+      "title": "V12 tala mapa"
+    },
+    {
+      "n": 475,
+      "collection": "v12",
+      "file": "v12_turismo_iso_1798536261299.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_turismo_iso_1798536261299.jpg",
+      "title": "V12 turismo iso"
+    },
+    {
+      "n": 476,
+      "collection": "v12",
+      "file": "v12_turismo_mapa_1798536260124.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_turismo_mapa_1798536260124.jpg",
+      "title": "V12 turismo mapa"
+    },
+    {
+      "n": 477,
+      "collection": "v12",
+      "file": "v12_verano_iso_1798535139192.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_verano_iso_1798535139192.jpg",
+      "title": "V12 verano iso"
+    },
+    {
+      "n": 478,
+      "collection": "v12",
+      "file": "v12_verano_mapa_1798535140772.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_verano_mapa_1798535140772.jpg",
+      "title": "V12 verano mapa"
+    },
+    {
+      "n": 479,
+      "collection": "v12",
+      "file": "v12_vertientes_iso_1798535615628.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_vertientes_iso_1798535615628.jpg",
+      "title": "V12 vertientes iso"
+    },
+    {
+      "n": 480,
+      "collection": "v12",
+      "file": "v12_vertientes_mapa_1798535614244.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_vertientes_mapa_1798535614244.jpg",
+      "title": "V12 vertientes mapa"
+    },
+    {
+      "n": 481,
+      "collection": "v12",
+      "file": "v12_wolfjunco_iso_1798535365056.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_wolfjunco_iso_1798535365056.jpg",
+      "title": "V12 wolfjunco iso"
+    },
+    {
+      "n": 482,
+      "collection": "v12",
+      "file": "v12_wolfjunco_mapa_1798535365335.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_wolfjunco_mapa_1798535365335.jpg",
+      "title": "V12 wolfjunco mapa"
+    },
+    {
+      "n": 483,
+      "collection": "v12",
+      "file": "v12_yahuarcocha_iso_1798533783761.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_yahuarcocha_iso_1798533783761.jpg",
+      "title": "V12 yahuarcocha iso"
+    },
+    {
+      "n": 484,
+      "collection": "v12",
+      "file": "v12_yahuarcocha_mapa_1798533781710.jpg",
+      "url": "/assets/galeria/src/assets/images/v12_yahuarcocha_mapa_1798533781710.jpg",
+      "title": "V12 yahuarcocha mapa"
+    }
+  ]
+}

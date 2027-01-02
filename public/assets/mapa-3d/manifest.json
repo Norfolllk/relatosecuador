@@ -1,0 +1,99 @@
+{
+  "id": "mapa-3d",
+  "title": "Mapa 3D interactivo · Historia del Ecuador",
+  "description": "Aplicación 3D interactiva del relieve, corrientes, culturas y arqueoastronomía del Ecuador. Independiente y al mismo nivel que mediateca/ y galeria/.",
+  "entryUrl": "/assets/mapa-3d/index.html",
+  "apiEndpoint": "/api/mapa-3d/manifest",
+  "firestoreCollections": [
+    "map3dScenes",
+    "timelineMapMeta",
+    "map3dMedia"
+  ],
+  "bundles": [
+    {
+      "file": "index-CeiHrfun.css",
+      "url": "/assets/mapa-3d/assets/index-CeiHrfun.css",
+      "type": "stylesheet"
+    },
+    {
+      "file": "index-p--lJSiY.js",
+      "url": "/assets/mapa-3d/assets/index-p--lJSiY.js",
+      "type": "module"
+    }
+  ],
+  "totalAssets": 12,
+  "items": [
+    {
+      "n": 1,
+      "file": "ecuador_amantes_sumpa_1798180934676-Bu0Lfts7.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_amantes_sumpa_1798180934676-Bu0Lfts7.jpg",
+      "title": "Ecuador amantes sumpa"
+    },
+    {
+      "n": 2,
+      "file": "ecuador_cajamarca_ransom_1798180937911-CYv32Euy.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_cajamarca_ransom_1798180937911-CYv32Euy.jpg",
+      "title": "Ecuador cajamarca ransom"
+    },
+    {
+      "n": 3,
+      "file": "ecuador_cotopaxi_callo_1798180937685-C26236bE.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_cotopaxi_callo_1798180937685-C26236bE.jpg",
+      "title": "Ecuador cotopaxi callo"
+    },
+    {
+      "n": 4,
+      "file": "ecuador_esmeraldas_river_1798185415852-BG_pu0nM.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_esmeraldas_river_1798185415852-BG_pu0nM.jpg",
+      "title": "Ecuador esmeraldas river"
+    },
+    {
+      "n": 5,
+      "file": "ecuador_ferrocarril_nariz_1798185415326-DdY_UK8C.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_ferrocarril_nariz_1798185415326-DdY_UK8C.jpg",
+      "title": "Ecuador ferrocarril nariz"
+    },
+    {
+      "n": 6,
+      "file": "ecuador_galapagos_junco_1798185413425-DPhnn8c3.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_galapagos_junco_1798185413425-DPhnn8c3.jpg",
+      "title": "Ecuador galapagos junco"
+    },
+    {
+      "n": 7,
+      "file": "ecuador_ingapirca_temple_1798180934821-D_R8GSCP.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_ingapirca_temple_1798180934821-D_R8GSCP.jpg",
+      "title": "Ecuador ingapirca temple"
+    },
+    {
+      "n": 8,
+      "file": "ecuador_puyango_petrified_1798185413377-BdZ6Vfq8.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_puyango_petrified_1798185413377-BdZ6Vfq8.jpg",
+      "title": "Ecuador puyango petrified"
+    },
+    {
+      "n": 9,
+      "file": "ecuador_rio_guayas_sunset_1798185414310-av3AKRkr.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_rio_guayas_sunset_1798185414310-av3AKRkr.jpg",
+      "title": "Ecuador rio guayas sunset"
+    },
+    {
+      "n": 10,
+      "file": "ecuador_rio_napo_amazon_1798185415160-Bdx-Gbg2.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_rio_napo_amazon_1798185415160-Bdx-Gbg2.jpg",
+      "title": "Ecuador rio napo amazon"
+    },
+    {
+      "n": 11,
+      "file": "ecuador_tomebamba_pumapungo_1798180935567-DaMZ7kE0.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_tomebamba_pumapungo_1798180935567-DaMZ7kE0.jpg",
+      "title": "Ecuador tomebamba pumapungo"
+    },
+    {
+      "n": 12,
+      "file": "ecuador_valdivia_chanduy_1798180934050-DcD7bBtI.jpg",
+      "url": "/assets/mapa-3d/assets/ecuador_valdivia_chanduy_1798180934050-DcD7bBtI.jpg",
+      "title": "Ecuador valdivia chanduy"
+    }
+  ]
+}
